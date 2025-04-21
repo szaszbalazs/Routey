@@ -1,0 +1,11 @@
+TODO:
+-map responsivity
+-searchbar with autofill
+-mapon bejelölés
+
+
+2025.04.21.
+-Megtanultam hogy kell bootstrappet és komponenst generálni a projektbe
+-leaflet searchbox plugin
+-reszponzivitás milyen fontos és observerekkel kell invalidálni és újrarajzolni a mappot.
+
