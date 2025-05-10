@@ -1,7 +1,12 @@
 TODO:
 -map responsivity
 -searchbar with autofill
--mapon bejelölés
+-Map-on kirajzolása a két kijelölt pontnak.
+-Backend válasz
+-backendnek küldés
+-adatbázis kialakítása
+-cache
+-teszt
 
 
 2025.04.21.
@@ -12,3 +17,7 @@ TODO:
 2025.04.22.
 -Nominatim -Geocode addressekhez való hozzárendelése (amúgy erről írhatnék irodalomkutatásban).
 -leaflet geocoder added.
+
+20205.05.10
+-Lehet a mappon kattintani kiírja az addresst.
+-search inputokba ha irogálok elmenti a koordinátáit a helyeknek.
