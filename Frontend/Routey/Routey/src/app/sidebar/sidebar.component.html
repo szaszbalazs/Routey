@@ -1,9 +1,28 @@
-<p>Routey!</p>
-<br>
-
+<p [textContent]="routeyLogo" 
+    class="pt-3 pb-2">
+</p>
 <div class="input-group mb-3">
-    <input type="text" class="form-control" placeholder="Location" aria-label="Recipient's username" aria-describedby="basic-addon2">
+    <input
+      type="text"
+      class="form-control"
+      placeholder="Start"
+      aria-label="Recipient's username"
+      aria-describedby="basic-addon2"
+      [(ngModel)]="startLocation"
+      [textContent]="startLocation">
 </div>
 
-<button type="button" class="btn btn-dark">Search</button>
+<div class="input-group mb-3">
+    <input type="text" 
+    class="form-control" 
+    placeholder="End" 
+    aria-label="Destination" 
+    aria-describedby="basic-addon2" 
+    [(ngModel)]="destination"
+    [textContent]="destination">
+</div>
+
+<button type="button" 
+class="btn btn-dark"
+(click)="searchButtonClick()">Search</button>
 

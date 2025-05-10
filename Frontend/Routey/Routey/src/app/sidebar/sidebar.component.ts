@@ -1,11 +1,37 @@
-import { Component } from '@angular/core';
+import { Component, output } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { SideBarMapServiceService } from '../Services/side-bar-map-service.service';
 
 @Component({
   selector: 'app-sidebar',
-  imports: [],
+  imports: [FormsModule],
   templateUrl: './sidebar.component.html',
   styleUrl: './sidebar.component.css'
 })
 export class SidebarComponent {
+  locations: Map<string,string>;
+  startLocation: string;
+  destination: string;
+  routeyLogo: string;
 
+  constructor(private sideBarMapService: SideBarMapServiceService) {
+    this.routeyLogo = "Routey!";
+    this.startLocation = "";
+    this.destination = "";
+    this.locations = new Map([["start",this.startLocation],["finish",this.destination]]);  
+    
+  }
+
+  searchButtonClick = () => {
+    this.updateRouteArray();
+    console.log(this.locations)
+  }
+
+  updateRouteArray = async () => {
+    const startResults = await this.sideBarMapService.geocoding(this.startLocation);
+    const finishResults = await this.sideBarMapService.geocoding(this.destination);
+
+    this.locations.set("start", startResults[0].lat +','+ startResults[0].lon);
+    this.locations.set("finish", finishResults[0].lat +','+ finishResults[0].lon);
+  }
 }

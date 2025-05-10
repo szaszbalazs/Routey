@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import * as L from 'leaflet'
 import * as F from 'leaflet-control-geocoder'
+import { SideBarMapServiceService } from '../Services/side-bar-map-service.service';
 
 @Component({
   selector: 'app-map',
@@ -14,9 +15,11 @@ export class MapComponent implements OnInit {
   onMapClick: any;
   lastLatLng: any; //output lesz a sidebar-nak. Akár lehetne parse-olni geocode-ra
   map: any;
+  constructor(private sideBarMapService : SideBarMapServiceService){}
 
   ngOnInit(): void {
     this.configmap();
+    
   }
 
 
@@ -34,33 +37,15 @@ export class MapComponent implements OnInit {
     this.popup = L.popup().setLatLng([47.50711395177493, 19.045675895149003]).setContent('center').openOn(this.map);  
     let self = this;
     
-    
-    //this.popup.setLatLng(e.latlng).setContent(`${e.latlng.toString()}`).openOn(this.map);
-    function reverseGeocode(lat : any, lng: any) {
-      const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}`;
-
-      fetch(url)
-        .then(response => response.json())
-        .then(data => {
-          console.log(`Address: ${data.display_name}`)
-          
-        })
-        .catch(err => console.error(err));
-    }
-    function Geocode(address: string){
-      const url = `https://nominatim.openstreetmap.org/search?format=json&q=${address}`
-      fetch(url)
-        .then(response => response.json())
-        .then(data => console.log(data))
-    }
-
-    this.map.on('click', function(e : any) {
+     this.map.on('click', async function(e : any) {
       const { lat, lng } = e.latlng;
-      console.log(reverseGeocode(lat, lng));
-      self.popup.setLatLng(e.latlng).setContent(`${e.latlng.toString()}`).openOn(self.map) ;
+      const locationString = (await self.sideBarMapService.reverseGeocoding(lat,lng)).display_name;
+      self.popup.setLatLng(e.latlng).setContent(`${locationString}`).openOn(self.map);
       
     });
     
     this.map.on('click', this.onMapClick);
   }
+
+  
 }
