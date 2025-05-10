@@ -21,3 +21,4 @@ TODO:
 20205.05.10
 -Lehet a mappon kattintani kiírja az addresst.
 -search inputokba ha irogálok elmenti a koordinátáit a helyeknek.
+-CORS
