@@ -22,6 +22,9 @@ namespace Routey_Backend
                 app.UseSwagger();
                 app.UseSwaggerUI();
             }
+            app.UseRouting();
+
+            app.UseCors();
 
             app.UseHttpsRedirection();
 

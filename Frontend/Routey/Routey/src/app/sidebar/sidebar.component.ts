@@ -36,7 +36,7 @@ export class SidebarComponent {
     this.locations.set("start", startResults[0].lat +','+ startResults[0].lon);
     this.locations.set("finish", finishResults[0].lat +','+ finishResults[0].lon);
 
-    fetch(this.BackendApi.GetRoute(this.locations.get('start')!),{
+    await fetch(this.BackendApi.GetRoute("/"),{
       method: 'GET'
     } )
       .then(response => response.json())
