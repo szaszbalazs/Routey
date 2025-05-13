@@ -3,8 +3,24 @@
   "WorkspaceRootPath": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|e:\\digit\u00E1lis oktat\u00E1s\\.\u00F3budai egyetem\\szakdoga\\projekt\\backend\\routey_backend\\files\\gtfs\\agency.txt||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|solutionrelative:files\\gtfs\\agency.txt||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|e:\\digit\u00E1lis oktat\u00E1s\\.\u00F3budai egyetem\\szakdoga\\projekt\\backend\\routey_backend\\files\\gtfs\\calendar_dates.txt||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|solutionrelative:files\\gtfs\\calendar_dates.txt||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|e:\\digit\u00E1lis oktat\u00E1s\\.\u00F3budai egyetem\\szakdoga\\projekt\\backend\\routey_backend\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|e:\\digit\u00E1lis oktat\u00E1s\\.\u00F3budai egyetem\\szakdoga\\projekt\\backend\\routey_backend\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|solutionrelative:appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|e:\\digit\u00E1lis oktat\u00E1s\\.\u00F3budai egyetem\\szakdoga\\projekt\\backend\\routey_backend\\weatherforecast.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|solutionrelative:weatherforecast.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|e:\\digit\u00E1lis oktat\u00E1s\\.\u00F3budai egyetem\\szakdoga\\projekt\\backend\\routey_backend\\controllers\\routeycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -22,8 +38,60 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 2,
+          "SelectedChildIndex": 0,
           "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "agency.txt",
+              "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Files\\GTFS\\agency.txt",
+              "RelativeDocumentMoniker": "Files\\GTFS\\agency.txt",
+              "ToolTip": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Files\\GTFS\\agency.txt",
+              "RelativeToolTip": "Files\\GTFS\\agency.txt",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
+              "WhenOpened": "2025-05-13T09:49:40.297Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "calendar_dates.txt",
+              "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Files\\GTFS\\calendar_dates.txt",
+              "RelativeDocumentMoniker": "Files\\GTFS\\calendar_dates.txt",
+              "ToolTip": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Files\\GTFS\\calendar_dates.txt",
+              "RelativeToolTip": "Files\\GTFS\\calendar_dates.txt",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
+              "WhenOpened": "2025-05-13T09:49:37.607Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\appsettings.json",
+              "RelativeDocumentMoniker": "appsettings.json",
+              "ToolTip": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\appsettings.json",
+              "RelativeToolTip": "appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-05-13T09:30:27.259Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "WeatherForecast.cs",
+              "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\WeatherForecast.cs",
+              "RelativeDocumentMoniker": "WeatherForecast.cs",
+              "ToolTip": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\WeatherForecast.cs",
+              "RelativeToolTip": "WeatherForecast.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-13T09:21:51.087Z",
+              "EditorCaption": ""
+            },
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{269a02dc-6af8-11d3-bdc4-00c04f688e50}"
@@ -34,33 +102,33 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 2,
               "Title": "Program.cs",
               "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Program.cs",
               "RelativeDocumentMoniker": "Program.cs",
               "ToolTip": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Program.cs",
               "RelativeToolTip": "Program.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAAAjAAAAAAAAAA==",
+              "ViewState": "AgIAAAcAAAAAAAAAAAAgwBcAAAAqAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-05-10T19:04:37.048Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 5,
               "Title": "RouteyController.cs",
               "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Controllers\\RouteyController.cs",
               "RelativeDocumentMoniker": "Controllers\\RouteyController.cs",
               "ToolTip": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Controllers\\RouteyController.cs",
               "RelativeToolTip": "Controllers\\RouteyController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAUAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-05-10T19:04:15.177Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 6,
               "Title": "WeatherForecastController.cs",
               "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Controllers\\WeatherForecastController.cs",
               "RelativeDocumentMoniker": "Controllers\\WeatherForecastController.cs",

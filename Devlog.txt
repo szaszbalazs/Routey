@@ -2,11 +2,13 @@ TODO:
 -map responsivity
 -searchbar with autofill
 -Map-on kirajzolása a két kijelölt pontnak.
--Backend válasz
+-Backend válasz (Backend már válaszol, de nem értelmeset.
 -backendnek küldés
 -adatbázis kialakítása
 -cache
 -teszt
+-A menetrendes GTFS frissül. Lehetne, hogy pár naponta lepullolja és az adatbázisba belöki a changeket. (Akár erre ki is lehetne térni az implementációnál majd.)
+
 
 
 2025.04.21.
