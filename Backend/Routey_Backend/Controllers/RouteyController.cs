@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Cors;
 using Microsoft.AspNetCore.Mvc;
+using TransitRealtime;
 
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
 
@@ -9,11 +10,30 @@ namespace Routey_Backend.Controllers
     [ApiController]
     public class RouteyController : ControllerBase
     {
-        // GET: api/<RouteyController>
+        // GET: api/Routey
         [HttpGet]
-        public IEnumerable<string> Get()
+        public async Task<IEnumerable<FeedEntity>> Get()
         {
-            return new string[] { "value1", "value2" };
+
+            var url = "https://go.bkk.hu/api/query/v1/ws/gtfs-rt/full/VehiclePositions.pb?key=" + environment.GetEnvironmentKey(); // Replace this
+
+            var results = new List<FeedEntity>();
+
+            using var client = new HttpClient();
+            var response = await client.GetAsync(url);
+
+            if (response.IsSuccessStatusCode)
+            {
+                var stream = await response.Content.ReadAsStreamAsync();
+                var feed = FeedMessage.Parser.ParseFrom(stream);
+
+
+                foreach (var entity in feed.Entity)
+                {
+                    results.Add(entity);
+                }
+            }
+            return results;
         }
 
         // GET api/<RouteyController>/5
@@ -41,5 +61,12 @@ namespace Routey_Backend.Controllers
         public void Delete(int id)
         {
         }
+    }
+    public class GtfsEntityDto
+    {
+        public string EntityId { get; set; }
+        public string TripId { get; set; }
+        public string VehicleId { get; set; }
+        public string AlertText { get; set; }
     }
 }

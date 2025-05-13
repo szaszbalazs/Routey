@@ -1,9 +1,12 @@
 
+using System.Threading.Tasks;
+using TransitRealtime;
+
 namespace Routey_Backend
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
@@ -44,6 +47,9 @@ namespace Routey_Backend
             app.MapControllers();
 
             app.Run();
+
+            
+
         }
     }
 }

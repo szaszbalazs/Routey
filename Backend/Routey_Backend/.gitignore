@@ -39,6 +39,7 @@ testem.log
 .env
 environment.ts
 */GTFS/
+environment.cs
 
 # System files
 .DS_Store

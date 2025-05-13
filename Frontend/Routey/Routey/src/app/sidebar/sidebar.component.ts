@@ -1,7 +1,7 @@
 import { Component, output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { SideBarMapServiceService } from '../Services/side-bar-map-service.service';
-import { BackendApi } from '../environment';
+import { BackendApi,FutarApi } from '../environment';
 
 @Component({
   selector: 'app-sidebar',
@@ -15,6 +15,7 @@ export class SidebarComponent {
   destination: string;
   routeyLogo: string;
   BackendApi: BackendApi;
+  FutarApi: FutarApi;
 
   constructor(private sideBarMapService: SideBarMapServiceService) {
     this.routeyLogo = "Routey!";
@@ -22,6 +23,7 @@ export class SidebarComponent {
     this.destination = "";
     this.locations = new Map([["start",this.startLocation],["finish",this.destination]]);  
     this.BackendApi = new BackendApi;
+    this.FutarApi = new FutarApi;
   }
 
   searchButtonClick = () => {
@@ -40,6 +42,13 @@ export class SidebarComponent {
       method: 'GET'
     } )
       .then(response => response.json())
+      .then(data => console.log(data))
+      .catch(err => console.log(err))
+
+    await fetch(this.FutarApi.GetRoute(""),{
+      method: 'GET'
+    } )
+      .then(response => response)
       .then(data => console.log(data))
       .catch(err => console.log(err))
   }
