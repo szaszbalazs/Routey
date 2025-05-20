@@ -1,4 +1,5 @@
 
+using Routey_Backend.Logic;
 using System.Threading.Tasks;
 using TransitRealtime;
 
@@ -45,6 +46,9 @@ namespace Routey_Backend
 
 
             app.MapControllers();
+
+            DownloadParser dp = new DownloadParser();
+            await dp.Download();
 
             app.Run();
 
