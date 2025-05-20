@@ -24,3 +24,11 @@ TODO:
 -Lehet a mappon kattintani kiírja az addresst.
 -search inputokba ha irogálok elmenti a koordinátáit a helyeknek.
 -CORS
+
+2025.05.20
+//A feed infonál van egy ilyen, hogy feed_end -> ezzel lehetne mondjuk nézni, hogy ha már lejárt a feed akkor töltse csak le újra.
+
+Calendar dates-nél valami olyasmi lehet, hogy az egyes járatok aznap közlekednek-e.
+agency.txtbkk elérhetőség
+feed_info.txt -> kezdeti, végső feed dátumok + verzió.
+pathway -> melyik megállótól megy meddig.

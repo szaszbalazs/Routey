@@ -1,8 +1,8 @@
-﻿namespace Routey_Backend.Logic
+﻿namespace Routey_Backend.Logic.Interfaces
 {
     public interface IDownloadParser
     {
-        void DownloadParse(string link);
+        Task DbSet();
         Task Download();
 
         void Decompress(string filenamem, string directory);

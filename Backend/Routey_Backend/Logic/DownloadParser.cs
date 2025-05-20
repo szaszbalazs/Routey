@@ -1,4 +1,8 @@
-﻿using System.IO;
+﻿using Google.Protobuf.WellKnownTypes;
+using Microsoft.EntityFrameworkCore;
+using Routey_Backend.Logic.Interfaces;
+using Routey_Backend.Repository;
+using System.IO;
 using System.IO.Compression;
 using System.Threading.Tasks;
 
@@ -8,22 +12,34 @@ namespace Routey_Backend.Logic
     {
         string url = "https://go.bkk.hu/api/static/v1/public-gtfs/budapest_gtfs.zip";
         string downloadsPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "Downloads");
+        string extractPath = Path.Combine(Directory.GetCurrentDirectory(), "Downloads");
+        RouteyDB _context;
+
+        public DownloadParser(RouteyDB context)
+        {
+            this._context = context;
+        }
 
         public void Decompress(string filename, string dirname)
         {
-            string extractPath = Path.Combine(Directory.GetCurrentDirectory(), "Downloads", dirname);
-
+            extractPath = extractPath += "/" + dirname;
             // Kitömörítés
             ZipFile.ExtractToDirectory(filename, extractPath, overwriteFiles: true);
             Console.WriteLine("Kitömörítve ide: " + extractPath);
         }
 
-        public void DownloadParse(string a)
+        public async Task DbSet()
         {
+            //itt minden txt file-t beparse-olok a db-be.
+            
+            var routeParser = new RoutesParser(_context);
+            await routeParser.FileParseAsync(extractPath + "/routes.txt");
+            
             
         }
         public async Task Download() {
 
+            
 
             string filePath = Path.Combine(downloadsPath, "letoltes.zip");
 
@@ -45,5 +61,6 @@ namespace Routey_Backend.Logic
             }
 
         }
+ 
     }
 }
