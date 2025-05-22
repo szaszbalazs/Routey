@@ -6,7 +6,7 @@ using System.IO;
 using System.IO.Compression;
 using System.Threading.Tasks;
 
-namespace Routey_Backend.Logic
+namespace Routey_Backend.Logic.Parsers
 {
     public class DownloadParser : IDownloadParser
     {
@@ -17,7 +17,7 @@ namespace Routey_Backend.Logic
 
         public DownloadParser(RouteyDB context)
         {
-            this._context = context;
+            _context = context;
         }
 
         public void Decompress(string filename, string dirname)
@@ -33,9 +33,20 @@ namespace Routey_Backend.Logic
             //itt minden txt file-t beparse-olok a db-be.
             
             var routeParser = new RoutesParser(_context);
+            var pathwaysParser = new PathwaysParser(_context);
+            var shapesParser = new ShapesParser(_context);
+            var stopsParser = new StopsParser(_context);
+            var stopTimeParser = new StopTimeParser(_context); 
+            var tripsParser = new TripsParser(_context);
+
             await routeParser.FileParseAsync(extractPath + "/routes.txt");
-            
-            
+            await pathwaysParser.FileParseAsync(extractPath + "/pathways.txt");
+            await shapesParser.FileParseAsync(extractPath + "/shapes.txt");
+            await stopsParser.FileParseAsync(extractPath + "/stops.txt");
+            await stopTimeParser.FileParseAsync(extractPath + "/stop_times.txt");
+            await tripsParser.FileParseAsync(extractPath + "/trips.txt");
+
+
         }
         public async Task Download() {
 

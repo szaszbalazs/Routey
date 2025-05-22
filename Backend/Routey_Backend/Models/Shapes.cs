@@ -1,11 +1,26 @@
-﻿namespace Routey_Backend.Models
+﻿using CsvHelper.Configuration.Attributes;
+using System.ComponentModel.DataAnnotations;
+
+namespace Routey_Backend.Models
 {
     public class Shapes
     {
-        int shape_id;
-        int shape_pt_sequence;
-        double shape_pt_lat;
-        double shape_pt_lon;
-        float shape_dist_traveled;
+        [Key]
+        public int ID { get; set; }
+
+        [Name("shape_id")]
+        public int ShapeId { get; set; }
+
+        [Name("shape_pt_sequence")]
+        public int ShapePtSequence { get; set; }
+
+        [Name("shape_pt_lat")]
+        public double ShapePtLat { get; set; }
+
+        [Name("shape_pt_lon")]
+        public double ShapePtLon { get; set; }
+
+        [Name("shape_dist_traveled")]
+        public float ShapeDistTraveled { get; set; }
     }
 }

@@ -24,7 +24,34 @@ namespace Routey_Backend.Controllers
 
 
         // GET: api/Routey
-        [HttpGet("debug")]
+        [HttpGet("routes")]
+        public IActionResult Get()
+        {
+            return Ok(_logic.;
+        }
+        // GET: api/Routey
+        [HttpGet("shapes")]
+        public IActionResult Get()
+        {
+            var list = _logic.Get();
+            return Ok(list);
+        }
+        // GET: api/Routey
+        [HttpGet("stops")]
+        public IActionResult Get()
+        {
+            var list = _logic.Get();
+            return Ok(list);
+        }
+        // GET: api/Routey
+        [HttpGet("stop_times")]
+        public IActionResult Get()
+        {
+            var list = _logic.Get();
+            return Ok(list);
+        }
+        // GET: api/Routey
+        [HttpGet("trips")]
         public IActionResult Get()
         {
             var list = _logic.Get();
@@ -56,12 +83,5 @@ namespace Routey_Backend.Controllers
         public void Delete(int id)
         {
         }
-    }
-    public class GtfsEntityDto
-    {
-        public string EntityId { get; set; }
-        public string TripId { get; set; }
-        public string VehicleId { get; set; }
-        public string AlertText { get; set; }
     }
 }

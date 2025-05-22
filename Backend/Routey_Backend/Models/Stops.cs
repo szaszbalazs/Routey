@@ -1,15 +1,38 @@
-﻿namespace Routey_Backend.Models
+﻿using CsvHelper.Configuration.Attributes;
+using System.ComponentModel.DataAnnotations;
+
+namespace Routey_Backend.Models
 {
     public class Stops
     {
-        int stopId;
-        string stopName;
-        double stopLat;
-        double stopLon;
-        int stopCode;
-        string location_type;
-        string location_sub_type;
-        string parent_station;
-        bool wheelchair;
+        [Key]
+        public int ID { get; set; }
+
+        [Name("stop_id")]
+        public string StopId { get; set; }
+
+        [Name("stop_name")]
+        public string StopName { get; set; }
+
+        [Name("stop_lat")]
+        public double StopLat { get; set; }
+
+        [Name("stop_lon")]
+        public double StopLon { get; set; }
+
+        [Name("stop_code")]
+        public string StopCode { get; set; }
+
+        [Name("location_type")]
+        public string LocationType { get; set; }
+
+        [Name("location_sub_type")]
+        public string LocationSubType { get; set; }
+
+        [Name("parent_station")]
+        public string ParentStation { get; set; }
+
+        [Name("wheelchair_boarding")]
+        public int WheelchairBoarding { get; set; }
     }
 }

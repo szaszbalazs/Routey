@@ -1,27 +1,25 @@
 ﻿using CsvHelper;
 using CsvHelper.Configuration;
-using Microsoft.IdentityModel.Tokens;
 using Routey_Backend.Logic.Interfaces;
 using Routey_Backend.Models;
 using Routey_Backend.Repository;
 using System.Globalization;
-using System.Reflection.Metadata.Ecma335;
 
-namespace Routey_Backend.Logic
+namespace Routey_Backend.Logic.Parsers
 {
-    public class RoutesParser : IFileParser
+    public class ShapesParser : IFileParser
     {
         private readonly RouteyDB _context;
         public async Task FileParseAsync(string filename)
         {
-            
+
             var config = new CsvConfiguration(CultureInfo.InvariantCulture)
             {
                 HasHeaderRecord = true,
                 Delimiter = ",",
                 HeaderValidated = null,
                 MissingFieldFound = null,
-                
+
 
             };
 
@@ -30,8 +28,8 @@ namespace Routey_Backend.Logic
 
             try
             {
-                var records = csv.GetRecords<Routes>().ToList(); 
-                _context.Routes.AddRange(records);
+                var records = csv.GetRecords<Shapes>().ToList();
+                _context.Shapes.AddRange(records);
                 await _context.SaveChangesAsync();
             }
             catch (Exception ex)
@@ -40,10 +38,9 @@ namespace Routey_Backend.Logic
                 throw;
             }
         }
-        public RoutesParser(RouteyDB context)
+        public ShapesParser(RouteyDB context)
         {
-            this._context = context;
+            _context = context;
         }
-
     }
 }

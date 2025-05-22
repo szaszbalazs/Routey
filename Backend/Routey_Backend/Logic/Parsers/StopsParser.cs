@@ -5,9 +5,9 @@ using Routey_Backend.Models;
 using Routey_Backend.Repository;
 using System.Globalization;
 
-namespace Routey_Backend.Logic
+namespace Routey_Backend.Logic.Parsers
 {
-    public class PathwaysParser : IFileParser
+    public class StopsParser : IFileParser
     {
         private readonly RouteyDB _context;
         public async Task FileParseAsync(string filename)
@@ -28,8 +28,8 @@ namespace Routey_Backend.Logic
 
             try
             {
-                var records = csv.GetRecords<Routes>().ToList();
-                _context.Routes.AddRange(records);
+                var records = csv.GetRecords<Stops>().ToList();
+                _context.Stops.AddRange(records);
                 await _context.SaveChangesAsync();
             }
             catch (Exception ex)
@@ -38,9 +38,9 @@ namespace Routey_Backend.Logic
                 throw;
             }
         }
-        public PathwaysParser(RouteyDB context)
+        public StopsParser(RouteyDB context)
         {
-            this._context = context;
+            _context = context;
         }
     }
 }

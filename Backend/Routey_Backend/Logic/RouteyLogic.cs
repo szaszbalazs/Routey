@@ -7,9 +7,10 @@ namespace Routey_Backend.Logic
     public class RouteyLogic : ILogic
     {
         RouteyDB _context;
-        public List<Routes> Get()
+        public List<T> Get<T>() where T : class
         {
-            return _context.Routes.ToList();
+            return _context.Set<T>().ToList();
+            
         }
 
         public List<Routes> Get(string query)

@@ -32,3 +32,10 @@ Calendar dates-nél valami olyasmi lehet, hogy az egyes járatok aznap közleked
 agency.txtbkk elérhetőség
 feed_info.txt -> kezdeti, végső feed dátumok + verzió.
 pathway -> melyik megállótól megy meddig.
+routes -> kezdőmegálló és végmegálló + járatinfók
+
+
+2025.05.22
+- Már működik a controller, vissza tudom adni a letöltött doksi-t json-ben beformázva.
+-Van egy olyan probléma, hogy a DBContext-et egyszerre csak egy példányban futtatva nem képes aszinkron viselkedésre. Ez egy elég kritikus hiba
+útvonalkeresőnél! TODO!!!

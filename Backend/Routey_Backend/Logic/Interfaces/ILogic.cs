@@ -4,8 +4,10 @@ namespace Routey_Backend.Logic.Interfaces
 {
     public interface ILogic
     {
-        List<Routes> Get();
+        public interface ILogic
+        {
+            IEnumerable<T> Get<T>() where T : class;
+        }
 
-        List<Routes> Get(string query);
     }
 }
