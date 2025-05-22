@@ -3,43 +3,55 @@
   "WorkspaceRootPath": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|e:\\digit\u00E1lis oktat\u00E1s\\.\u00F3budai egyetem\\szakdoga\\projekt\\backend\\routey_backend\\models\\routes.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|solutionrelative:models\\routes.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|e:\\digit\u00E1lis oktat\u00E1s\\.\u00F3budai egyetem\\szakdoga\\projekt\\backend\\routey_backend\\downloads\\gtfs_kicsomagolva\\routes.txt||{8B382828-6202-11D1-8870-0000F87579D2}",
-      "RelativeMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|solutionrelative:downloads\\gtfs_kicsomagolva\\routes.txt||{8B382828-6202-11D1-8870-0000F87579D2}"
+      "AbsoluteMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|e:\\digit\u00E1lis oktat\u00E1s\\.\u00F3budai egyetem\\szakdoga\\projekt\\backend\\routey_backend\\controllers\\routeycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|solutionrelative:controllers\\routeycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|e:\\digit\u00E1lis oktat\u00E1s\\.\u00F3budai egyetem\\szakdoga\\projekt\\backend\\routey_backend\\logic\\routesparser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|solutionrelative:logic\\routesparser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|e:\\digit\u00E1lis oktat\u00E1s\\.\u00F3budai egyetem\\szakdoga\\projekt\\backend\\routey_backend\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|e:\\digit\u00E1lis oktat\u00E1s\\.\u00F3budai egyetem\\szakdoga\\projekt\\backend\\routey_backend\\models\\routes.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|solutionrelative:models\\routes.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|e:\\digit\u00E1lis oktat\u00E1s\\.\u00F3budai egyetem\\szakdoga\\projekt\\backend\\routey_backend\\logic\\downloadparser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|solutionrelative:logic\\downloadparser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|e:\\digit\u00E1lis oktat\u00E1s\\.\u00F3budai egyetem\\szakdoga\\projekt\\backend\\routey_backend\\logic\\interfaces\\idownloadparser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|solutionrelative:logic\\interfaces\\idownloadparser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|e:\\digit\u00E1lis oktat\u00E1s\\.\u00F3budai egyetem\\szakdoga\\projekt\\backend\\routey_backend\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|e:\\digit\u00E1lis oktat\u00E1s\\.\u00F3budai egyetem\\szakdoga\\projekt\\backend\\routey_backend\\logic\\interfaces\\ifileparser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|solutionrelative:logic\\interfaces\\ifileparser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\baala\\AppData\\Roaming\\NuGet\\NuGet.Config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
+      "AbsoluteMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|e:\\digit\u00E1lis oktat\u00E1s\\.\u00F3budai egyetem\\szakdoga\\projekt\\backend\\routey_backend\\logic\\routeylogic.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|solutionrelative:logic\\routeylogic.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|e:\\digit\u00E1lis oktat\u00E1s\\.\u00F3budai egyetem\\szakdoga\\projekt\\backend\\routey_backend\\repository\\routeydb.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|solutionrelative:repository\\routeydb.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|e:\\digit\u00E1lis oktat\u00E1s\\.\u00F3budai egyetem\\szakdoga\\projekt\\backend\\routey_backend\\controllers\\weatherforecastcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|solutionrelative:controllers\\weatherforecastcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|e:\\digit\u00E1lis oktat\u00E1s\\.\u00F3budai egyetem\\szakdoga\\projekt\\backend\\routey_backend\\logic\\interfaces\\ifileparser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|solutionrelative:logic\\interfaces\\ifileparser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|e:\\digit\u00E1lis oktat\u00E1s\\.\u00F3budai egyetem\\szakdoga\\projekt\\backend\\routey_backend\\logic\\interfaces\\idownloadparser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|solutionrelative:logic\\interfaces\\idownloadparser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|e:\\digit\u00E1lis oktat\u00E1s\\.\u00F3budai egyetem\\szakdoga\\projekt\\backend\\routey_backend\\downloads\\gtfs_kicsomagolva\\shapes.txt||{8B382828-6202-11D1-8870-0000F87579D2}",
+      "RelativeMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|solutionrelative:downloads\\gtfs_kicsomagolva\\shapes.txt||{8B382828-6202-11D1-8870-0000F87579D2}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|e:\\digit\u00E1lis oktat\u00E1s\\.\u00F3budai egyetem\\szakdoga\\projekt\\backend\\routey_backend\\logic\\interfaces\\ilogic.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|solutionrelative:logic\\interfaces\\ilogic.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|e:\\digit\u00E1lis oktat\u00E1s\\.\u00F3budai egyetem\\szakdoga\\projekt\\backend\\routey_backend\\environment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|solutionrelative:environment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\baala\\AppData\\Roaming\\NuGet\\NuGet.Config||{FA3CD31E-987B-443A-9B81-186104E8DAC1}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|e:\\digit\u00E1lis oktat\u00E1s\\.\u00F3budai egyetem\\szakdoga\\projekt\\backend\\routey_backend\\models\\shapes.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -82,20 +94,8 @@
       "RelativeMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|solutionrelative:files\\gtfsrealtimerealcity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|e:\\digit\u00E1lis oktat\u00E1s\\.\u00F3budai egyetem\\szakdoga\\projekt\\backend\\routey_backend\\weatherforecast.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|solutionrelative:weatherforecast.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|e:\\digit\u00E1lis oktat\u00E1s\\.\u00F3budai egyetem\\szakdoga\\projekt\\backend\\routey_backend\\controllers\\routeycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|solutionrelative:controllers\\routeycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|e:\\digit\u00E1lis oktat\u00E1s\\.\u00F3budai egyetem\\szakdoga\\projekt\\backend\\routey_backend\\files\\gtfsrealtime.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|solutionrelative:files\\gtfsrealtime.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|e:\\digit\u00E1lis oktat\u00E1s\\.\u00F3budai egyetem\\szakdoga\\projekt\\backend\\routey_backend\\environment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|solutionrelative:environment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\baala\\.nuget\\packages\\google.protobuf.tools\\3.30.2\\tools\\windows_x64\\GtfsRealtime.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
@@ -124,6 +124,14 @@
     {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\obj\\Debug\\net8.0\\Routey_Backend.GlobalUsings.g.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:obj\\Debug\\net8.0\\Routey_Backend.GlobalUsings.g.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\WeatherForecast.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:WeatherForecast.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Controllers\\WeatherForecastController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:Controllers\\WeatherForecastController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -133,7 +141,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 233,
-          "SelectedChildIndex": 5,
+          "SelectedChildIndex": 34,
           "Children": [
             {
               "$type": "Bookmark",
@@ -141,24 +149,67 @@
             },
             {
               "$type": "Bookmark",
+              "Name": "ST:0:0:{cce594b6-0c39-4442-ba28-10c64ac7e89f}"
+            },
+            {
+              "$type": "Bookmark",
               "Name": "ST:0:0:{269a02dc-6af8-11d3-bdc4-00c04f688e50}"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 9,
+              "Title": "shapes.txt",
+              "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Downloads\\gtfs_kicsomagolva\\shapes.txt",
+              "RelativeDocumentMoniker": "Downloads\\gtfs_kicsomagolva\\shapes.txt",
+              "ToolTip": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Downloads\\gtfs_kicsomagolva\\shapes.txt",
+              "RelativeToolTip": "Downloads\\gtfs_kicsomagolva\\shapes.txt",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
+              "WhenOpened": "2025-05-22T08:54:28.675Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "ILogic.cs",
+              "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Logic\\Interfaces\\ILogic.cs",
+              "RelativeDocumentMoniker": "Logic\\Interfaces\\ILogic.cs",
+              "ToolTip": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Logic\\Interfaces\\ILogic.cs",
+              "RelativeToolTip": "Logic\\Interfaces\\ILogic.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-22T08:42:49.534Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "RouteyLogic.cs",
+              "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Logic\\RouteyLogic.cs",
+              "RelativeDocumentMoniker": "Logic\\RouteyLogic.cs",
+              "ToolTip": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Logic\\RouteyLogic.cs",
+              "RelativeToolTip": "Logic\\RouteyLogic.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-05-22T08:18:11.867Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
               "Title": "RoutesParser.cs",
               "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Logic\\RoutesParser.cs",
               "RelativeDocumentMoniker": "Logic\\RoutesParser.cs",
               "ToolTip": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Logic\\RoutesParser.cs",
               "RelativeToolTip": "Logic\\RoutesParser.cs",
-              "ViewState": "AgIAAAoAAAAAAAAAAAAxwCEAAAA2AAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABsAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-05-20T12:30:41.277Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 7,
               "Title": "IFileParser.cs",
               "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Logic\\Interfaces\\IFileParser.cs",
               "RelativeDocumentMoniker": "Logic\\Interfaces\\IFileParser.cs",
@@ -171,33 +222,33 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 6,
               "Title": "RouteyDB.cs",
               "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Repository\\RouteyDB.cs",
               "RelativeDocumentMoniker": "Repository\\RouteyDB.cs",
               "ToolTip": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Repository\\RouteyDB.cs",
               "RelativeToolTip": "Repository\\RouteyDB.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAgAAAAAAAAAA==",
+              "ViewState": "AgIAAAIAAAAAAAAAAAAYwBMAAAAIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-05-20T11:52:33.006Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 2,
               "Title": "Routes.cs",
               "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Models\\Routes.cs",
               "RelativeDocumentMoniker": "Models\\Routes.cs",
               "ToolTip": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Models\\Routes.cs",
               "RelativeToolTip": "Models\\Routes.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAAIAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-05-20T11:43:48.243Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 15,
               "Title": "Pathways.cs",
               "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Models\\Pathways.cs",
               "RelativeDocumentMoniker": "Models\\Pathways.cs",
@@ -210,7 +261,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 16,
               "Title": "Stops.cs",
               "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Models\\Stops.cs",
               "RelativeDocumentMoniker": "Models\\Stops.cs",
@@ -223,7 +274,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 17,
               "Title": "Trips.cs",
               "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Models\\Trips.cs",
               "RelativeDocumentMoniker": "Models\\Trips.cs",
@@ -236,7 +287,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 17,
+              "DocumentIndex": 20,
               "Title": "feed_info.txt",
               "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Downloads\\gtfs_kicsomagolva\\feed_info.txt",
               "RelativeDocumentMoniker": "Downloads\\gtfs_kicsomagolva\\feed_info.txt",
@@ -249,7 +300,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 16,
+              "DocumentIndex": 19,
               "Title": "calendar_dates.txt",
               "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Downloads\\gtfs_kicsomagolva\\calendar_dates.txt",
               "RelativeDocumentMoniker": "Downloads\\gtfs_kicsomagolva\\calendar_dates.txt",
@@ -262,7 +313,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
+              "DocumentIndex": 18,
               "Title": "agency.txt",
               "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Downloads\\gtfs_kicsomagolva\\agency.txt",
               "RelativeDocumentMoniker": "Downloads\\gtfs_kicsomagolva\\agency.txt",
@@ -275,20 +326,20 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 3,
               "Title": "DownloadParser.cs",
               "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Logic\\DownloadParser.cs",
               "RelativeDocumentMoniker": "Logic\\DownloadParser.cs",
               "ToolTip": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Logic\\DownloadParser.cs",
               "RelativeToolTip": "Logic\\DownloadParser.cs",
-              "ViewState": "AgIAAAIAAAAAAAAAAAAAAB0AAAAMAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACMAAAAoAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-05-20T08:24:36.146Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 8,
               "Title": "IDownloadParser.cs",
               "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Logic\\Interfaces\\IDownloadParser.cs",
               "RelativeDocumentMoniker": "Logic\\Interfaces\\IDownloadParser.cs",
@@ -301,7 +352,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 18,
+              "DocumentIndex": 21,
               "Title": ".gitignore",
               "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\.gitignore",
               "RelativeDocumentMoniker": ".gitignore",
@@ -314,20 +365,20 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 23,
+              "DocumentIndex": 11,
               "Title": "environment.cs",
               "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\environment.cs",
               "RelativeDocumentMoniker": "environment.cs",
               "ToolTip": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\environment.cs",
               "RelativeToolTip": "environment.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAALAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAYAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-05-13T14:52:57.216Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 22,
+              "DocumentIndex": 23,
               "Title": "GtfsRealtime.cs",
               "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Files\\GtfsRealtime.cs",
               "RelativeDocumentMoniker": "Files\\GtfsRealtime.cs",
@@ -351,7 +402,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 19,
+              "DocumentIndex": 22,
               "Title": "GtfsRealtimeRealcity.cs",
               "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Files\\GtfsRealtimeRealcity.cs",
               "RelativeDocumentMoniker": "Files\\GtfsRealtimeRealcity.cs",
@@ -405,14 +456,14 @@
               "RelativeDocumentMoniker": "Routey_Backend.csproj",
               "ToolTip": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Routey_Backend.csproj",
               "RelativeToolTip": "Routey_Backend.csproj",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABYAAABJAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAABJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
               "WhenOpened": "2025-05-13T10:28:32.061Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 12,
               "Title": "NuGet.Config",
               "DocumentMoniker": "C:\\Users\\baala\\AppData\\Roaming\\NuGet\\NuGet.Config",
               "ToolTip": "C:\\Users\\baala\\AppData\\Roaming\\NuGet\\NuGet.Config",
@@ -423,7 +474,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 13,
               "Title": "Shapes.cs",
               "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Models\\Shapes.cs",
               "RelativeDocumentMoniker": "Models\\Shapes.cs",
@@ -473,86 +524,63 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 20,
+              "DocumentIndex": 32,
               "Title": "WeatherForecast.cs",
               "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\WeatherForecast.cs",
               "RelativeDocumentMoniker": "WeatherForecast.cs",
               "ToolTip": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\WeatherForecast.cs",
               "RelativeToolTip": "WeatherForecast.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-05-13T09:21:51.087Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-05-13T09:21:51.087Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 4,
               "Title": "Program.cs",
               "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Program.cs",
               "RelativeDocumentMoniker": "Program.cs",
               "ToolTip": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Program.cs",
               "RelativeToolTip": "Program.cs",
-              "ViewState": "AgIAACEAAAAAAAAAAAAAwDMAAAAMAAAAAAAAAA==",
+              "ViewState": "AgIAABMAAAAAAAAAAAAgwC4AAABGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-05-10T19:04:37.048Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 21,
+              "DocumentIndex": 0,
               "Title": "RouteyController.cs",
               "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Controllers\\RouteyController.cs",
               "RelativeDocumentMoniker": "Controllers\\RouteyController.cs",
               "ToolTip": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Controllers\\RouteyController.cs",
               "RelativeToolTip": "Controllers\\RouteyController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAACAAAAAmAAAAAAAAAA==",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAAAB0AAAAMAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-05-10T19:04:15.177Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 33,
               "Title": "WeatherForecastController.cs",
               "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Controllers\\WeatherForecastController.cs",
               "RelativeDocumentMoniker": "Controllers\\WeatherForecastController.cs",
               "ToolTip": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Controllers\\WeatherForecastController.cs",
               "RelativeToolTip": "Controllers\\WeatherForecastController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-05-10T19:03:38.088Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-05-10T19:03:38.088Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 14,
               "Title": "StopTimes.cs",
               "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Models\\StopTimes.cs",
               "RelativeDocumentMoniker": "Models\\StopTimes.cs",
               "ToolTip": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Models\\StopTimes.cs",
               "RelativeToolTip": "Models\\StopTimes.cs",
-              "ViewState": "AgIAAAEAAAAAAAAAAAAAAAwAAAAiAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAxwAwAAAAiAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-05-20T11:38:32.273Z",
-              "EditorCaption": ""
-            }
-          ]
-        },
-        {
-          "DockedWidth": 233,
-          "SelectedChildIndex": 0,
-          "Children": [
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "routes.txt",
-              "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Downloads\\gtfs_kicsomagolva\\routes.txt",
-              "RelativeDocumentMoniker": "Downloads\\gtfs_kicsomagolva\\routes.txt",
-              "ToolTip": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Downloads\\gtfs_kicsomagolva\\routes.txt",
-              "RelativeToolTip": "Downloads\\gtfs_kicsomagolva\\routes.txt",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003109|",
-              "WhenOpened": "2025-05-20T12:57:14.437Z",
               "EditorCaption": ""
             }
           ]

@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Routey_Backend")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+776bf4f8ff5dac883bbbb2c8d743d8b64b977a8e")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5862a41fdcf2ddb6c4a2debf3a941dbb11892838")]
 [assembly: System.Reflection.AssemblyProductAttribute("Routey_Backend")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Routey_Backend")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

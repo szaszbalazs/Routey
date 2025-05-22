@@ -1,3 +1,0 @@
-﻿<Project>
-  <Import Project="..\build\Routey_Backend.props" />
-</Project>

@@ -22,12 +22,6 @@ E:\Digitális oktatás\.Óbudai Egyetem\Szakdoga\Projekt\Backend\Routey_Backend\
 E:\Digitális oktatás\.Óbudai Egyetem\Szakdoga\Projekt\Backend\Routey_Backend\obj\Debug\net8.0\staticwebassets.build.json
 E:\Digitális oktatás\.Óbudai Egyetem\Szakdoga\Projekt\Backend\Routey_Backend\obj\Debug\net8.0\staticwebassets.development.json
 E:\Digitális oktatás\.Óbudai Egyetem\Szakdoga\Projekt\Backend\Routey_Backend\obj\Debug\net8.0\staticwebassets.build.endpoints.json
-E:\Digitális oktatás\.Óbudai Egyetem\Szakdoga\Projekt\Backend\Routey_Backend\obj\Debug\net8.0\staticwebassets\msbuild.Routey_Backend.Microsoft.AspNetCore.StaticWebAssets.props
-E:\Digitális oktatás\.Óbudai Egyetem\Szakdoga\Projekt\Backend\Routey_Backend\obj\Debug\net8.0\staticwebassets\msbuild.Routey_Backend.Microsoft.AspNetCore.StaticWebAssetEndpoints.props
-E:\Digitális oktatás\.Óbudai Egyetem\Szakdoga\Projekt\Backend\Routey_Backend\obj\Debug\net8.0\staticwebassets\msbuild.build.Routey_Backend.props
-E:\Digitális oktatás\.Óbudai Egyetem\Szakdoga\Projekt\Backend\Routey_Backend\obj\Debug\net8.0\staticwebassets\msbuild.buildMultiTargeting.Routey_Backend.props
-E:\Digitális oktatás\.Óbudai Egyetem\Szakdoga\Projekt\Backend\Routey_Backend\obj\Debug\net8.0\staticwebassets\msbuild.buildTransitive.Routey_Backend.props
-E:\Digitális oktatás\.Óbudai Egyetem\Szakdoga\Projekt\Backend\Routey_Backend\obj\Debug\net8.0\staticwebassets.pack.json
 E:\Digitális oktatás\.Óbudai Egyetem\Szakdoga\Projekt\Backend\Routey_Backend\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
 E:\Digitális oktatás\.Óbudai Egyetem\Szakdoga\Projekt\Backend\Routey_Backend\obj\Debug\net8.0\Routey_B.FD300167.Up2Date
 E:\Digitális oktatás\.Óbudai Egyetem\Szakdoga\Projekt\Backend\Routey_Backend\obj\Debug\net8.0\Routey_Backend.dll
@@ -173,3 +167,6 @@ E:\Digitális oktatás\.Óbudai Egyetem\Szakdoga\Projekt\Backend\Routey_Backend\
 E:\Digitális oktatás\.Óbudai Egyetem\Szakdoga\Projekt\Backend\Routey_Backend\bin\Debug\net8.0\runtimes\win\lib\net6.0\System.Security.Cryptography.ProtectedData.dll
 E:\Digitális oktatás\.Óbudai Egyetem\Szakdoga\Projekt\Backend\Routey_Backend\bin\Debug\net8.0\runtimes\browser\lib\net8.0\System.Text.Encodings.Web.dll
 E:\Digitális oktatás\.Óbudai Egyetem\Szakdoga\Projekt\Backend\Routey_Backend\bin\Debug\net8.0\runtimes\win\lib\net6.0\System.Windows.Extensions.dll
+E:\Digitális oktatás\.Óbudai Egyetem\Szakdoga\Projekt\Backend\Routey_Backend\obj\Debug\net8.0\staticwebassets.build.json.cache
+E:\Digitális oktatás\.Óbudai Egyetem\Szakdoga\Projekt\Backend\Routey_Backend\bin\Debug\net8.0\CsvHelper.dll
+E:\Digitális oktatás\.Óbudai Egyetem\Szakdoga\Projekt\Backend\Routey_Backend\bin\Debug\net8.0\Microsoft.EntityFrameworkCore.InMemory.dll

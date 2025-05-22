@@ -1,7 +1,11 @@
-﻿using Microsoft.IdentityModel.Tokens;
+﻿using CsvHelper;
+using CsvHelper.Configuration;
+using Microsoft.IdentityModel.Tokens;
 using Routey_Backend.Logic.Interfaces;
 using Routey_Backend.Models;
 using Routey_Backend.Repository;
+using System.Globalization;
+using System.Reflection.Metadata.Ecma335;
 
 namespace Routey_Backend.Logic
 {
@@ -10,42 +14,31 @@ namespace Routey_Backend.Logic
         private readonly RouteyDB _context;
         public async Task FileParseAsync(string filename)
         {
-            var lines = await File.ReadAllLinesAsync(filename);
-            var routes = new List<Routes>();
-
-            foreach (var line in lines)
+            
+            var config = new CsvConfiguration(CultureInfo.InvariantCulture)
             {
-                var parts = line.Split(';'); // vagy egyedi logika
-                if (parts.Length >= 2)
-                {
-                    //agency_id,
-                    //route_id,
-                    //route_short_name,
-                    //route_long_name,
-                    //route_type,
-                    //route_desc,
-                    //route_color,
-                    //route_text_color,
-                    //route_sort_order
+                HasHeaderRecord = true,
+                Delimiter = ",",
+                HeaderValidated = null,
+                MissingFieldFound = null,
+                
 
-                    routes.Add(new Routes
-                    {
-                        AgencyId = parts[0],
-                        RouteId = int.Parse(parts[1]),
-                        RouteShortName = parts[2],
-                        RouteLongName = parts[3],
-                        RouteType = parts[4],
-                        RouteDesc = parts[5],
-                        RouteColor = parts[6],
-                        RouteTextColor = parts[7],
-                        RouteSortOrder = parts[8]
+            };
 
-                    });
-                }
+            using var reader = new StreamReader(filename);
+            using var csv = new CsvReader(reader, config);
+
+            try
+            {
+                var records = csv.GetRecords<Routes>().ToList(); 
+                _context.Routes.AddRange(records);
+                await _context.SaveChangesAsync();
             }
-
-            _context.Routes.AddRange(routes);
-            await _context.SaveChangesAsync();
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Hiba történt a fájl feldolgozása során: {ex.Message}");
+                throw;
+            }
         }
         public RoutesParser(RouteyDB context)
         {

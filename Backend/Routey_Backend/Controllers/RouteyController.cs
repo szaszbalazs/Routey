@@ -1,6 +1,10 @@
 ﻿using Microsoft.AspNetCore.Cors;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore.ChangeTracking;
+using Routey_Backend.Logic;
 using Routey_Backend.Logic.Interfaces;
+using Routey_Backend.Models;
+using Routey_Backend.Repository;
 using TransitRealtime;
 
 // For more information on enabling Web API for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
@@ -11,32 +15,20 @@ namespace Routey_Backend.Controllers
     [ApiController]
     public class RouteyController : ControllerBase
     {
-        
+        private readonly ILogic _logic;
+
+        public RouteyController(ILogic logic)
+        {
+            _logic = logic;
+        }
+
 
         // GET: api/Routey
-        [HttpGet]
-        public async Task<IEnumerable<FeedEntity>> Get()
+        [HttpGet("debug")]
+        public IActionResult Get()
         {
-
-            var url = "https://go.bkk.hu/api/query/v1/ws/gtfs-rt/full/VehiclePositions.pb?key=" + environment.GetEnvironmentKey(); // Replace this
-
-            var results = new List<FeedEntity>();
-
-            using var client = new HttpClient();
-            var response = await client.GetAsync(url);
-
-            if (response.IsSuccessStatusCode)
-            {
-                var stream = await response.Content.ReadAsStreamAsync();
-                var feed = FeedMessage.Parser.ParseFrom(stream);
-
-
-                foreach (var entity in feed.Entity)
-                {
-                    results.Add(entity);
-                }
-            }
-            return results;
+            var list = _logic.Get();
+            return Ok(list);
         }
 
         // GET api/<RouteyController>/5

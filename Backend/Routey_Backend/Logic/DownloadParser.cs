@@ -53,6 +53,7 @@ namespace Routey_Backend.Logic
 
                     // Kitömörítés opcionálisan automatikusan is hívható
                     Decompress(filePath,"gtfs_kicsomagolva");
+                    //Console.WriteLine("szeretlek bogyó <3")
                 }
                 else
                 {

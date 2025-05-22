@@ -15,26 +15,36 @@ namespace Routey_Backend
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            // Add services to the container.
-
             builder.Services.AddControllers();
-            // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             builder.Services.AddEndpointsApiExplorer();
-            builder.Services.AddSwaggerGen();
+
+            builder.Services.AddSwaggerGen(options =>
+            {
+                options.SwaggerDoc("v1", new Microsoft.OpenApi.Models.OpenApiInfo
+                {
+
+                    Version = "v1",
+                    Title = "Routey API",
+                    Description = "API for public transit routing data"
+                });
+            });
 
             builder.Services.AddCors(options =>
             {
                 options.AddPolicy("AllowAll", builder =>
                 {
                     builder
-                        .AllowAnyOrigin()   
+                        .AllowAnyOrigin()
                         .AllowAnyMethod()
                         .AllowAnyHeader();
                 });
             });
 
-            builder.Services.AddDbContext<RouteyDB>(options => 
-            options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+            builder.Services.AddDbContext<RouteyDB>(options =>
+                options.UseInMemoryDatabase("RouteyInMemoryDb"));
+
+            builder.Services.AddScoped<ILogic, RouteyLogic>();
+            builder.Services.AddScoped<DownloadParser>();
 
             var app = builder.Build();
 
@@ -43,12 +53,10 @@ namespace Routey_Backend
                 try
                 {
                     var dbContext = scope.ServiceProvider.GetRequiredService<RouteyDB>();
-                    dbContext.Database.EnsureCreated();
-                    DownloadParser dp = new DownloadParser(dbContext);
+
+                    var dp = scope.ServiceProvider.GetRequiredService<DownloadParser>();
                     await dp.Download();
                     await dp.DbSet();
-                    ILogic routeyLogic = new RouteyLogic(dbContext);
-                    Console.WriteLine(routeyLogic.Get(01410));
                 }
                 catch (Exception ex)
                 {
@@ -57,31 +65,20 @@ namespace Routey_Backend
                 }
             }
 
-
-
-
-            // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
             {
                 app.UseSwagger();
                 app.UseSwaggerUI();
             }
-            
             app.UseRouting();
-
             app.UseHttpsRedirection();
             app.UseCors("AllowAll");
             app.UseAuthorization();
 
-
             app.MapControllers();
 
-           
-
             app.Run();
-
-            
-
         }
     }
+
 }
