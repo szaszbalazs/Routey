@@ -41,6 +41,27 @@
           }
         }
       }
+    },
+    "/api/Routey/StopsByVehicle": {
+      "get": {
+        "tags": [
+          "Routey"
+        ],
+        "parameters": [
+          {
+            "name": "vehicle",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
     }
   },
   "components": { }

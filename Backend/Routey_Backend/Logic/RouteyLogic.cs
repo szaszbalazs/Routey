@@ -54,21 +54,51 @@ namespace Routey_Backend.Logic
             return nearestStops;
         }
 
-        public List<StopDTO> FindStopsByVehicle(string VehicleName) 
+        public List<StopDTO> FindStopsByVehicle(string vehicleName)
         {
-            var stops = new List<StopDTO>();
-            var tripId = _context.Routes.FirstOrDefault(t => t.RouteShortName == VehicleName)?.RouteId;
+            var resultStops = new List<StopDTO>();
 
-            foreach (var item in _context.Trips) {
-                if (item.RouteId == tripId && item.DirectionId == 0) {
-                    stops.Add(new StopDTO {
-                        name = item.TripHeadsign,
-                        latitude = item.TripLat,
-                        longitude = item.TripLon
+            var routeId = _context.Routes
+                .FirstOrDefault(r => r.RouteShortName == vehicleName)?.RouteId;
+
+            if (routeId == null)
+                return resultStops;
+
+            var tripsForRoute = _context.Trips
+                .Where(t => t.RouteId == routeId)
+                .ToList();
+
+            if (!tripsForRoute.Any())
+                return resultStops;
+
+            var selectedTripId = tripsForRoute.First().TripId;
+
+            var stopTimes = _context.StopTimes
+                .Where(st => st.TripId == selectedTripId)
+                .OrderBy(st => st.StopSequence)
+                .ToList();
+
+            var stopIds = stopTimes.Select(st => st.StopId).ToList();
+
+            var stops = _context.Stops
+                .Where(s => stopIds.Contains(s.StopId))
+                .ToList();
+
+            foreach (var stopTime in stopTimes)
+            {
+                var stop = stops.FirstOrDefault(s => s.StopId == stopTime.StopId);
+                if (stop != null)
+                {
+                    resultStops.Add(new StopDTO
+                    {
+                        name = stop.StopName,
+                        latitude = stop.StopLat,
+                        longitude = stop.StopLon
                     });
-                
                 }
             }
+
+            return resultStops;
         }
 
         public RouteyLogic(RouteyDB context) {

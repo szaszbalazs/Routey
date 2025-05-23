@@ -9,6 +9,7 @@ namespace Routey_Backend.Logic.Interfaces
         IEnumerable<T> Get<T>() where T : class;
         public double Haversine(double lat1, double lon1, double lat2, double lon2);
         public List<StopDTO> FindNearestStops(string[] coords, List<Stops> allStops);
+        public List<StopDTO> FindStopsByVehicle(string VehicleName);
     }
 
 }

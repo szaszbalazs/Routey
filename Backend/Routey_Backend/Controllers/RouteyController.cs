@@ -39,6 +39,12 @@ namespace Routey_Backend.Controllers
             return Ok(result);
         }
 
+        [HttpGet("StopsByVehicle")]
+        public IActionResult GetStopsByVehicle([FromQuery] string vehicle) 
+        {
+            return Ok(_logic.FindStopsByVehicle(vehicle));
+        }
+
         //// GET: api/Routey
         //[HttpGet("shapes")]
         //public IActionResult GetShapes()
