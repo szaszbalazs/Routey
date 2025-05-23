@@ -1,105 +1,58 @@
 [
   {
     "ContainingType": "Routey_Backend.Controllers.RouteyController",
-    "Method": "Post",
-    "RelativePath": "api/Routey",
-    "HttpMethod": "POST",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [
-      {
-        "Name": "value",
-        "Type": "System.String",
-        "IsRequired": true
-      }
-    ],
-    "ReturnTypes": [
-      {
-        "Type": "System.Void",
-        "MediaTypes": [],
-        "StatusCode": 200
-      }
-    ]
-  },
-  {
-    "ContainingType": "Routey_Backend.Controllers.RouteyController",
-    "Method": "Get",
-    "RelativePath": "api/Routey/{id}",
+    "Method": "GetPathways",
+    "RelativePath": "api/Routey/pathways",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
-    "Parameters": [
-      {
-        "Name": "id",
-        "Type": "System.Int32",
-        "IsRequired": true
-      }
-    ],
-    "ReturnTypes": [
-      {
-        "Type": "System.String",
-        "MediaTypes": [
-          "text/plain",
-          "application/json",
-          "text/json"
-        ],
-        "StatusCode": 200
-      }
-    ]
+    "Parameters": [],
+    "ReturnTypes": []
   },
   {
     "ContainingType": "Routey_Backend.Controllers.RouteyController",
-    "Method": "Put",
-    "RelativePath": "api/Routey/{id}",
-    "HttpMethod": "PUT",
+    "Method": "GetRoutes",
+    "RelativePath": "api/Routey/routes",
+    "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
-    "Parameters": [
-      {
-        "Name": "id",
-        "Type": "System.Int32",
-        "IsRequired": true
-      },
-      {
-        "Name": "value",
-        "Type": "System.String",
-        "IsRequired": true
-      }
-    ],
-    "ReturnTypes": [
-      {
-        "Type": "System.Void",
-        "MediaTypes": [],
-        "StatusCode": 200
-      }
-    ]
+    "Parameters": [],
+    "ReturnTypes": []
   },
   {
     "ContainingType": "Routey_Backend.Controllers.RouteyController",
-    "Method": "Delete",
-    "RelativePath": "api/Routey/{id}",
-    "HttpMethod": "DELETE",
+    "Method": "GetShapes",
+    "RelativePath": "api/Routey/shapes",
+    "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
-    "Parameters": [
-      {
-        "Name": "id",
-        "Type": "System.Int32",
-        "IsRequired": true
-      }
-    ],
-    "ReturnTypes": [
-      {
-        "Type": "System.Void",
-        "MediaTypes": [],
-        "StatusCode": 200
-      }
-    ]
+    "Parameters": [],
+    "ReturnTypes": []
   },
   {
     "ContainingType": "Routey_Backend.Controllers.RouteyController",
-    "Method": "Get",
-    "RelativePath": "api/Routey/debug",
+    "Method": "GetStopTimes",
+    "RelativePath": "api/Routey/stop_times",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Routey_Backend.Controllers.RouteyController",
+    "Method": "GetStops",
+    "RelativePath": "api/Routey/stops",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Routey_Backend.Controllers.RouteyController",
+    "Method": "GetTrips",
+    "RelativePath": "api/Routey/trips",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,

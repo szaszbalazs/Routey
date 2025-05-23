@@ -9,10 +9,10 @@ namespace Routey_Backend.Models
         public int ID { get; set; }
 
         [Name("shape_id")]
-        public int ShapeId { get; set; }
+        public string? ShapeId { get; set; }
 
         [Name("shape_pt_sequence")]
-        public int ShapePtSequence { get; set; }
+        public string? ShapePtSequence { get; set; }
 
         [Name("shape_pt_lat")]
         public double ShapePtLat { get; set; }

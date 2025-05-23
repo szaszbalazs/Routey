@@ -33,6 +33,6 @@ namespace Routey_Backend.Models
         public string ParentStation { get; set; }
 
         [Name("wheelchair_boarding")]
-        public int WheelchairBoarding { get; set; }
+        public string? WheelchairBoarding { get; set; }
     }
 }

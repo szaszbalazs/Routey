@@ -2,12 +2,10 @@
 
 namespace Routey_Backend.Logic.Interfaces
 {
+   
     public interface ILogic
     {
-        public interface ILogic
-        {
-            IEnumerable<T> Get<T>() where T : class;
-        }
-
+        IEnumerable<T> Get<T>() where T : class;
     }
+
 }

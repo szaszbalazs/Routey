@@ -22,42 +22,49 @@ namespace Routey_Backend.Controllers
             _logic = logic;
         }
 
-
         // GET: api/Routey
         [HttpGet("routes")]
-        public IActionResult Get()
+        public IActionResult GetRoutes()
         {
-            return Ok(_logic.;
-        }
-        // GET: api/Routey
-        [HttpGet("shapes")]
-        public IActionResult Get()
-        {
-            var list = _logic.Get();
-            return Ok(list);
-        }
-        // GET: api/Routey
-        [HttpGet("stops")]
-        public IActionResult Get()
-        {
-            var list = _logic.Get();
-            return Ok(list);
-        }
-        // GET: api/Routey
-        [HttpGet("stop_times")]
-        public IActionResult Get()
-        {
-            var list = _logic.Get();
-            return Ok(list);
-        }
-        // GET: api/Routey
-        [HttpGet("trips")]
-        public IActionResult Get()
-        {
-            var list = _logic.Get();
-            return Ok(list);
+            return Ok(_logic.Get<Routes>());
         }
 
+        // GET: api/Routey
+        [HttpGet("shapes")]
+        public IActionResult GetShapes()
+        {
+            return Ok(_logic.Get<Shapes>());
+        }
+
+        // GET: api/Routey
+        [HttpGet("stops")]
+        public IActionResult GetStops()
+        {
+            return Ok(_logic.Get<Stops>());
+        }
+
+        // GET: api/Routey
+        [HttpGet("stop_times")]
+        public IActionResult GetStopTimes()
+        {
+            return Ok(_logic.Get<StopTimes>());
+        }
+
+        // GET: api/Routey
+        [HttpGet("trips")]
+        public IActionResult GetTrips()
+        {
+            return Ok(_logic.Get<Trips>());
+        }
+
+        // GET: api/Routey
+        [HttpGet("pathways")]
+        public IActionResult GetPathways()
+        {
+            return Ok(_logic.Get<Pathways>());
+        }
+
+        /*
         // GET api/<RouteyController>/5
         [HttpGet("{id}")]
         [EnableCors]
@@ -82,6 +89,6 @@ namespace Routey_Backend.Controllers
         [HttpDelete("{id}")]
         public void Delete(int id)
         {
-        }
+        }*/
     }
 }

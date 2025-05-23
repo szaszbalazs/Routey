@@ -21,7 +21,7 @@ namespace Routey_Backend.Models
         public string TripHeadsign { get; set; }
 
         [Name("direction_id")]
-        public int DirectionId { get; set; } // 0 = egyik irány, 1 = másik
+        public int DirectionId { get; set; }
 
         [Name("block_id")]
         public string BlockId { get; set; }
@@ -30,9 +30,9 @@ namespace Routey_Backend.Models
         public string ShapeId { get; set; }
 
         [Name("wheelchair_accessible")]
-        public int WheelchairAccessible { get; set; } // 0 = nincs info, 1 = elérhető, 2 = nem elérhető
+        public string? WheelchairAccessible { get; set; }
 
         [Name("bikes_allowed")]
-        public int BikesAllowed { get; set; } // 0 = nincs info, 1 = engedélyezett, 2 = tiltott
+        public string? BikesAllowed { get; set; }
     }
 }
