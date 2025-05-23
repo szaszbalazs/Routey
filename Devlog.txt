@@ -2,14 +2,12 @@ TODO:
 -map responsivity
 -searchbar with autofill
 -Map-on kirajzolása a két kijelölt pontnak.
--Backend válasz (Backend már válaszol, de nem értelmeset.
--backendnek küldés
--adatbázis kialakítása
+-Backend válasz (Backend már válaszol, értelmeset.)
+-backendnek küldés (backendnek elküldi korrekten a kezdőkoordinátákat)
+-adatbázis kialakítása (KB kész, át kéne állni sql szerver alapúra)
 -cache
 -teszt
 -A menetrendes GTFS frissül. Lehetne, hogy pár naponta lepullolja és az adatbázisba belöki a changeket. (Akár erre ki is lehetne térni az implementációnál majd.)
-
-
 
 2025.04.21.
 -Megtanultam hogy kell bootstrappet és komponenst generálni a projektbe
@@ -20,7 +18,7 @@ TODO:
 -Nominatim -Geocode addressekhez való hozzárendelése (amúgy erről írhatnék irodalomkutatásban).
 -leaflet geocoder added.
 
-20205.05.10
+2025.05.10
 -Lehet a mappon kattintani kiírja az addresst.
 -search inputokba ha irogálok elmenti a koordinátáit a helyeknek.
 -CORS
@@ -39,3 +37,7 @@ routes -> kezdőmegálló és végmegálló + járatinfók
 - Már működik a controller, vissza tudom adni a letöltött doksi-t json-ben beformázva.
 -Van egy olyan probléma, hogy a DBContext-et egyszerre csak egy példányban futtatva nem képes aszinkron viselkedésre. Ez egy elég kritikus hiba
 útvonalkeresőnél! TODO!!!
+
+2025.05.23
+-Az inmemory DB-vel majdnem 9 giga ramot felzabál.
+-működik a db, controllerrel lehet get-elni az összes táblát bár kicsit meg kell spékelni a böngészőt, mert kifogy a ramból. 

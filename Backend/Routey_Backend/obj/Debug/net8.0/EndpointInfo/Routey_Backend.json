@@ -18,58 +18,22 @@
         }
       }
     },
-    "/api/Routey/shapes": {
+    "/api/Routey/NearestStop": {
       "get": {
         "tags": [
           "Routey"
         ],
-        "responses": {
-          "200": {
-            "description": "OK"
+        "parameters": [
+          {
+            "name": "coords",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
           }
-        }
-      }
-    },
-    "/api/Routey/stops": {
-      "get": {
-        "tags": [
-          "Routey"
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        }
-      }
-    },
-    "/api/Routey/stop_times": {
-      "get": {
-        "tags": [
-          "Routey"
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        }
-      }
-    },
-    "/api/Routey/trips": {
-      "get": {
-        "tags": [
-          "Routey"
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        }
-      }
-    },
-    "/api/Routey/pathways": {
-      "get": {
-        "tags": [
-          "Routey"
         ],
         "responses": {
           "200": {

@@ -1,58 +1,24 @@
 [
   {
     "ContainingType": "Routey_Backend.Controllers.RouteyController",
-    "Method": "GetPathways",
-    "RelativePath": "api/Routey/pathways",
+    "Method": "GetNearestStop",
+    "RelativePath": "api/Routey/NearestStop",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
-    "Parameters": [],
+    "Parameters": [
+      {
+        "Name": "coords",
+        "Type": "System.String[]",
+        "IsRequired": false
+      }
+    ],
     "ReturnTypes": []
   },
   {
     "ContainingType": "Routey_Backend.Controllers.RouteyController",
     "Method": "GetRoutes",
     "RelativePath": "api/Routey/routes",
-    "HttpMethod": "GET",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [],
-    "ReturnTypes": []
-  },
-  {
-    "ContainingType": "Routey_Backend.Controllers.RouteyController",
-    "Method": "GetShapes",
-    "RelativePath": "api/Routey/shapes",
-    "HttpMethod": "GET",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [],
-    "ReturnTypes": []
-  },
-  {
-    "ContainingType": "Routey_Backend.Controllers.RouteyController",
-    "Method": "GetStopTimes",
-    "RelativePath": "api/Routey/stop_times",
-    "HttpMethod": "GET",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [],
-    "ReturnTypes": []
-  },
-  {
-    "ContainingType": "Routey_Backend.Controllers.RouteyController",
-    "Method": "GetStops",
-    "RelativePath": "api/Routey/stops",
-    "HttpMethod": "GET",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [],
-    "ReturnTypes": []
-  },
-  {
-    "ContainingType": "Routey_Backend.Controllers.RouteyController",
-    "Method": "GetTrips",
-    "RelativePath": "api/Routey/trips",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
