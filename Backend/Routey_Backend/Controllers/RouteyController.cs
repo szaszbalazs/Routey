@@ -6,6 +6,7 @@ using Routey_Backend.Logic;
 using Routey_Backend.Logic.Interfaces;
 using Routey_Backend.Models;
 using Routey_Backend.Repository;
+using System.Reflection.Metadata.Ecma335;
 using System.Runtime.CompilerServices;
 using TransitRealtime;
 
@@ -24,9 +25,8 @@ namespace Routey_Backend.Controllers
             _logic = logic;
         }
 
-        // GET: api/Routey 
-        //gyakorlatilag semmi információt nem ad, csak annyit, hogy sikerült betölteni a db-be az adatokat.
-        [HttpGet("routes")]
+        // GET: api/Routey
+        [HttpGet("Routes")]
         public IActionResult GetRoutes()
         {
             return Ok(_logic.Get<Routes>());
@@ -35,76 +35,86 @@ namespace Routey_Backend.Controllers
         [HttpGet("NearestStop")]
         public IActionResult GetNearestStop([FromQuery] string[] coords)
         {
-            var result = _logic.FindNearestStops(coords,_logic.Get<Stops>().ToList());
+            var result = _logic.FindNearestStops(coords);
             return Ok(result);
         }
 
         [HttpGet("StopsByVehicle")]
-        public IActionResult GetStopsByVehicle([FromQuery] string vehicle) 
+        public IActionResult GetStopsByVehicle([FromQuery] string vehicle)
         {
             return Ok(_logic.FindStopsByVehicle(vehicle));
         }
 
-        //// GET: api/Routey
-        //[HttpGet("shapes")]
-        //public IActionResult GetShapes()
-        //{
-        //    return Ok(_logic.Get<Shapes>());
-        //}
 
-        //// GET: api/Routey
-        //[HttpGet("stops")]
-        //public IActionResult GetStops()
-        //{
-        //    return Ok(_logic.Get<Stops>());
-        //}
-
-        //// GET: api/Routey
-        //[HttpGet("stop_times")]
-        //public IActionResult GetStopTimes()
-        //{
-        //    return Ok(_logic.Get<StopTimes>());
-        //}
-
-        //// GET: api/Routey
-        //[HttpGet("trips")]
-        //public IActionResult GetTrips()
-        //{
-        //    return Ok(_logic.Get<Trips>());
-        //}
-
-        //// GET: api/Routey
-        //[HttpGet("pathways")]
-        //public IActionResult GetPathways()
-        //{
-        //    return Ok(_logic.Get<Pathways>());
-        //}
-
-        /*
-        // GET api/<RouteyController>/5
-        [HttpGet("{id}")]
-        [EnableCors]
-        public string Get(int id)
+        //startStopId, endStopId, departureTime
+        [HttpPost("FindRoute")]
+        public ActionResult<Journey> FindRoute([FromQuery] string[] parameters)
         {
-            return "value";
+            var departure = TimeSpan.Parse(parameters[2]);
+
+            var journey = _logic.FindOptimalRoute(
+                parameters[0],
+                parameters[1],
+                departure);
+
+            return Ok(journey);
         }
 
-        // POST api/<RouteyController>
-        [HttpPost]
-        public void Post([FromBody]string value)
+        //kellene egy, ami timespanen belül megadja egy megálló tripjeit
+        //Másik a tripId-hez serve-el shape-et
+        
+        [HttpGet("GetShapesByStopId")]
+        public IActionResult GetShapesByStopId(
+            [FromQuery] string stopID,
+            [FromQuery] TimeSpan? begin = null,
+            [FromQuery] TimeSpan? end = null)
         {
+            TimeSpan finalBegin = begin ?? DateTime.Now.TimeOfDay;
+            TimeSpan finalEnd = end ?? finalBegin.Add(TimeSpan.FromMinutes(2));
+
+            var trips = _logic.GetTripsByTimeAtStop(_logic.GetStop(stopID), finalBegin, finalEnd);
+
+
+            return Ok(_logic.GetShapesByTripID(trips.First().TripId));
         }
 
-        // PUT api/<RouteyController>/5
-        [HttpPut("{id}")]
-        public void Put(int id, [FromBody]string value)
-        {
+        [HttpGet("GetShapesByTripID")]
+        public IActionResult GetShapesByTripID(
+            [FromQuery] string tripID){
+
+            return Ok(_logic.GetShapesByTripID(tripID));
         }
 
-        // DELETE api/<RouteyController>/5
-        [HttpDelete("{id}")]
-        public void Delete(int id)
+        [HttpGet("GetTripsByTimeAtStop")]
+        public IActionResult GetTripsByTimeAtStop(
+            [FromQuery] string stopID,
+            [FromQuery] TimeSpan? begin = null,
+            [FromQuery] TimeSpan? end = null)
         {
-        }*/
+            TimeSpan finalBegin = begin ?? DateTime.Now.TimeOfDay;
+            TimeSpan finalEnd = end ?? finalBegin.Add(TimeSpan.FromMinutes(2));
+
+            var trips = _logic.GetTripsByTimeAtStop(_logic.GetStop(stopID), finalBegin, finalEnd);
+
+            return Ok(trips);
+        }
+
+        //start, end form: "lan,lon"
+        [HttpGet("PlanJourney")]
+        public IActionResult PlanJourney([FromQuery] string startCoords, [FromQuery] string endCoords, [FromQuery] string clientTime)
+        {
+            var startArray = startCoords.Split(',');
+            var endArray = endCoords.Split(',');
+            var clientTimeParsed = TimeSpan.Parse(clientTime);
+
+            var startStop = _logic.FindNearestStops(startArray).FirstOrDefault();
+            var endStop = _logic.FindNearestStops(endArray).FirstOrDefault();
+            var result = _logic.FindOptimalRoute(
+                startStop.stopId,
+                endStop.stopId,
+                clientTimeParsed);
+
+            return Ok(result);
+        }
     }
 }

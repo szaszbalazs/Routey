@@ -1,6 +1,100 @@
 [
   {
     "ContainingType": "Routey_Backend.Controllers.RouteyController",
+    "Method": "FindRoute",
+    "RelativePath": "api/Routey/FindRoute",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "parameters",
+        "Type": "System.String[]",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "Routey_Backend.Models.Journey",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "Routey_Backend.Controllers.RouteyController",
+    "Method": "GetShapesByStopId",
+    "RelativePath": "api/Routey/GetShapesByStopId",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "stopID",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "begin",
+        "Type": "System.Nullable\u00601[[System.TimeSpan, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      },
+      {
+        "Name": "end",
+        "Type": "System.Nullable\u00601[[System.TimeSpan, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Routey_Backend.Controllers.RouteyController",
+    "Method": "GetShapesByTripID",
+    "RelativePath": "api/Routey/GetShapesByTripID",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "tripID",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Routey_Backend.Controllers.RouteyController",
+    "Method": "GetTripsByTimeAtStop",
+    "RelativePath": "api/Routey/GetTripsByTimeAtStop",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "stopID",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "begin",
+        "Type": "System.Nullable\u00601[[System.TimeSpan, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      },
+      {
+        "Name": "end",
+        "Type": "System.Nullable\u00601[[System.TimeSpan, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Routey_Backend.Controllers.RouteyController",
     "Method": "GetNearestStop",
     "RelativePath": "api/Routey/NearestStop",
     "HttpMethod": "GET",
@@ -17,8 +111,34 @@
   },
   {
     "ContainingType": "Routey_Backend.Controllers.RouteyController",
+    "Method": "PlanJourney",
+    "RelativePath": "api/Routey/PlanJourney",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "startCoords",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "endCoords",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "clientTime",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Routey_Backend.Controllers.RouteyController",
     "Method": "GetRoutes",
-    "RelativePath": "api/Routey/routes",
+    "RelativePath": "api/Routey/Routes",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,

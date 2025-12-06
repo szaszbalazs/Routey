@@ -6,7 +6,7 @@
     "version": "v1"
   },
   "paths": {
-    "/api/Routey/routes": {
+    "/api/Routey/Routes": {
       "get": {
         "tags": [
           "Routey"
@@ -62,7 +62,293 @@
           }
         }
       }
+    },
+    "/api/Routey/FindRoute": {
+      "post": {
+        "tags": [
+          "Routey"
+        ],
+        "parameters": [
+          {
+            "name": "parameters",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/Journey"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Journey"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Journey"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Routey/GetShapesByStopId": {
+      "get": {
+        "tags": [
+          "Routey"
+        ],
+        "parameters": [
+          {
+            "name": "stopID",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "begin",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-span"
+            }
+          },
+          {
+            "name": "end",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-span"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Routey/GetShapesByTripID": {
+      "get": {
+        "tags": [
+          "Routey"
+        ],
+        "parameters": [
+          {
+            "name": "tripID",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Routey/GetTripsByTimeAtStop": {
+      "get": {
+        "tags": [
+          "Routey"
+        ],
+        "parameters": [
+          {
+            "name": "stopID",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "begin",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-span"
+            }
+          },
+          {
+            "name": "end",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-span"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Routey/PlanJourney": {
+      "get": {
+        "tags": [
+          "Routey"
+        ],
+        "parameters": [
+          {
+            "name": "startCoords",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "endCoords",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "clientTime",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
     }
   },
-  "components": { }
+  "components": {
+    "schemas": {
+      "Journey": {
+        "type": "object",
+        "properties": {
+          "stopId": {
+            "type": "string",
+            "nullable": true
+          },
+          "arrivalTime": {
+            "type": "string",
+            "format": "date-span"
+          },
+          "segments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/JourneySegment"
+            },
+            "nullable": true
+          },
+          "numberOfTransfers": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "errorMessage": {
+            "type": "string",
+            "nullable": true
+          },
+          "totalTravelTime": {
+            "type": "string",
+            "format": "date-span",
+            "readOnly": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "JourneySegment": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "nullable": true
+          },
+          "tripId": {
+            "type": "string",
+            "nullable": true
+          },
+          "routeId": {
+            "type": "string",
+            "nullable": true
+          },
+          "boardingStop": {
+            "type": "string",
+            "nullable": true
+          },
+          "boardingTime": {
+            "type": "string",
+            "format": "date-span"
+          },
+          "alightingStop": {
+            "type": "string",
+            "nullable": true
+          },
+          "alightingTime": {
+            "type": "string",
+            "format": "date-span"
+          },
+          "vehicleName": {
+            "type": "string",
+            "nullable": true
+          },
+          "tripShape": {
+            "$ref": "#/components/schemas/Shapes"
+          },
+          "boardingStopName": {
+            "type": "string",
+            "nullable": true,
+            "readOnly": true
+          },
+          "alightingStopName": {
+            "type": "string",
+            "nullable": true,
+            "readOnly": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Shapes": {
+        "type": "object",
+        "properties": {
+          "shapeId": {
+            "type": "string",
+            "nullable": true
+          },
+          "shapePtSequence": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "shapePtLat": {
+            "type": "number",
+            "format": "double"
+          },
+          "shapePtLon": {
+            "type": "number",
+            "format": "double"
+          },
+          "shapeDistTraveled": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
 }

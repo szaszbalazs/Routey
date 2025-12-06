@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { latLng } from 'leaflet';
+import { GeocodeResult, ReverseGeocodeResult } from '../map/types/types';
 
 @Injectable({
   providedIn: 'root'
@@ -32,21 +33,13 @@ export class SideBarMapServiceService {
     
     return returnData!;
   }
-  
+
+  async searchAddress(query: string): Promise<any[]> {
+    
+    if (!query || query.length < 3) return [];
+    const url = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query)}`;
+    const response = await fetch(url);
+    return await response.json();
+  } 
 }
 
-interface GeocodeResult {
-  lat: string;
-  lon: string;
-}
-
-interface ReverseGeocodeResult {
-  display_name: string;
-  address: {
-    road?: string;
-    city?: string;
-    state?: string;
-    country?: string;
-    postcode?: string;
-  };
-}

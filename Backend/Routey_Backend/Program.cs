@@ -1,4 +1,4 @@
-
+Ôªø
 using Microsoft.EntityFrameworkCore;
 using Routey_Backend.Logic;
 using Routey_Backend.Logic.Interfaces;
@@ -40,9 +40,18 @@ namespace Routey_Backend
                         .AllowAnyHeader();
                 });
             });
-
+            
+            /*
             builder.Services.AddDbContext<RouteyDB>(options =>
                 options.UseInMemoryDatabase("RouteyInMemoryDb"));
+            */
+            
+            builder.Services.AddDbContext<RouteyDB>(options => options.UseSqlite("Data Source=bkk_gtfs.db"));
+
+            /*
+            builder.Services.AddDbContext<RouteyDB>(options =>
+                options.UseSqlServer("Server=(localdb)\\mssqllocaldb;Database=RouteyDB;Trusted_Connection=True;MultipleActiveResultSets=True;TrustServerCertificate=True"));
+            */
 
             builder.Services.AddScoped<ILogic, RouteyLogic>();
             builder.Services.AddScoped<DownloadParser>();
@@ -54,19 +63,40 @@ namespace Routey_Backend
                 try
                 {
                     var dbContext = scope.ServiceProvider.GetRequiredService<RouteyDB>();
-
                     var dp = scope.ServiceProvider.GetRequiredService<DownloadParser>();
-                    await dp.Download();
-                    await dp.DbSet();
+
+                    await dbContext.Database.EnsureCreatedAsync();
+
+                    if (!await dbContext.Stops.AnyAsync())
+                    {
+                        await dp.ClearDatabase();
+                        await dp.Download();
+                        await dp.DbSet();
+                    }
+                    else
+                    {
+                        if (await Repository.DailyUpdater.NeedsUpdateAsync())
+                        {
+
+                            await dbContext.Database.EnsureDeletedAsync();
+                            await dbContext.Database.EnsureCreatedAsync();
+
+                            await dp.ClearDatabase();
+                            await dp.Download();
+                            await dp.DbSet();
+
+                            Repository.DailyUpdater.SaveLastUpdateDate();
+                        }
+                    }
                 }
                 catch (Exception ex)
                 {
-                    Console.WriteLine("Hiba a letˆltÈs/parszol·s sor·n: " + ex.Message);
+                    Console.WriteLine("Hiba a let√∂lt√©s/parszol√°s sor√°n: " + ex.Message);
                     Console.WriteLine(ex.StackTrace);
                 }
             }
 
-            if (app.Environment.IsDevelopment())
+            if (app.Environment.IsDevelopment()) 
             {
                 app.UseSwagger();
                 app.UseSwaggerUI();

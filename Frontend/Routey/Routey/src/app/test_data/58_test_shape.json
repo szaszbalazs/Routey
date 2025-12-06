@@ -1,0 +1,2130 @@
+[
+  {
+    "id": 321217,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586137",
+    "shapePtLat": 47.436603,
+    "shapePtLon": 19.039548,
+    "shapeDistTraveled": 0
+  },
+  {
+    "id": 321218,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586138",
+    "shapePtLat": 47.43654,
+    "shapePtLon": 19.039526,
+    "shapeDistTraveled": 10
+  },
+  {
+    "id": 321219,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586139",
+    "shapePtLat": 47.43658,
+    "shapePtLon": 19.039283,
+    "shapeDistTraveled": 29
+  },
+  {
+    "id": 321220,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586140",
+    "shapePtLat": 47.43662,
+    "shapePtLon": 19.039015,
+    "shapeDistTraveled": 50
+  },
+  {
+    "id": 321221,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586141",
+    "shapePtLat": 47.436652,
+    "shapePtLon": 19.038804,
+    "shapeDistTraveled": 66
+  },
+  {
+    "id": 321222,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586142",
+    "shapePtLat": 47.436688,
+    "shapePtLon": 19.038597,
+    "shapeDistTraveled": 82
+  },
+  {
+    "id": 321223,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586143",
+    "shapePtLat": 47.436701,
+    "shapePtLon": 19.038527,
+    "shapeDistTraveled": 87
+  },
+  {
+    "id": 321224,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586144",
+    "shapePtLat": 47.436722,
+    "shapePtLon": 19.038407,
+    "shapeDistTraveled": 96
+  },
+  {
+    "id": 321225,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586145",
+    "shapePtLat": 47.436745,
+    "shapePtLon": 19.038277,
+    "shapeDistTraveled": 106
+  },
+  {
+    "id": 321226,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586146",
+    "shapePtLat": 47.436755,
+    "shapePtLon": 19.038219,
+    "shapeDistTraveled": 110
+  },
+  {
+    "id": 321227,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586147",
+    "shapePtLat": 47.436785,
+    "shapePtLon": 19.038048,
+    "shapeDistTraveled": 123
+  },
+  {
+    "id": 321228,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586148",
+    "shapePtLat": 47.436818,
+    "shapePtLon": 19.037886,
+    "shapeDistTraveled": 136
+  },
+  {
+    "id": 321229,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586149",
+    "shapePtLat": 47.436863,
+    "shapePtLon": 19.037764,
+    "shapeDistTraveled": 146
+  },
+  {
+    "id": 321230,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586150",
+    "shapePtLat": 47.436911,
+    "shapePtLon": 19.037686,
+    "shapeDistTraveled": 154
+  },
+  {
+    "id": 321231,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586151",
+    "shapePtLat": 47.436967,
+    "shapePtLon": 19.037622,
+    "shapeDistTraveled": 162
+  },
+  {
+    "id": 321232,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586152",
+    "shapePtLat": 47.437084,
+    "shapePtLon": 19.037526,
+    "shapeDistTraveled": 177
+  },
+  {
+    "id": 321233,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586153",
+    "shapePtLat": 47.43788,
+    "shapePtLon": 19.037039,
+    "shapeDistTraveled": 273
+  },
+  {
+    "id": 321234,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586154",
+    "shapePtLat": 47.438102,
+    "shapePtLon": 19.03691,
+    "shapeDistTraveled": 300
+  },
+  {
+    "id": 321235,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586155",
+    "shapePtLat": 47.438192,
+    "shapePtLon": 19.036921,
+    "shapeDistTraveled": 310
+  },
+  {
+    "id": 321236,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586156",
+    "shapePtLat": 47.438231,
+    "shapePtLon": 19.036944,
+    "shapeDistTraveled": 315
+  },
+  {
+    "id": 321237,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586157",
+    "shapePtLat": 47.438262,
+    "shapePtLon": 19.036978,
+    "shapeDistTraveled": 319
+  },
+  {
+    "id": 321238,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586158",
+    "shapePtLat": 47.438289,
+    "shapePtLon": 19.037045,
+    "shapeDistTraveled": 325
+  },
+  {
+    "id": 321239,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586159",
+    "shapePtLat": 47.438298,
+    "shapePtLon": 19.037105,
+    "shapeDistTraveled": 330
+  },
+  {
+    "id": 321240,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586160",
+    "shapePtLat": 47.438318,
+    "shapePtLon": 19.037309,
+    "shapeDistTraveled": 346
+  },
+  {
+    "id": 321241,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586161",
+    "shapePtLat": 47.438011,
+    "shapePtLon": 19.037763,
+    "shapeDistTraveled": 394
+  },
+  {
+    "id": 321242,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586162",
+    "shapePtLat": 47.437883,
+    "shapePtLon": 19.037838,
+    "shapeDistTraveled": 409
+  },
+  {
+    "id": 321243,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586163",
+    "shapePtLat": 47.437826,
+    "shapePtLon": 19.037859,
+    "shapeDistTraveled": 416
+  },
+  {
+    "id": 321244,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586164",
+    "shapePtLat": 47.437766,
+    "shapePtLon": 19.037866,
+    "shapeDistTraveled": 423
+  },
+  {
+    "id": 321245,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586165",
+    "shapePtLat": 47.437598,
+    "shapePtLon": 19.037837,
+    "shapeDistTraveled": 442
+  },
+  {
+    "id": 321246,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586166",
+    "shapePtLat": 47.437504,
+    "shapePtLon": 19.037789,
+    "shapeDistTraveled": 453
+  },
+  {
+    "id": 321247,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586167",
+    "shapePtLat": 47.437404,
+    "shapePtLon": 19.037759,
+    "shapeDistTraveled": 464
+  },
+  {
+    "id": 321248,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586168",
+    "shapePtLat": 47.437238,
+    "shapePtLon": 19.037737,
+    "shapeDistTraveled": 482
+  },
+  {
+    "id": 321249,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586169",
+    "shapePtLat": 47.437145,
+    "shapePtLon": 19.037732,
+    "shapeDistTraveled": 492
+  },
+  {
+    "id": 321250,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586170",
+    "shapePtLat": 47.436855,
+    "shapePtLon": 19.037686,
+    "shapeDistTraveled": 524
+  },
+  {
+    "id": 321251,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586171",
+    "shapePtLat": 47.436752,
+    "shapePtLon": 19.037666,
+    "shapeDistTraveled": 535
+  },
+  {
+    "id": 321252,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586172",
+    "shapePtLat": 47.436622,
+    "shapePtLon": 19.037628,
+    "shapeDistTraveled": 550
+  },
+  {
+    "id": 321253,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586173",
+    "shapePtLat": 47.436512,
+    "shapePtLon": 19.037572,
+    "shapeDistTraveled": 563
+  },
+  {
+    "id": 321254,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586174",
+    "shapePtLat": 47.436387,
+    "shapePtLon": 19.037494,
+    "shapeDistTraveled": 578
+  },
+  {
+    "id": 321255,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586175",
+    "shapePtLat": 47.436256,
+    "shapePtLon": 19.037386,
+    "shapeDistTraveled": 595
+  },
+  {
+    "id": 321256,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586176",
+    "shapePtLat": 47.436142,
+    "shapePtLon": 19.037269,
+    "shapeDistTraveled": 610
+  },
+  {
+    "id": 321257,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586177",
+    "shapePtLat": 47.435824,
+    "shapePtLon": 19.036918,
+    "shapeDistTraveled": 654
+  },
+  {
+    "id": 321258,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586178",
+    "shapePtLat": 47.43563,
+    "shapePtLon": 19.036723,
+    "shapeDistTraveled": 680
+  },
+  {
+    "id": 321259,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586179",
+    "shapePtLat": 47.435486,
+    "shapePtLon": 19.03662,
+    "shapeDistTraveled": 698
+  },
+  {
+    "id": 321260,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586180",
+    "shapePtLat": 47.435403,
+    "shapePtLon": 19.036572,
+    "shapeDistTraveled": 708
+  },
+  {
+    "id": 321261,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586181",
+    "shapePtLat": 47.435316,
+    "shapePtLon": 19.036534,
+    "shapeDistTraveled": 718
+  },
+  {
+    "id": 321262,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586182",
+    "shapePtLat": 47.435198,
+    "shapePtLon": 19.036517,
+    "shapeDistTraveled": 731
+  },
+  {
+    "id": 321263,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586183",
+    "shapePtLat": 47.435094,
+    "shapePtLon": 19.036519,
+    "shapeDistTraveled": 743
+  },
+  {
+    "id": 321264,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586184",
+    "shapePtLat": 47.43497,
+    "shapePtLon": 19.036547,
+    "shapeDistTraveled": 757
+  },
+  {
+    "id": 321265,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586185",
+    "shapePtLat": 47.434813,
+    "shapePtLon": 19.036602,
+    "shapeDistTraveled": 775
+  },
+  {
+    "id": 321266,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586186",
+    "shapePtLat": 47.434355,
+    "shapePtLon": 19.036818,
+    "shapeDistTraveled": 828
+  },
+  {
+    "id": 321267,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586187",
+    "shapePtLat": 47.434179,
+    "shapePtLon": 19.036881,
+    "shapeDistTraveled": 848
+  },
+  {
+    "id": 321268,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586188",
+    "shapePtLat": 47.434059,
+    "shapePtLon": 19.036905,
+    "shapeDistTraveled": 861
+  },
+  {
+    "id": 321269,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586189",
+    "shapePtLat": 47.434035,
+    "shapePtLon": 19.036906,
+    "shapeDistTraveled": 864
+  },
+  {
+    "id": 321270,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586190",
+    "shapePtLat": 47.433861,
+    "shapePtLon": 19.036909,
+    "shapeDistTraveled": 883
+  },
+  {
+    "id": 321271,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586191",
+    "shapePtLat": 47.433804,
+    "shapePtLon": 19.03691,
+    "shapeDistTraveled": 889
+  },
+  {
+    "id": 321272,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586192",
+    "shapePtLat": 47.433687,
+    "shapePtLon": 19.036905,
+    "shapeDistTraveled": 902
+  },
+  {
+    "id": 321273,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586193",
+    "shapePtLat": 47.433592,
+    "shapePtLon": 19.036901,
+    "shapeDistTraveled": 913
+  },
+  {
+    "id": 321274,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586194",
+    "shapePtLat": 47.433471,
+    "shapePtLon": 19.036917,
+    "shapeDistTraveled": 927
+  },
+  {
+    "id": 321275,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586195",
+    "shapePtLat": 47.433132,
+    "shapePtLon": 19.036981,
+    "shapeDistTraveled": 965
+  },
+  {
+    "id": 321276,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586196",
+    "shapePtLat": 47.433121,
+    "shapePtLon": 19.036857,
+    "shapeDistTraveled": 974
+  },
+  {
+    "id": 321277,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586197",
+    "shapePtLat": 47.433132,
+    "shapePtLon": 19.036982,
+    "shapeDistTraveled": 983
+  },
+  {
+    "id": 321278,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586198",
+    "shapePtLat": 47.432799,
+    "shapePtLon": 19.037045,
+    "shapeDistTraveled": 1020
+  },
+  {
+    "id": 321279,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586199",
+    "shapePtLat": 47.432696,
+    "shapePtLon": 19.037064,
+    "shapeDistTraveled": 1032
+  },
+  {
+    "id": 321280,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586200",
+    "shapePtLat": 47.432557,
+    "shapePtLon": 19.037089,
+    "shapeDistTraveled": 1048
+  },
+  {
+    "id": 321281,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586201",
+    "shapePtLat": 47.432404,
+    "shapePtLon": 19.037117,
+    "shapeDistTraveled": 1065
+  },
+  {
+    "id": 321282,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586202",
+    "shapePtLat": 47.431054,
+    "shapePtLon": 19.03733,
+    "shapeDistTraveled": 1216
+  },
+  {
+    "id": 321283,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586203",
+    "shapePtLat": 47.430761,
+    "shapePtLon": 19.037355,
+    "shapeDistTraveled": 1249
+  },
+  {
+    "id": 321284,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586204",
+    "shapePtLat": 47.430389,
+    "shapePtLon": 19.037388,
+    "shapeDistTraveled": 1290
+  },
+  {
+    "id": 321285,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586205",
+    "shapePtLat": 47.429809,
+    "shapePtLon": 19.0375,
+    "shapeDistTraveled": 1355
+  },
+  {
+    "id": 321286,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586206",
+    "shapePtLat": 47.42976,
+    "shapePtLon": 19.037511,
+    "shapeDistTraveled": 1361
+  },
+  {
+    "id": 321287,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586207",
+    "shapePtLat": 47.429336,
+    "shapePtLon": 19.037614,
+    "shapeDistTraveled": 1409
+  },
+  {
+    "id": 321288,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586208",
+    "shapePtLat": 47.429183,
+    "shapePtLon": 19.037655,
+    "shapeDistTraveled": 1426
+  },
+  {
+    "id": 321289,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586209",
+    "shapePtLat": 47.429078,
+    "shapePtLon": 19.037683,
+    "shapeDistTraveled": 1438
+  },
+  {
+    "id": 321290,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586210",
+    "shapePtLat": 47.429065,
+    "shapePtLon": 19.037574,
+    "shapeDistTraveled": 1446
+  },
+  {
+    "id": 321291,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586211",
+    "shapePtLat": 47.429078,
+    "shapePtLon": 19.037683,
+    "shapeDistTraveled": 1454
+  },
+  {
+    "id": 321292,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586212",
+    "shapePtLat": 47.429031,
+    "shapePtLon": 19.037696,
+    "shapeDistTraveled": 1459
+  },
+  {
+    "id": 321293,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586213",
+    "shapePtLat": 47.428949,
+    "shapePtLon": 19.037719,
+    "shapeDistTraveled": 1468
+  },
+  {
+    "id": 321294,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586214",
+    "shapePtLat": 47.428166,
+    "shapePtLon": 19.037935,
+    "shapeDistTraveled": 1557
+  },
+  {
+    "id": 321295,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586215",
+    "shapePtLat": 47.427425,
+    "shapePtLon": 19.038144,
+    "shapeDistTraveled": 1641
+  },
+  {
+    "id": 321296,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586216",
+    "shapePtLat": 47.42734,
+    "shapePtLon": 19.038163,
+    "shapeDistTraveled": 1651
+  },
+  {
+    "id": 321297,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586217",
+    "shapePtLat": 47.426777,
+    "shapePtLon": 19.038289,
+    "shapeDistTraveled": 1714
+  },
+  {
+    "id": 321298,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586218",
+    "shapePtLat": 47.426589,
+    "shapePtLon": 19.038333,
+    "shapeDistTraveled": 1735
+  },
+  {
+    "id": 321299,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586219",
+    "shapePtLat": 47.426497,
+    "shapePtLon": 19.038351,
+    "shapeDistTraveled": 1745
+  },
+  {
+    "id": 321300,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586220",
+    "shapePtLat": 47.426493,
+    "shapePtLon": 19.038303,
+    "shapeDistTraveled": 1749
+  },
+  {
+    "id": 321301,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586221",
+    "shapePtLat": 47.426497,
+    "shapePtLon": 19.038351,
+    "shapeDistTraveled": 1753
+  },
+  {
+    "id": 321302,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586222",
+    "shapePtLat": 47.42647,
+    "shapePtLon": 19.038356,
+    "shapeDistTraveled": 1756
+  },
+  {
+    "id": 321303,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586223",
+    "shapePtLat": 47.426359,
+    "shapePtLon": 19.038382,
+    "shapeDistTraveled": 1768
+  },
+  {
+    "id": 321304,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586224",
+    "shapePtLat": 47.426274,
+    "shapePtLon": 19.038412,
+    "shapeDistTraveled": 1778
+  },
+  {
+    "id": 321305,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586225",
+    "shapePtLat": 47.426186,
+    "shapePtLon": 19.038439,
+    "shapeDistTraveled": 1788
+  },
+  {
+    "id": 321306,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586226",
+    "shapePtLat": 47.425992,
+    "shapePtLon": 19.038501,
+    "shapeDistTraveled": 1810
+  },
+  {
+    "id": 321307,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586227",
+    "shapePtLat": 47.425914,
+    "shapePtLon": 19.038537,
+    "shapeDistTraveled": 1819
+  },
+  {
+    "id": 321308,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586228",
+    "shapePtLat": 47.425843,
+    "shapePtLon": 19.038572,
+    "shapeDistTraveled": 1827
+  },
+  {
+    "id": 321309,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586229",
+    "shapePtLat": 47.425773,
+    "shapePtLon": 19.038605,
+    "shapeDistTraveled": 1835
+  },
+  {
+    "id": 321310,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586230",
+    "shapePtLat": 47.425582,
+    "shapePtLon": 19.038718,
+    "shapeDistTraveled": 1858
+  },
+  {
+    "id": 321311,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586231",
+    "shapePtLat": 47.425249,
+    "shapePtLon": 19.038953,
+    "shapeDistTraveled": 1899
+  },
+  {
+    "id": 321312,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586232",
+    "shapePtLat": 47.424631,
+    "shapePtLon": 19.039388,
+    "shapeDistTraveled": 1975
+  },
+  {
+    "id": 321313,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586233",
+    "shapePtLat": 47.424358,
+    "shapePtLon": 19.039606,
+    "shapeDistTraveled": 2010
+  },
+  {
+    "id": 321314,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586234",
+    "shapePtLat": 47.423852,
+    "shapePtLon": 19.040005,
+    "shapeDistTraveled": 2074
+  },
+  {
+    "id": 321315,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586235",
+    "shapePtLat": 47.423373,
+    "shapePtLon": 19.04038,
+    "shapeDistTraveled": 2134
+  },
+  {
+    "id": 321316,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586236",
+    "shapePtLat": 47.423157,
+    "shapePtLon": 19.040525,
+    "shapeDistTraveled": 2160
+  },
+  {
+    "id": 321317,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586237",
+    "shapePtLat": 47.423004,
+    "shapePtLon": 19.040612,
+    "shapeDistTraveled": 2178
+  },
+  {
+    "id": 321318,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586238",
+    "shapePtLat": 47.422731,
+    "shapePtLon": 19.040747,
+    "shapeDistTraveled": 2210
+  },
+  {
+    "id": 321319,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586239",
+    "shapePtLat": 47.422295,
+    "shapePtLon": 19.040942,
+    "shapeDistTraveled": 2261
+  },
+  {
+    "id": 321320,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586240",
+    "shapePtLat": 47.421819,
+    "shapePtLon": 19.041158,
+    "shapeDistTraveled": 2316
+  },
+  {
+    "id": 321321,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586241",
+    "shapePtLat": 47.421807,
+    "shapePtLon": 19.041101,
+    "shapeDistTraveled": 2320
+  },
+  {
+    "id": 321322,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586242",
+    "shapePtLat": 47.421819,
+    "shapePtLon": 19.041158,
+    "shapeDistTraveled": 2324
+  },
+  {
+    "id": 321323,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586243",
+    "shapePtLat": 47.421535,
+    "shapePtLon": 19.041287,
+    "shapeDistTraveled": 2357
+  },
+  {
+    "id": 321324,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586244",
+    "shapePtLat": 47.421459,
+    "shapePtLon": 19.041318,
+    "shapeDistTraveled": 2366
+  },
+  {
+    "id": 321325,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586245",
+    "shapePtLat": 47.421421,
+    "shapePtLon": 19.041334,
+    "shapeDistTraveled": 2370
+  },
+  {
+    "id": 321326,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586246",
+    "shapePtLat": 47.421402,
+    "shapePtLon": 19.041306,
+    "shapeDistTraveled": 2373
+  },
+  {
+    "id": 321327,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586247",
+    "shapePtLat": 47.421378,
+    "shapePtLon": 19.041287,
+    "shapeDistTraveled": 2376
+  },
+  {
+    "id": 321328,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586248",
+    "shapePtLat": 47.421352,
+    "shapePtLon": 19.041278,
+    "shapeDistTraveled": 2379
+  },
+  {
+    "id": 321329,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586249",
+    "shapePtLat": 47.421325,
+    "shapePtLon": 19.041233,
+    "shapeDistTraveled": 2384
+  },
+  {
+    "id": 321330,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586250",
+    "shapePtLat": 47.421294,
+    "shapePtLon": 19.041168,
+    "shapeDistTraveled": 2390
+  },
+  {
+    "id": 321331,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586251",
+    "shapePtLat": 47.421235,
+    "shapePtLon": 19.041038,
+    "shapeDistTraveled": 2402
+  },
+  {
+    "id": 321332,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586252",
+    "shapePtLat": 47.421239,
+    "shapePtLon": 19.040969,
+    "shapeDistTraveled": 2407
+  },
+  {
+    "id": 321333,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586253",
+    "shapePtLat": 47.421246,
+    "shapePtLon": 19.040925,
+    "shapeDistTraveled": 2410
+  },
+  {
+    "id": 321334,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586254",
+    "shapePtLat": 47.421266,
+    "shapePtLon": 19.040846,
+    "shapeDistTraveled": 2416
+  },
+  {
+    "id": 321335,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586255",
+    "shapePtLat": 47.421393,
+    "shapePtLon": 19.040539,
+    "shapeDistTraveled": 2443
+  },
+  {
+    "id": 321336,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586256",
+    "shapePtLat": 47.421463,
+    "shapePtLon": 19.040333,
+    "shapeDistTraveled": 2460
+  },
+  {
+    "id": 321337,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586257",
+    "shapePtLat": 47.421493,
+    "shapePtLon": 19.040229,
+    "shapeDistTraveled": 2469
+  },
+  {
+    "id": 321338,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586258",
+    "shapePtLat": 47.421517,
+    "shapePtLon": 19.0401,
+    "shapeDistTraveled": 2479
+  },
+  {
+    "id": 321339,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586259",
+    "shapePtLat": 47.421532,
+    "shapePtLon": 19.039887,
+    "shapeDistTraveled": 2495
+  },
+  {
+    "id": 321340,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586260",
+    "shapePtLat": 47.421539,
+    "shapePtLon": 19.03966,
+    "shapeDistTraveled": 2512
+  },
+  {
+    "id": 321341,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586261",
+    "shapePtLat": 47.421547,
+    "shapePtLon": 19.039517,
+    "shapeDistTraveled": 2523
+  },
+  {
+    "id": 321342,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586262",
+    "shapePtLat": 47.421562,
+    "shapePtLon": 19.039383,
+    "shapeDistTraveled": 2533
+  },
+  {
+    "id": 321343,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586263",
+    "shapePtLat": 47.421586,
+    "shapePtLon": 19.039277,
+    "shapeDistTraveled": 2541
+  },
+  {
+    "id": 321344,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586264",
+    "shapePtLat": 47.421649,
+    "shapePtLon": 19.039085,
+    "shapeDistTraveled": 2557
+  },
+  {
+    "id": 321345,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586265",
+    "shapePtLat": 47.421928,
+    "shapePtLon": 19.03838,
+    "shapeDistTraveled": 2619
+  },
+  {
+    "id": 321346,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586266",
+    "shapePtLat": 47.422134,
+    "shapePtLon": 19.03787,
+    "shapeDistTraveled": 2664
+  },
+  {
+    "id": 321347,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586267",
+    "shapePtLat": 47.422188,
+    "shapePtLon": 19.037719,
+    "shapeDistTraveled": 2677
+  },
+  {
+    "id": 321348,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586268",
+    "shapePtLat": 47.422224,
+    "shapePtLon": 19.03761,
+    "shapeDistTraveled": 2686
+  },
+  {
+    "id": 321349,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586269",
+    "shapePtLat": 47.422251,
+    "shapePtLon": 19.037493,
+    "shapeDistTraveled": 2695
+  },
+  {
+    "id": 321350,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586270",
+    "shapePtLat": 47.422268,
+    "shapePtLon": 19.037383,
+    "shapeDistTraveled": 2704
+  },
+  {
+    "id": 321351,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586271",
+    "shapePtLat": 47.422319,
+    "shapePtLon": 19.037013,
+    "shapeDistTraveled": 2732
+  },
+  {
+    "id": 321352,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586272",
+    "shapePtLat": 47.422334,
+    "shapePtLon": 19.036887,
+    "shapeDistTraveled": 2742
+  },
+  {
+    "id": 321353,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586273",
+    "shapePtLat": 47.422391,
+    "shapePtLon": 19.036121,
+    "shapeDistTraveled": 2800
+  },
+  {
+    "id": 321354,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586274",
+    "shapePtLat": 47.422422,
+    "shapePtLon": 19.035875,
+    "shapeDistTraveled": 2819
+  },
+  {
+    "id": 321355,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586275",
+    "shapePtLat": 47.422436,
+    "shapePtLon": 19.035879,
+    "shapeDistTraveled": 2823
+  },
+  {
+    "id": 321356,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586276",
+    "shapePtLat": 47.422422,
+    "shapePtLon": 19.035875,
+    "shapeDistTraveled": 2827
+  },
+  {
+    "id": 321357,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586277",
+    "shapePtLat": 47.422485,
+    "shapePtLon": 19.035375,
+    "shapeDistTraveled": 2865
+  },
+  {
+    "id": 321358,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586278",
+    "shapePtLat": 47.422516,
+    "shapePtLon": 19.035153,
+    "shapeDistTraveled": 2882
+  },
+  {
+    "id": 321359,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586279",
+    "shapePtLat": 47.42257,
+    "shapePtLon": 19.034889,
+    "shapeDistTraveled": 2903
+  },
+  {
+    "id": 321360,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586280",
+    "shapePtLat": 47.422643,
+    "shapePtLon": 19.034665,
+    "shapeDistTraveled": 2922
+  },
+  {
+    "id": 321361,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586281",
+    "shapePtLat": 47.422746,
+    "shapePtLon": 19.034491,
+    "shapeDistTraveled": 2939
+  },
+  {
+    "id": 321362,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586282",
+    "shapePtLat": 47.422786,
+    "shapePtLon": 19.034446,
+    "shapeDistTraveled": 2945
+  },
+  {
+    "id": 321363,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586283",
+    "shapePtLat": 47.422873,
+    "shapePtLon": 19.034329,
+    "shapeDistTraveled": 2958
+  },
+  {
+    "id": 321364,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586284",
+    "shapePtLat": 47.422945,
+    "shapePtLon": 19.034211,
+    "shapeDistTraveled": 2970
+  },
+  {
+    "id": 321365,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586285",
+    "shapePtLat": 47.422973,
+    "shapePtLon": 19.034091,
+    "shapeDistTraveled": 2980
+  },
+  {
+    "id": 321366,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586286",
+    "shapePtLat": 47.422976,
+    "shapePtLon": 19.034043,
+    "shapeDistTraveled": 2984
+  },
+  {
+    "id": 321367,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586287",
+    "shapePtLat": 47.423021,
+    "shapePtLon": 19.03405,
+    "shapeDistTraveled": 2991
+  },
+  {
+    "id": 321368,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586288",
+    "shapePtLat": 47.422976,
+    "shapePtLon": 19.034042,
+    "shapeDistTraveled": 2998
+  },
+  {
+    "id": 321369,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586289",
+    "shapePtLat": 47.422981,
+    "shapePtLon": 19.033978,
+    "shapeDistTraveled": 3003
+  },
+  {
+    "id": 321370,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586290",
+    "shapePtLat": 47.422963,
+    "shapePtLon": 19.033847,
+    "shapeDistTraveled": 3013
+  },
+  {
+    "id": 321371,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586291",
+    "shapePtLat": 47.422935,
+    "shapePtLon": 19.033754,
+    "shapeDistTraveled": 3021
+  },
+  {
+    "id": 321372,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586292",
+    "shapePtLat": 47.422907,
+    "shapePtLon": 19.033682,
+    "shapeDistTraveled": 3027
+  },
+  {
+    "id": 321373,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586293",
+    "shapePtLat": 47.422786,
+    "shapePtLon": 19.033458,
+    "shapeDistTraveled": 3049
+  },
+  {
+    "id": 321374,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586294",
+    "shapePtLat": 47.422692,
+    "shapePtLon": 19.033314,
+    "shapeDistTraveled": 3064
+  },
+  {
+    "id": 321375,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586295",
+    "shapePtLat": 47.42265,
+    "shapePtLon": 19.033189,
+    "shapeDistTraveled": 3074
+  },
+  {
+    "id": 321376,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586296",
+    "shapePtLat": 47.422585,
+    "shapePtLon": 19.032882,
+    "shapeDistTraveled": 3098
+  },
+  {
+    "id": 321377,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586297",
+    "shapePtLat": 47.422524,
+    "shapePtLon": 19.032732,
+    "shapeDistTraveled": 3111
+  },
+  {
+    "id": 321378,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586298",
+    "shapePtLat": 47.422482,
+    "shapePtLon": 19.032662,
+    "shapeDistTraveled": 3118
+  },
+  {
+    "id": 321379,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586299",
+    "shapePtLat": 47.422239,
+    "shapePtLon": 19.032369,
+    "shapeDistTraveled": 3153
+  },
+  {
+    "id": 321380,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586300",
+    "shapePtLat": 47.422196,
+    "shapePtLon": 19.032317,
+    "shapeDistTraveled": 3159
+  },
+  {
+    "id": 321381,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586301",
+    "shapePtLat": 47.422457,
+    "shapePtLon": 19.031712,
+    "shapeDistTraveled": 3213
+  },
+  {
+    "id": 321382,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586302",
+    "shapePtLat": 47.422512,
+    "shapePtLon": 19.031548,
+    "shapeDistTraveled": 3227
+  },
+  {
+    "id": 321383,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586303",
+    "shapePtLat": 47.422839,
+    "shapePtLon": 19.030539,
+    "shapeDistTraveled": 3311
+  },
+  {
+    "id": 321384,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586304",
+    "shapePtLat": 47.422864,
+    "shapePtLon": 19.030437,
+    "shapeDistTraveled": 3319
+  },
+  {
+    "id": 321385,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586305",
+    "shapePtLat": 47.422883,
+    "shapePtLon": 19.030337,
+    "shapeDistTraveled": 3327
+  },
+  {
+    "id": 321386,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586306",
+    "shapePtLat": 47.422888,
+    "shapePtLon": 19.030294,
+    "shapeDistTraveled": 3330
+  },
+  {
+    "id": 321387,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586307",
+    "shapePtLat": 47.422912,
+    "shapePtLon": 19.030299,
+    "shapeDistTraveled": 3335
+  },
+  {
+    "id": 321388,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586308",
+    "shapePtLat": 47.422888,
+    "shapePtLon": 19.030294,
+    "shapeDistTraveled": 3340
+  },
+  {
+    "id": 321389,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586309",
+    "shapePtLat": 47.422892,
+    "shapePtLon": 19.030248,
+    "shapeDistTraveled": 3343
+  },
+  {
+    "id": 321390,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586310",
+    "shapePtLat": 47.422897,
+    "shapePtLon": 19.030128,
+    "shapeDistTraveled": 3352
+  },
+  {
+    "id": 321391,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586311",
+    "shapePtLat": 47.422916,
+    "shapePtLon": 19.029775,
+    "shapeDistTraveled": 3379
+  },
+  {
+    "id": 321392,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586312",
+    "shapePtLat": 47.422928,
+    "shapePtLon": 19.029635,
+    "shapeDistTraveled": 3390
+  },
+  {
+    "id": 321393,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586313",
+    "shapePtLat": 47.422951,
+    "shapePtLon": 19.029461,
+    "shapeDistTraveled": 3403
+  },
+  {
+    "id": 321394,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586314",
+    "shapePtLat": 47.422988,
+    "shapePtLon": 19.029209,
+    "shapeDistTraveled": 3423
+  },
+  {
+    "id": 321395,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586315",
+    "shapePtLat": 47.423043,
+    "shapePtLon": 19.028901,
+    "shapeDistTraveled": 3447
+  },
+  {
+    "id": 321396,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586316",
+    "shapePtLat": 47.423148,
+    "shapePtLon": 19.028318,
+    "shapeDistTraveled": 3493
+  },
+  {
+    "id": 321397,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586317",
+    "shapePtLat": 47.423192,
+    "shapePtLon": 19.028065,
+    "shapeDistTraveled": 3513
+  },
+  {
+    "id": 321398,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586318",
+    "shapePtLat": 47.423228,
+    "shapePtLon": 19.027821,
+    "shapeDistTraveled": 3532
+  },
+  {
+    "id": 321399,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586319",
+    "shapePtLat": 47.423282,
+    "shapePtLon": 19.027354,
+    "shapeDistTraveled": 3568
+  },
+  {
+    "id": 321400,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586320",
+    "shapePtLat": 47.423373,
+    "shapePtLon": 19.026703,
+    "shapeDistTraveled": 3618
+  },
+  {
+    "id": 321401,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586321",
+    "shapePtLat": 47.423431,
+    "shapePtLon": 19.026536,
+    "shapeDistTraveled": 3632
+  },
+  {
+    "id": 321402,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586322",
+    "shapePtLat": 47.423656,
+    "shapePtLon": 19.026009,
+    "shapeDistTraveled": 3679
+  },
+  {
+    "id": 321403,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586323",
+    "shapePtLat": 47.423694,
+    "shapePtLon": 19.025861,
+    "shapeDistTraveled": 3691
+  },
+  {
+    "id": 321404,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586324",
+    "shapePtLat": 47.423755,
+    "shapePtLon": 19.025406,
+    "shapeDistTraveled": 3726
+  },
+  {
+    "id": 321405,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586325",
+    "shapePtLat": 47.423803,
+    "shapePtLon": 19.025061,
+    "shapeDistTraveled": 3753
+  },
+  {
+    "id": 321406,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586326",
+    "shapePtLat": 47.423811,
+    "shapePtLon": 19.025064,
+    "shapeDistTraveled": 3756
+  },
+  {
+    "id": 321407,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586327",
+    "shapePtLat": 47.423803,
+    "shapePtLon": 19.025061,
+    "shapeDistTraveled": 3759
+  },
+  {
+    "id": 321408,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586328",
+    "shapePtLat": 47.423851,
+    "shapePtLon": 19.024713,
+    "shapeDistTraveled": 3786
+  },
+  {
+    "id": 321409,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586329",
+    "shapePtLat": 47.423959,
+    "shapePtLon": 19.023874,
+    "shapeDistTraveled": 3850
+  },
+  {
+    "id": 321410,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586330",
+    "shapePtLat": 47.424048,
+    "shapePtLon": 19.023094,
+    "shapeDistTraveled": 3910
+  },
+  {
+    "id": 321411,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586331",
+    "shapePtLat": 47.424181,
+    "shapePtLon": 19.021904,
+    "shapeDistTraveled": 4001
+  },
+  {
+    "id": 321412,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586332",
+    "shapePtLat": 47.42426,
+    "shapePtLon": 19.021232,
+    "shapeDistTraveled": 4052
+  },
+  {
+    "id": 321413,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586333",
+    "shapePtLat": 47.424376,
+    "shapePtLon": 19.020551,
+    "shapeDistTraveled": 4105
+  },
+  {
+    "id": 321414,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586334",
+    "shapePtLat": 47.424394,
+    "shapePtLon": 19.020558,
+    "shapeDistTraveled": 4109
+  },
+  {
+    "id": 321415,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586335",
+    "shapePtLat": 47.424376,
+    "shapePtLon": 19.020551,
+    "shapeDistTraveled": 4113
+  },
+  {
+    "id": 321416,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586336",
+    "shapePtLat": 47.424378,
+    "shapePtLon": 19.02054,
+    "shapeDistTraveled": 4114
+  },
+  {
+    "id": 321417,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586337",
+    "shapePtLat": 47.424427,
+    "shapePtLon": 19.020271,
+    "shapeDistTraveled": 4135
+  },
+  {
+    "id": 321418,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586338",
+    "shapePtLat": 47.424652,
+    "shapePtLon": 19.019041,
+    "shapeDistTraveled": 4231
+  },
+  {
+    "id": 321419,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586339",
+    "shapePtLat": 47.424823,
+    "shapePtLon": 19.018102,
+    "shapeDistTraveled": 4304
+  },
+  {
+    "id": 321420,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586340",
+    "shapePtLat": 47.424839,
+    "shapePtLon": 19.018,
+    "shapeDistTraveled": 4312
+  },
+  {
+    "id": 321421,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586341",
+    "shapePtLat": 47.42498,
+    "shapePtLon": 19.017053,
+    "shapeDistTraveled": 4385
+  },
+  {
+    "id": 321422,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586342",
+    "shapePtLat": 47.424996,
+    "shapePtLon": 19.017058,
+    "shapeDistTraveled": 4389
+  },
+  {
+    "id": 321423,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586343",
+    "shapePtLat": 47.42498,
+    "shapePtLon": 19.017053,
+    "shapeDistTraveled": 4393
+  },
+  {
+    "id": 321424,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586344",
+    "shapePtLat": 47.424983,
+    "shapePtLon": 19.01703,
+    "shapeDistTraveled": 4395
+  },
+  {
+    "id": 321425,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586345",
+    "shapePtLat": 47.425038,
+    "shapePtLon": 19.016611,
+    "shapeDistTraveled": 4427
+  },
+  {
+    "id": 321426,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586346",
+    "shapePtLat": 47.425051,
+    "shapePtLon": 19.01651,
+    "shapeDistTraveled": 4435
+  },
+  {
+    "id": 321427,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586347",
+    "shapePtLat": 47.425054,
+    "shapePtLon": 19.016485,
+    "shapeDistTraveled": 4437
+  },
+  {
+    "id": 321428,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586348",
+    "shapePtLat": 47.42521,
+    "shapePtLon": 19.015259,
+    "shapeDistTraveled": 4531
+  },
+  {
+    "id": 321429,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586349",
+    "shapePtLat": 47.425217,
+    "shapePtLon": 19.015203,
+    "shapeDistTraveled": 4535
+  },
+  {
+    "id": 321430,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586350",
+    "shapePtLat": 47.425235,
+    "shapePtLon": 19.015053,
+    "shapeDistTraveled": 4546
+  },
+  {
+    "id": 321431,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586351",
+    "shapePtLat": 47.425297,
+    "shapePtLon": 19.014548,
+    "shapeDistTraveled": 4585
+  },
+  {
+    "id": 321432,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586352",
+    "shapePtLat": 47.425407,
+    "shapePtLon": 19.013912,
+    "shapeDistTraveled": 4635
+  },
+  {
+    "id": 321433,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586353",
+    "shapePtLat": 47.425486,
+    "shapePtLon": 19.013483,
+    "shapeDistTraveled": 4669
+  },
+  {
+    "id": 321434,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586354",
+    "shapePtLat": 47.425544,
+    "shapePtLon": 19.013167,
+    "shapeDistTraveled": 4694
+  },
+  {
+    "id": 321435,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586355",
+    "shapePtLat": 47.42562,
+    "shapePtLon": 19.012729,
+    "shapeDistTraveled": 4728
+  },
+  {
+    "id": 321436,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586356",
+    "shapePtLat": 47.425642,
+    "shapePtLon": 19.012737,
+    "shapeDistTraveled": 4733
+  },
+  {
+    "id": 321437,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586357",
+    "shapePtLat": 47.42562,
+    "shapePtLon": 19.012729,
+    "shapeDistTraveled": 4738
+  },
+  {
+    "id": 321438,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586358",
+    "shapePtLat": 47.425663,
+    "shapePtLon": 19.01248,
+    "shapeDistTraveled": 4757
+  },
+  {
+    "id": 321439,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586359",
+    "shapePtLat": 47.425837,
+    "shapePtLon": 19.011581,
+    "shapeDistTraveled": 4828
+  },
+  {
+    "id": 321440,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586360",
+    "shapePtLat": 47.426184,
+    "shapePtLon": 19.0101,
+    "shapeDistTraveled": 4946
+  },
+  {
+    "id": 321441,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586361",
+    "shapePtLat": 47.426226,
+    "shapePtLon": 19.009951,
+    "shapeDistTraveled": 4958
+  },
+  {
+    "id": 321442,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586362",
+    "shapePtLat": 47.426272,
+    "shapePtLon": 19.009817,
+    "shapeDistTraveled": 4969
+  },
+  {
+    "id": 321443,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586363",
+    "shapePtLat": 47.426316,
+    "shapePtLon": 19.009739,
+    "shapeDistTraveled": 4977
+  },
+  {
+    "id": 321444,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586364",
+    "shapePtLat": 47.426531,
+    "shapePtLon": 19.009686,
+    "shapeDistTraveled": 5001
+  },
+  {
+    "id": 321445,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586365",
+    "shapePtLat": 47.426787,
+    "shapePtLon": 19.009635,
+    "shapeDistTraveled": 5030
+  },
+  {
+    "id": 321446,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586366",
+    "shapePtLat": 47.426905,
+    "shapePtLon": 19.009584,
+    "shapeDistTraveled": 5044
+  },
+  {
+    "id": 321447,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586367",
+    "shapePtLat": 47.427023,
+    "shapePtLon": 19.009514,
+    "shapeDistTraveled": 5058
+  },
+  {
+    "id": 321448,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586368",
+    "shapePtLat": 47.427265,
+    "shapePtLon": 19.009328,
+    "shapeDistTraveled": 5088
+  },
+  {
+    "id": 321449,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586369",
+    "shapePtLat": 47.427369,
+    "shapePtLon": 19.009248,
+    "shapeDistTraveled": 5101
+  },
+  {
+    "id": 321450,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586370",
+    "shapePtLat": 47.427457,
+    "shapePtLon": 19.009172,
+    "shapeDistTraveled": 5112
+  },
+  {
+    "id": 321451,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586371",
+    "shapePtLat": 47.427578,
+    "shapePtLon": 19.009047,
+    "shapeDistTraveled": 5128
+  },
+  {
+    "id": 321452,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586372",
+    "shapePtLat": 47.428106,
+    "shapePtLon": 19.008473,
+    "shapeDistTraveled": 5201
+  },
+  {
+    "id": 321453,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586373",
+    "shapePtLat": 47.428123,
+    "shapePtLon": 19.008508,
+    "shapeDistTraveled": 5206
+  },
+  {
+    "id": 321454,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586374",
+    "shapePtLat": 47.428106,
+    "shapePtLon": 19.008473,
+    "shapeDistTraveled": 5211
+  },
+  {
+    "id": 321455,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586375",
+    "shapePtLat": 47.428203,
+    "shapePtLon": 19.008367,
+    "shapeDistTraveled": 5224
+  },
+  {
+    "id": 321456,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586376",
+    "shapePtLat": 47.428257,
+    "shapePtLon": 19.008308,
+    "shapeDistTraveled": 5231
+  },
+  {
+    "id": 321457,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586377",
+    "shapePtLat": 47.428324,
+    "shapePtLon": 19.008236,
+    "shapeDistTraveled": 5240
+  },
+  {
+    "id": 321458,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586378",
+    "shapePtLat": 47.428475,
+    "shapePtLon": 19.008075,
+    "shapeDistTraveled": 5261
+  },
+  {
+    "id": 321459,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586379",
+    "shapePtLat": 47.428626,
+    "shapePtLon": 19.007929,
+    "shapeDistTraveled": 5281
+  },
+  {
+    "id": 321460,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586380",
+    "shapePtLat": 47.429292,
+    "shapePtLon": 19.007337,
+    "shapeDistTraveled": 5367
+  },
+  {
+    "id": 321461,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586381",
+    "shapePtLat": 47.429461,
+    "shapePtLon": 19.007175,
+    "shapeDistTraveled": 5389
+  },
+  {
+    "id": 321462,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586382",
+    "shapePtLat": 47.429673,
+    "shapePtLon": 19.006956,
+    "shapeDistTraveled": 5418
+  },
+  {
+    "id": 321463,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586383",
+    "shapePtLat": 47.430559,
+    "shapePtLon": 19.005986,
+    "shapeDistTraveled": 5541
+  },
+  {
+    "id": 321464,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586384",
+    "shapePtLat": 47.430656,
+    "shapePtLon": 19.00588,
+    "shapeDistTraveled": 5554
+  },
+  {
+    "id": 321465,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586385",
+    "shapePtLat": 47.430728,
+    "shapePtLon": 19.0058,
+    "shapeDistTraveled": 5564
+  },
+  {
+    "id": 321466,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586386",
+    "shapePtLat": 47.43077,
+    "shapePtLon": 19.005754,
+    "shapeDistTraveled": 5570
+  },
+  {
+    "id": 321467,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586387",
+    "shapePtLat": 47.430794,
+    "shapePtLon": 19.005802,
+    "shapeDistTraveled": 5576
+  },
+  {
+    "id": 321468,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586388",
+    "shapePtLat": 47.43077,
+    "shapePtLon": 19.005754,
+    "shapeDistTraveled": 5582
+  },
+  {
+    "id": 321469,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586389",
+    "shapePtLat": 47.430966,
+    "shapePtLon": 19.005536,
+    "shapeDistTraveled": 5609
+  },
+  {
+    "id": 321470,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586390",
+    "shapePtLat": 47.431171,
+    "shapePtLon": 19.005315,
+    "shapeDistTraveled": 5637
+  },
+  {
+    "id": 321471,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586391",
+    "shapePtLat": 47.431306,
+    "shapePtLon": 19.005166,
+    "shapeDistTraveled": 5656
+  },
+  {
+    "id": 321472,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586392",
+    "shapePtLat": 47.431397,
+    "shapePtLon": 19.005073,
+    "shapeDistTraveled": 5668
+  },
+  {
+    "id": 321473,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586393",
+    "shapePtLat": 47.431467,
+    "shapePtLon": 19.005021,
+    "shapeDistTraveled": 5677
+  },
+  {
+    "id": 321474,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586394",
+    "shapePtLat": 47.431538,
+    "shapePtLon": 19.004983,
+    "shapeDistTraveled": 5685
+  },
+  {
+    "id": 321475,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586395",
+    "shapePtLat": 47.431611,
+    "shapePtLon": 19.004958,
+    "shapeDistTraveled": 5693
+  },
+  {
+    "id": 321476,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586396",
+    "shapePtLat": 47.431665,
+    "shapePtLon": 19.004953,
+    "shapeDistTraveled": 5699
+  },
+  {
+    "id": 321477,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586397",
+    "shapePtLat": 47.431706,
+    "shapePtLon": 19.004951,
+    "shapeDistTraveled": 5704
+  },
+  {
+    "id": 321478,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586398",
+    "shapePtLat": 47.431765,
+    "shapePtLon": 19.004967,
+    "shapeDistTraveled": 5711
+  },
+  {
+    "id": 321479,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586399",
+    "shapePtLat": 47.432057,
+    "shapePtLon": 19.005084,
+    "shapeDistTraveled": 5745
+  },
+  {
+    "id": 321480,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586400",
+    "shapePtLat": 47.432115,
+    "shapePtLon": 19.005119,
+    "shapeDistTraveled": 5752
+  },
+  {
+    "id": 321481,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586401",
+    "shapePtLat": 47.432164,
+    "shapePtLon": 19.005163,
+    "shapeDistTraveled": 5758
+  },
+  {
+    "id": 321482,
+    "shapeId": "GQ81",
+    "shapePtSequence": "586402",
+    "shapePtLat": 47.432125,
+    "shapePtLon": 19.005257,
+    "shapeDistTraveled": 5765
+  }
+]

@@ -14,6 +14,12 @@ namespace Routey_Backend.Repository
         public DbSet<Trips> Trips { get; set; }
 
         public RouteyDB(DbContextOptions options) : base(options) { }
-        
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+            modelBuilder.Entity<StopTimes>().HasKey(st => new { st.TripId, st.StopSequence });
+        }
+
     }
 }

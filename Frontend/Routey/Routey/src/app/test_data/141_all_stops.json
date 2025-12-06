@@ -1,0 +1,116 @@
+[
+  {
+    "name": "Savoya Park",
+    "latitude": 47.436603,
+    "longitude": 19.039548,
+    "stopId": "009577"
+  },
+  {
+    "name": "Leányka utcai lakótelep",
+    "latitude": 47.433121,
+    "longitude": 19.036857,
+    "stopId": "F04383"
+  },
+  {
+    "name": "Savoyai Jenő tér",
+    "latitude": 47.429065,
+    "longitude": 19.037574,
+    "stopId": "F04402"
+  },
+  {
+    "name": "Városház tér",
+    "latitude": 47.426493,
+    "longitude": 19.038303,
+    "stopId": "F04403"
+  },
+  {
+    "name": "Tóth József utca",
+    "latitude": 47.421807,
+    "longitude": 19.041101,
+    "stopId": "F04408"
+  },
+  {
+    "name": "Komló utca",
+    "latitude": 47.421339,
+    "longitude": 19.035137,
+    "stopId": "009474"
+  },
+  {
+    "name": "Széchenyi utca",
+    "latitude": 47.418464,
+    "longitude": 19.032657,
+    "stopId": "009473"
+  },
+  {
+    "name": "Promontor utca",
+    "latitude": 47.418055,
+    "longitude": 19.027015,
+    "stopId": "009472"
+  },
+  {
+    "name": "Gyűszű utca",
+    "latitude": 47.417266,
+    "longitude": 19.0224,
+    "stopId": "009451"
+  },
+  {
+    "name": "Húr utca",
+    "latitude": 47.416159,
+    "longitude": 19.020426,
+    "stopId": "009452"
+  },
+  {
+    "name": "Római utca",
+    "latitude": 47.41793,
+    "longitude": 19.017589,
+    "stopId": "009456"
+  },
+  {
+    "name": "Hűség utca",
+    "latitude": 47.421208,
+    "longitude": 19.013469,
+    "stopId": "009458"
+  },
+  {
+    "name": "Komáromi út",
+    "latitude": 47.424593,
+    "longitude": 19.010866,
+    "stopId": "009460"
+  },
+  {
+    "name": "Liszt Ferenc út",
+    "latitude": 47.428123,
+    "longitude": 19.008508,
+    "stopId": "F04429"
+  },
+  {
+    "name": "Jégmadár utca",
+    "latitude": 47.430794,
+    "longitude": 19.005802,
+    "stopId": "062513"
+  },
+  {
+    "name": "Balatoni út / Háros utca",
+    "latitude": 47.433069,
+    "longitude": 19.005455,
+    "stopId": "103386"
+  },
+  {
+    "name": "Antalháza",
+    "latitude": 47.436488,
+    "longitude": 19.007202,
+    "stopId": "061233"
+  },
+  {
+    "name": "Régi vám",
+    "latitude": 47.446768,
+    "longitude": 19.006041,
+    "stopId": "009431"
+  },
+  {
+    "name": "Kelenföld vasútállomás M",
+    "latitude": 47.464436,
+    "longitude": 19.018308,
+    "stopId": "061280"
+  }
+]

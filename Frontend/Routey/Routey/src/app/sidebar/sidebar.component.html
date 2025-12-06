@@ -1,28 +1,47 @@
-<p [textContent]="routeyLogo" 
-    class="pt-3 pb-2">
-</p>
-<div class="input-group mb-3">
+<p [textContent]="routeyLogo" class="pt-3 pb-2"></p>
+
+<div class="input-group mb-3 position-relative">
     <input
       type="text"
       class="form-control"
       placeholder="Start"
-      aria-label="Recipient's username"
-      aria-describedby="basic-addon2"
+      aria-label="Start Location"
       [(ngModel)]="startLocation"
-      [textContent]="startLocation">
+      (input)="onInputChange(startLocation, 'start')"
+      autocomplete="off" 
+    >
+    
+    <ul *ngIf="suggestions.length > 0 && activeField === 'start'" 
+        class="list-group position-absolute w-100 autocomplete-dropdown">
+        <li *ngFor="let result of suggestions" 
+            class="list-group-item list-group-item-action" 
+            (click)="selectSuggestion(result)">
+            {{ result.display_name }}
+        </li>
+    </ul>
 </div>
 
-<div class="input-group mb-3">
-    <input type="text" 
-    class="form-control" 
-    placeholder="End" 
-    aria-label="Destination" 
-    aria-describedby="basic-addon2" 
-    [(ngModel)]="destination"
-    [textContent]="destination">
+<div class="input-group mb-3 position-relative">
+    <input 
+      type="text" 
+      class="form-control" 
+      placeholder="End" 
+      aria-label="Destination" 
+      [(ngModel)]="destination"
+      (input)="onInputChange(destination, 'finish')"
+      autocomplete="off"
+    >
+
+    <ul *ngIf="suggestions.length > 0 && activeField === 'finish'" 
+        class="list-group position-absolute w-100 autocomplete-dropdown">
+        <li *ngFor="let result of suggestions" 
+            class="list-group-item list-group-item-action" 
+            (click)="selectSuggestion(result)">
+            {{ result.display_name }}
+        </li>
+    </ul>
 </div>
 
-<button type="button" 
-class="btn btn-dark"
-(click)="searchButtonClick()">Search</button>
-
+<button type="button" class="btn btn-dark" (click)="searchButtonClick()">
+    Search
+</button>

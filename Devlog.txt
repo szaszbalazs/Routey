@@ -41,3 +41,12 @@ routes -> kezdőmegálló és végmegálló + járatinfók
 2025.05.23
 -Az inmemory DB-vel majdnem 9 giga ramot felzabál.
 -működik a db, controllerrel lehet get-elni az összes táblát bár kicsit meg kell spékelni a böngészőt, mert kifogy a ramból. 
+
+2025.12.06
+-Frontend autofill
+-Map Shape kiírás frontenden
+-SQLite és SQLservet kipróbálása
+	-végül SQLite segített az akár 16 giga ramos futást ~500-1gigára lecsökkenteni
+-Nem töltök le filokat minden indításkor csak napi 1 első futáskor.
+-Raptor algoritmus működik(?)
+-További Controller endpoint methodok főleg Trip tesztelésre
