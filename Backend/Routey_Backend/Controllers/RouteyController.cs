@@ -2,7 +2,6 @@
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore.ChangeTracking;
-using Routey_Backend.Logic;
 using Routey_Backend.Logic.Interfaces;
 using Routey_Backend.Models;
 using Routey_Backend.Repository;
@@ -19,10 +18,12 @@ namespace Routey_Backend.Controllers
     public class RouteyController : ControllerBase
     {
         private readonly ILogic _logic;
+        private readonly IUserHandlingLogic _userHandlingLogic;
 
-        public RouteyController(ILogic logic)
+        public RouteyController(ILogic logic, IUserHandlingLogic userHandlingLogic)
         {
             _logic = logic;
+            _userHandlingLogic = userHandlingLogic;
         }
 
         // GET: api/Routey
@@ -46,23 +47,6 @@ namespace Routey_Backend.Controllers
         }
 
 
-        //startStopId, endStopId, departureTime
-        [HttpPost("FindRoute")]
-        public ActionResult<Journey> FindRoute([FromQuery] string[] parameters)
-        {
-            var departure = TimeSpan.Parse(parameters[2]);
-
-            var journey = _logic.FindOptimalRoute(
-                parameters[0],
-                parameters[1],
-                departure);
-
-            return Ok(journey);
-        }
-
-        //kellene egy, ami timespanen belül megadja egy megálló tripjeit
-        //Másik a tripId-hez serve-el shape-et
-        
         [HttpGet("GetShapesByStopId")]
         public IActionResult GetShapesByStopId(
             [FromQuery] string stopID,
@@ -80,7 +64,8 @@ namespace Routey_Backend.Controllers
 
         [HttpGet("GetShapesByTripID")]
         public IActionResult GetShapesByTripID(
-            [FromQuery] string tripID){
+            [FromQuery] string tripID)
+        {
 
             return Ok(_logic.GetShapesByTripID(tripID));
         }
@@ -99,22 +84,60 @@ namespace Routey_Backend.Controllers
             return Ok(trips);
         }
 
-        //start, end form: "lan,lon"
-        [HttpGet("PlanJourney")]
-        public IActionResult PlanJourney([FromQuery] string startCoords, [FromQuery] string endCoords, [FromQuery] string clientTime)
+
+        [HttpGet("GetUser")]
+        public async Task<IActionResult> GetUser([FromQuery] string id)
         {
-            var startArray = startCoords.Split(',');
-            var endArray = endCoords.Split(',');
-            var clientTimeParsed = TimeSpan.Parse(clientTime);
-
-            var startStop = _logic.FindNearestStops(startArray).FirstOrDefault();
-            var endStop = _logic.FindNearestStops(endArray).FirstOrDefault();
-            var result = _logic.FindOptimalRoute(
-                startStop.stopId,
-                endStop.stopId,
-                clientTimeParsed);
-
-            return Ok(result);
+            try
+            {
+                var user = await _userHandlingLogic.GetUserAsync(id);
+                return Ok(user);
+            }
+            catch (Exception ex)
+            {
+                return NotFound(ex.Message);
+            }
         }
+
+        [HttpPost("CreateUser")]
+        public async Task<IActionResult> CreateUser([FromBody] User user) 
+        {
+            if (user == null) return BadRequest("User data is missing.");
+
+            await _userHandlingLogic.CreateUserAsync(user);
+            return Ok("User created successfully.");
+        }
+
+        [HttpDelete("DeleteUser")]
+        public async Task<IActionResult> DeleteUser([FromQuery] string id)
+        {
+            try
+            {
+                await _userHandlingLogic.DeleteUserAsync(id);
+                return Ok("User deleted successfully.");
+            }
+            catch (Exception ex)
+            {
+                return NotFound(ex.Message);
+            }
+        }
+
+        [HttpPut("UpdateUser")]
+        public async Task<IActionResult> UpdateUser([FromBody] User user)
+        {
+            if (user == null) return BadRequest("User data is missing.");
+
+            try
+            {
+                await _userHandlingLogic.UpdateUserAsync(user);
+                return Ok("User updated successfully.");
+            }
+            catch (Exception ex)
+            {
+                return NotFound(ex.Message);
+            }
+        }
+
     }
+
 }

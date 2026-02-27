@@ -50,3 +50,17 @@ routes -> kezdőmegálló és végmegálló + járatinfók
 -Nem töltök le filokat minden indításkor csak napi 1 első futáskor.
 -Raptor algoritmus működik(?)
 -További Controller endpoint methodok főleg Trip tesztelésre
+
+2026.02.26
+-Találtam egy data source-t, ami információt ad lokációkról, public helyekről wheelchair accessibilityről, viszont míunsz az,
+hogy mainly németül van. Elég poorly dokumentált és segítséghez kötött.. Minden második mondat az oldalon késztet arra, hogy
+kommunikálj a fejlesztőkkel, ami szerintem nem egy jó fejlesztői élmény.
+
+-OpenTripPlanner backend lesz használva. A feladat túl nagy falat lenne IMO, ha az egész routing algo-t én csinálnám, így focusba kerül
+a tényleges feladat, vagyis megoldani a feedback implementációt mozgássérültekről, és azt, hogy ne adjon olyan útvonalat, ahol mondjuk jelenleg
+karbantartások vagy meghibásodások vannak, real-time újratervezés, ha késés van. Illetve a feedbackből javuljon a routing valami térkép módosítással.
+
+-Ha sikerül az első ponton említett szolgáltató adatait normálisan megszerezni, akkor cél oda is visszaküldeni, amennyiben lehetséges.
+-Nagyon nem a célomnak megfelelő ez az oldal... 
+-Kevés Budapesti hely van dokumentálva, vidéken pl. 22.ker sok helyen nincs megcsinálva. 
+-Ez az oldal főleg helySZÍNekhez ad csak valamilyen értékelést, útvonalakhoz nem.

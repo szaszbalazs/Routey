@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, HostListener } from '@angular/core';
 import * as L from 'leaflet'
 import * as F from 'leaflet-control-geocoder'
 import { SideBarMapServiceService } from '../Services/side-bar-map-service.service';
@@ -23,6 +23,13 @@ export class MapComponent implements OnInit {
   ngOnInit(): void {
     this.configmap();
     this.processAndDrawShapes(rawShapes as Array<ShapePoint>); //Shapes drawing test
+  }
+  
+  @HostListener('window:resize')
+  onWindowResize() {
+    if (this.map) {
+      this.map.invalidateSize();
+    }
   }
 
   configmap() {

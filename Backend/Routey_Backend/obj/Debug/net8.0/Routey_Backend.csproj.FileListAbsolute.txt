@@ -22,7 +22,6 @@ E:\Digitális oktatás\.Óbudai Egyetem\Szakdoga\Projekt\Backend\Routey_Backend\
 E:\Digitális oktatás\.Óbudai Egyetem\Szakdoga\Projekt\Backend\Routey_Backend\obj\Debug\net8.0\staticwebassets.build.json
 E:\Digitális oktatás\.Óbudai Egyetem\Szakdoga\Projekt\Backend\Routey_Backend\obj\Debug\net8.0\staticwebassets.development.json
 E:\Digitális oktatás\.Óbudai Egyetem\Szakdoga\Projekt\Backend\Routey_Backend\obj\Debug\net8.0\staticwebassets.build.endpoints.json
-E:\Digitális oktatás\.Óbudai Egyetem\Szakdoga\Projekt\Backend\Routey_Backend\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
 E:\Digitális oktatás\.Óbudai Egyetem\Szakdoga\Projekt\Backend\Routey_Backend\obj\Debug\net8.0\Routey_B.FD300167.Up2Date
 E:\Digitális oktatás\.Óbudai Egyetem\Szakdoga\Projekt\Backend\Routey_Backend\obj\Debug\net8.0\Routey_Backend.dll
 E:\Digitális oktatás\.Óbudai Egyetem\Szakdoga\Projekt\Backend\Routey_Backend\obj\Debug\net8.0\refint\Routey_Backend.dll
@@ -174,3 +173,9 @@ E:\Digitális oktatás\.Óbudai Egyetem\Szakdoga\Projekt\Backend\Routey_Backend\
 E:\Digitális oktatás\.Óbudai Egyetem\Szakdoga\Projekt\Backend\Routey_Backend\bin\Debug\net8.0\runtimes\win-arm64\native\e_sqlite3.dll
 E:\Digitális oktatás\.Óbudai Egyetem\Szakdoga\Projekt\Backend\Routey_Backend\bin\Debug\net8.0\runtimes\win-x64\native\e_sqlite3.dll
 E:\Digitális oktatás\.Óbudai Egyetem\Szakdoga\Projekt\Backend\Routey_Backend\bin\Debug\net8.0\runtimes\win-x86\native\e_sqlite3.dll
+E:\Digitális oktatás\.Óbudai Egyetem\Szakdoga\Projekt\Backend\Routey_Backend\bin\Debug\net8.0\nunit.framework.dll
+E:\Digitális oktatás\.Óbudai Egyetem\Szakdoga\Projekt\Backend\Routey_Backend\bin\Debug\net8.0\nunit.framework.legacy.dll
+E:\Digitális oktatás\.Óbudai Egyetem\Szakdoga\Projekt\Backend\Routey_Backend\bin\Debug\net8.0\Npgsql.dll
+E:\Digitális oktatás\.Óbudai Egyetem\Szakdoga\Projekt\Backend\Routey_Backend\bin\Debug\net8.0\Npgsql.EntityFrameworkCore.PostgreSQL.dll
+E:\Digitális oktatás\.Óbudai Egyetem\Szakdoga\Projekt\Backend\Routey_Backend\bin\Debug\net8.0\Npgsql.Json.NET.dll
+E:\Digitális oktatás\.Óbudai Egyetem\Szakdoga\Projekt\Backend\Routey_Backend\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt

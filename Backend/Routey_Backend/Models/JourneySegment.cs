@@ -2,7 +2,7 @@
 {
     public class JourneySegment
     {
-        public string Type { get; set; } // "transit" or "walking"
+        public string Type { get; set; }
         public string TripId { get; set; }
         public string RouteId { get; set; }
         public string BoardingStop { get; set; }
@@ -18,7 +18,6 @@
 
         private static string GetStopName(string stopId)
         {
-            // This would need access to the stops lookup
             return stopId;
         }
     }

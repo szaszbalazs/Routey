@@ -7,6 +7,7 @@ namespace Routey_Backend.Models
     [Table("stop_times")]
     public class StopTimes
     {
+
         [Column("trip_id")]
         [Name("trip_id")]
         public string TripId { get; set; } = null!;
@@ -17,11 +18,11 @@ namespace Routey_Backend.Models
 
         [Column("arrival_time")]
         [Name("arrival_time")]
-        public string? ArrivalTime { get; set; }
+        public TimeSpan ArrivalTime { get; set; }
 
         [Column("departure_time")]
         [Name("departure_time")]
-        public string? DepartureTime { get; set; }
+        public TimeSpan DepartureTime { get; set; }
 
         [Column("stop_sequence")]
         [Name("stop_sequence")]

@@ -16,9 +16,9 @@
             return (DateTime.Now - lastUpdate).TotalDays > 1;
         }
 
-        public static void SaveLastUpdateDate()
+        public static void SaveLastUpdateDateAsync()
         {
-            File.WriteAllText(lastUpdateFile, DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
+            File.WriteAllTextAsync(lastUpdateFile, DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
         }
     }
 }

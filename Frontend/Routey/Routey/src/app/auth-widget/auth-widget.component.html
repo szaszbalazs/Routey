@@ -1,0 +1,29 @@
+<div class="auth-card">
+  <h3>{{ isLoginMode ? 'Login' : 'Register' }}</h3>
+
+  <form [formGroup]="authForm" (ngSubmit)="onSubmit()">
+    
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" formControlName="email" placeholder="Enter email">
+    </div>
+
+    <div class="form-group" *ngIf="!isLoginMode">
+      <label>Username</label>
+      <input type="text" formControlName="userName" placeholder="Choose a username">
+    </div>
+
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" formControlName="passwordHash" placeholder="Enter password">
+    </div>
+
+    <button type="submit" [disabled]="authForm.invalid">
+      {{ isLoginMode ? 'Login' : 'Sign Up' }}
+    </button>
+  </form>
+
+  <p class="toggle-text" (click)="toggleMode()">
+    {{ isLoginMode ? 'Need an account? Register' : 'Already have an account? Login' }}
+  </p>
+</div>

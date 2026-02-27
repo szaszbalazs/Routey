@@ -5,7 +5,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 namespace Routey_Backend.Models
 {
     [Table("stops")]
-    public class Stops
+    public class Stops // Tipp: Szebb lenne "Stop" névvel (egyes szám), de így is működik
     {
         [Key]
         [Column("stop_id")]
@@ -30,7 +30,7 @@ namespace Routey_Backend.Models
 
         [Column("location_type")]
         [Name("location_type")]
-        public string? LocationType { get; set; }
+        public int? LocationType { get; set; }
 
         [Column("location_sub_type")]
         [Name("location_sub_type")]
@@ -42,6 +42,6 @@ namespace Routey_Backend.Models
 
         [Column("wheelchair_boarding")]
         [Name("wheelchair_boarding")]
-        public string? WheelchairBoarding { get; set; }
+        public int? WheelchairBoarding { get; set; }
     }
 }

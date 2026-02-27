@@ -1,0 +1,12 @@
+﻿using Routey_Backend.Models;
+
+namespace Routey_Backend.Logic.Interfaces
+{
+    public interface IUserHandlingLogic
+    {
+        Task CreateUserAsync(User user);
+        Task DeleteUserAsync(string deleteId);
+        Task<User> GetUserAsync(string id);
+        Task UpdateUserAsync(User user);
+    }
+}

@@ -21,7 +21,8 @@ export class SideBarMapServiceService {
     
     return returnData!;
   }
-
+  
+  /* //Ez így a teljes információt visszaadja.
   reverseGeocoding = async (lat : any, lng: any) : Promise<ReverseGeocodeResult> => {
     const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}`;
     let returnData: any;
@@ -33,13 +34,43 @@ export class SideBarMapServiceService {
     
     return returnData!;
   }
+  */
+  reverseGeocoding = async (lat: number, lng: number): Promise<any> => {
+    const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}`;
+    
+    try {
+      const response = await fetch(url);
+      const data = await response.json();
+      
+      if (data.address) {
+        const addr = data.address;
+        
+        const postcode = addr.postcode || '';
+        const city = addr.city || addr.town || addr.village || ''; 
+        const road = addr.road || '';
+        const houseNumber = addr.house_number || '';
+
+        let shortAddress = `${postcode} ${city}`.trim();
+        if (road) shortAddress += `, ${road}`;
+        if (houseNumber) shortAddress += ` ${houseNumber}.`;
+
+        data.display_name = shortAddress.trim() || data.display_name;
+      }
+
+      return data;
+
+    } catch (err) {
+      console.error("Reverse geocoding error:", err);
+      throw err;
+    }
+}
 
   async searchAddress(query: string): Promise<any[]> {
-    
     if (!query || query.length < 3) return [];
-    const url = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query)}`;
+    
+    const url = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query)}&countrycodes=hu&limit=5`;
     const response = await fetch(url);
     return await response.json();
-  } 
+}
 }
 

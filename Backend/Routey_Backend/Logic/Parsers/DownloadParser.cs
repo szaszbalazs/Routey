@@ -26,50 +26,40 @@ namespace Routey_Backend.Logic.Parsers
             extractPath = extractPath += "/" + dirname;
             // Kitömörítés
             ZipFile.ExtractToDirectory(filename, extractPath, overwriteFiles: true);
-            Console.WriteLine("Kitömörítve ide: " + extractPath);
         }
 
         public async Task DbSet()
         {
-            //itt minden txt file-t beparse-olok a db-be.
-            /*
-            var routeParser = new RoutesParser(_context);
-            var pathwaysParser = new PathwaysParser(_context);
-            var shapesParser = new ShapesParser(_context);
-            var stopsParser = new StopsParser(_context);
-            var stopTimeParser = new StopTimeParser(_context); 
-            var tripsParser = new TripsParser(_context);
+            try
+            {
+                var routesParser = new GenericCsvParser<Routes>(_context);
+                var routesCount = await routesParser.ParseAsync(extractPath + "/routes.txt", "Routes");
 
-            
-            await routeParser.FileParseAsync(extractPath + "/routes.txt");
-            await pathwaysParser.FileParseAsync(extractPath + "/pathways.txt");
-            await shapesParser.FileParseAsync(extractPath + "/shapes.txt");
-            await stopsParser.FileParseAsync(extractPath + "/stops.txt");
-            await stopTimeParser.FileParseAsync(extractPath + "/stop_times.txt");
-            await tripsParser.FileParseAsync(extractPath + "/trips.txt");
-            */
+                var stopsParser = new GenericCsvParser<Stops>(_context);
+                var stopsCount = await stopsParser.ParseAsync(extractPath + "/stops.txt", "Stops");
 
+                var shapesParser = new GenericCsvParser<Shapes>(_context);
+                var shapesCount = await shapesParser.ParseAsync(extractPath + "/shapes.txt", "Shapes");
 
+                var tripsParser = new GenericCsvParser<Trips>(_context);
+                var tripsCount = await tripsParser.ParseAsync(extractPath + "/trips.txt", "Trips");
 
-            var routesParser = new GenericCsvParser<Routes>(_context);
-            await routesParser.ParseAsync(extractPath + "/routes.txt", "Routes");
+                var stopTimesParser = new GenericCsvParser<StopTimes>(_context);
+                var stopTimesCount = await stopTimesParser.ParseAsync(extractPath + "/stop_times.txt", "StopTimes");
 
-            var stopsParser = new GenericCsvParser<Stops>(_context);
-            await stopsParser.ParseAsync(extractPath + "/stops.txt", "Stops");
-
-            var shapesParser = new GenericCsvParser<Shapes>(_context);
-            await shapesParser.ParseAsync(extractPath + "/shapes.txt", "Shapes");
-
-            var tripsParser = new GenericCsvParser<Trips>(_context);
-            await tripsParser.ParseAsync(extractPath + "/trips.txt", "Trips");
-
-            var stopTimesParser = new GenericCsvParser<StopTimes>(_context);
-            await stopTimesParser.ParseAsync(extractPath + "/stop_times.txt", "StopTimes");
-
-            var pathwaysParser = new GenericCsvParser<Pathways>(_context);
-            await pathwaysParser.ParseAsync(extractPath + "/pathways.txt", "Pathways");
-
-
+                var pathwaysParser = new GenericCsvParser<Pathways>(_context);
+                var pathwaysCount = await pathwaysParser.ParseAsync(extractPath + "/pathways.txt", "Pathways");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Error: {ex.Message}");
+                Console.WriteLine($"StackTrace: {ex.StackTrace}");
+                if (ex.InnerException != null)
+                {
+                    Console.WriteLine($"Inner Exception: {ex.InnerException.Message}");
+                }
+                throw;
+            }
         }
 
 

@@ -7,7 +7,6 @@ namespace Routey_Backend.Models
     [Table("shapes")]
     public class Shapes
     {
-        [Key]
         [Column("shape_id")]
         [Name("shape_id")]
         public string ShapeId { get; set; } = null!;

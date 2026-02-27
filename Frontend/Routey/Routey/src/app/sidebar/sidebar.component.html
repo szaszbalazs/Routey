@@ -1,47 +1,59 @@
-<p [textContent]="routeyLogo" class="pt-3 pb-2"></p>
+<div class="d-flex flex-column h-100 p-3 bg-light shadow-sm">
+  
+  <h3 class="mb-4 mt-2 fw-bold text-primary">
+   {{ routeyLogo }}
+  </h3>
 
-<div class="input-group mb-3 position-relative">
-    <input
-      type="text"
-      class="form-control"
-      placeholder="Start"
-      aria-label="Start Location"
-      [(ngModel)]="startLocation"
-      (input)="onInputChange(startLocation, 'start')"
-      autocomplete="off" 
-    >
+  <div class="mb-3 position-relative">
+    <label class="form-label text-muted small fw-bold mb-1">STARTING POINT</label>
+    <div class="input-group shadow-sm">
+      <input
+        type="text"
+        class="form-control"
+        placeholder="Where are you?"
+        [(ngModel)]="startLocation"
+        (input)="onInputChange(startLocation, 'start')"
+        autocomplete="off" 
+      >
+    </div>
     
-    <ul *ngIf="suggestions.length > 0 && activeField === 'start'" 
-        class="list-group position-absolute w-100 autocomplete-dropdown">
-        <li *ngFor="let result of suggestions" 
-            class="list-group-item list-group-item-action" 
-            (click)="selectSuggestion(result)">
+    @if (suggestions.length > 0 && activeField === 'start') {
+      <ul class="list-group position-absolute w-100 autocomplete-dropdown shadow">
+        @for (result of suggestions; track result.place_id) {
+          <li class="list-group-item list-group-item-action" (click)="selectSuggestion(result)">
             {{ result.display_name }}
-        </li>
-    </ul>
-</div>
+          </li>
+        }
+      </ul>
+    }
+  </div>
 
-<div class="input-group mb-3 position-relative">
-    <input 
-      type="text" 
-      class="form-control" 
-      placeholder="End" 
-      aria-label="Destination" 
-      [(ngModel)]="destination"
-      (input)="onInputChange(destination, 'finish')"
-      autocomplete="off"
-    >
+  <div class="mb-4 position-relative">
+    <label class="form-label text-muted small fw-bold mb-1">DESTINATION</label>
+    <div class="input-group shadow-sm">
+      <input 
+        type="text" 
+        class="form-control" 
+        placeholder="Where to?" 
+        [(ngModel)]="destination"
+        (input)="onInputChange(destination, 'finish')"
+        autocomplete="off"
+      >
+    </div>
 
-    <ul *ngIf="suggestions.length > 0 && activeField === 'finish'" 
-        class="list-group position-absolute w-100 autocomplete-dropdown">
-        <li *ngFor="let result of suggestions" 
-            class="list-group-item list-group-item-action" 
-            (click)="selectSuggestion(result)">
+    @if (suggestions.length > 0 && activeField === 'finish') {
+      <ul class="list-group position-absolute w-100 autocomplete-dropdown shadow">
+        @for (result of suggestions; track result.place_id) {
+          <li class="list-group-item list-group-item-action" (click)="selectSuggestion(result)">
             {{ result.display_name }}
-        </li>
-    </ul>
-</div>
+          </li>
+        }
+      </ul>
+    }
+  </div>
 
-<button type="button" class="btn btn-dark" (click)="searchButtonClick()">
-    Search
-</button>
+  <button type="button" class="btn btn-primary w-100 shadow-sm py-2" (click)="searchButtonClick()">
+    Find Route
+  </button>
+  
+</div>
