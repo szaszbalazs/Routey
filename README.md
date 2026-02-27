@@ -1,2 +1,2 @@
 # Projekt_Routey
- Route planning application with accessibility options focus.
+ Route planning application with accessibility focus.
