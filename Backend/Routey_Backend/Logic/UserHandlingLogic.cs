@@ -15,9 +15,6 @@ namespace Routey_Backend.Logic
 
         public async Task<User> GetUserAsync(string id)
         {
-            if (string.IsNullOrEmpty(id))
-                return null;
-
             var tempUser = await _context.Users.FirstOrDefaultAsync(u => u.Id == id);
 
             if (tempUser != null)
@@ -32,6 +29,11 @@ namespace Routey_Backend.Logic
 
         public async Task CreateUserAsync(User user)
         {
+            if (user == null)
+                throw new Exception("User data is missing.");
+            
+
+
             var tempUser = new User
             {
                 Email = user.Email,
@@ -47,6 +49,9 @@ namespace Routey_Backend.Logic
 
         public async Task UpdateUserAsync(User user)
         {
+            if (user == null || string.IsNullOrEmpty(user.Id))
+                throw new Exception("User data is missing or ID is invalid.");
+
             var existingUser = await GetUserAsync(user.Id);
 
             if (existingUser != null)
@@ -68,6 +73,24 @@ namespace Routey_Backend.Logic
             {
                 _context.Users.Remove(userToDelete);
                 await _context.SaveChangesAsync();
+            }
+        }
+
+        public async Task<User> LoginAsync(string email, string password)
+        {
+            if (string.IsNullOrEmpty(email) || string.IsNullOrEmpty(password))
+                throw new Exception("Email and password are required.");
+
+            var user = await _context.Users
+                .FirstOrDefaultAsync(u => u.Email == email && u.passwordHash == password);
+
+            if (user != null)
+            {
+                return user; 
+            }
+            else
+            {
+                throw new Exception("Invalid email or password!");
             }
         }
     }

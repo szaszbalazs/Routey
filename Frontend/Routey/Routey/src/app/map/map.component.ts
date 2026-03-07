@@ -22,7 +22,7 @@ export class MapComponent implements OnInit {
 
   ngOnInit(): void {
     this.configmap();
-    this.processAndDrawShapes(rawShapes as Array<ShapePoint>); //Shapes drawing test
+    //this.processAndDrawShapes(rawShapes as Array<ShapePoint>); //Shapes drawing test
   }
   
   @HostListener('window:resize')

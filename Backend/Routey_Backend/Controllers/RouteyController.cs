@@ -138,6 +138,24 @@ namespace Routey_Backend.Controllers
             }
         }
 
+        [HttpPost("Login")]
+        public async Task<IActionResult> Login([FromBody] User loginData)
+        {
+            if (loginData == null || string.IsNullOrEmpty(loginData.Email) || string.IsNullOrEmpty(loginData.passwordHash))
+                return BadRequest("Missing login credentials.");
+
+            try
+            {
+                var user = await _userHandlingLogic.LoginAsync(loginData.Email, loginData.passwordHash);
+
+                return Ok(user);
+            }
+            catch (Exception ex)
+            {
+                return Unauthorized(ex.Message);
+            }
+        }
+
     }
 
 }

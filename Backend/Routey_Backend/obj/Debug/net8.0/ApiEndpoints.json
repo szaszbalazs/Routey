@@ -117,6 +117,22 @@
   },
   {
     "ContainingType": "Routey_Backend.Controllers.RouteyController",
+    "Method": "Login",
+    "RelativePath": "api/Routey/Login",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "loginData",
+        "Type": "Routey_Backend.Models.User",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Routey_Backend.Controllers.RouteyController",
     "Method": "GetNearestStop",
     "RelativePath": "api/Routey/NearestStop",
     "HttpMethod": "GET",

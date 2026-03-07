@@ -9,6 +9,7 @@ using System.Threading.Tasks;
 
 namespace Routey_Backend.Logic.Parsers
 {
+    //Deprecated Parser. Now moved to .py script
     public class DownloadParser : IDownloadParser
     {
         string url = "https://go.bkk.hu/api/static/v1/public-gtfs/budapest_gtfs.zip";
@@ -85,26 +86,6 @@ namespace Routey_Backend.Logic.Parsers
                 }
             }
 
-        }
-
-        public async Task ClearDatabase()
-        {
-
-            try
-            {
-                await _context.Database.ExecuteSqlRawAsync("DELETE FROM Pathways");
-                await _context.Database.ExecuteSqlRawAsync("DELETE FROM StopTimes");
-                await _context.Database.ExecuteSqlRawAsync("DELETE FROM Trips");
-                await _context.Database.ExecuteSqlRawAsync("DELETE FROM Shapes");
-                await _context.Database.ExecuteSqlRawAsync("DELETE FROM Stops");
-                await _context.Database.ExecuteSqlRawAsync("DELETE FROM Routes");
-
-            }
-            catch (Exception ex)
-            {
-                await _context.Database.EnsureDeletedAsync();
-                await _context.Database.EnsureCreatedAsync();
-            }
         }
     }
 }

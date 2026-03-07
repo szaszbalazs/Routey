@@ -1,15 +1,17 @@
-import { Component, OnDestroy } from '@angular/core'; // Add OnDestroy
+import { Component, OnDestroy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { CommonModule } from '@angular/common'; // Import CommonModule for *ngIf and *ngFor
+import { CommonModule } from '@angular/common';
 import { SideBarMapServiceService } from '../Services/side-bar-map-service.service';
+import { OtpService } from '../Services/otp-service.service';
 import { BackendApi, FutarApi } from '../environment';
 import { Subject, Subscription } from 'rxjs';
 import { debounceTime, distinctUntilChanged, switchMap } from 'rxjs/operators';
+import { RouteListComponent } from '../components/route-list/route-list.component';
 
 @Component({
   selector: 'app-sidebar',
   standalone: true, 
-  imports: [FormsModule, CommonModule], 
+  imports: [FormsModule, CommonModule, RouteListComponent], 
   templateUrl: './sidebar.component.html',
   styleUrl: './sidebar.component.css'
 })
@@ -17,6 +19,7 @@ export class SidebarComponent implements OnDestroy {
   locations: Map<string, string>;
   startLocation: string = "";
   destination: string = "";
+  foundItineraries: any[] = [];
   
   routeyLogo: string = "Routey!";
   BackendApi: BackendApi;
@@ -27,7 +30,7 @@ export class SidebarComponent implements OnDestroy {
   private searchSubject = new Subject<string>();
   private searchSubscription: Subscription;
 
-  constructor(private sideBarMapService: SideBarMapServiceService) {
+  constructor(private sideBarMapService: SideBarMapServiceService, private otpService: OtpService) {
     this.locations = new Map([["start", this.startLocation], ["finish", this.destination]]);
     this.BackendApi = new BackendApi();
     this.FutarApi = new FutarApi();
@@ -65,31 +68,32 @@ export class SidebarComponent implements OnDestroy {
     this.updateRouteArray();
   }
 
-  //Searchbar két location value "lat,lon" formában -> backend
-  //backend route shape-t küld vissza.
-  
-  updateRouteArray = async () => {
-    const locationValues = Array.from(this.locations.values());
-    
-    const start = locationValues[0]; 
-    const end = locationValues[1]; 
-    const now = new Date();
-    const timeString = now.toLocaleTimeString('en-GB', { hour12: false }); 
+  updateRouteArray = () => {
+    const startParts = this.locations.get("start")?.split(',') || [];
+    const endParts = this.locations.get("finish")?.split(',') || [];
 
-    const queryParams = new URLSearchParams({
-        startCoords: start,
-        endCoords: end,
-        clientTime: timeString
+    if (startParts.length < 2 || endParts.length < 2) return;
+
+    const from = { lat: parseFloat(startParts[0]), lon: parseFloat(startParts[1]) };
+    const to = { lat: parseFloat(endParts[0]), lon: parseFloat(endParts[1]) };
+
+    this.otpService.planJourney(from, to).subscribe({
+      next: (itineraries) => {
+        console.log("útvonalak:", itineraries);
+        
+        this.foundItineraries = itineraries;
+
+        if (itineraries.length > 0) {
+          this.sideBarMapService.drawRouteOnMap(itineraries[0]);
+        }
+      },
+      error: (err) => console.error("Hiba az OTP lekérésnél", err)
     });
-    
-    await fetch(this.BackendApi.GetRoute("/PlanJourney?" + queryParams.toString()), { method: 'GET' })
-        .then(response => {
-            if (!response.ok) throw new Error("Network response was not ok");
-            return response.json();
-        })
-        .then(data => console.log(data))
-        .catch(err => console.log(err));
-}
+  }
+
+  onRouteSelected(selectedItinerary: any) {
+    this.sideBarMapService.drawRouteOnMap(selectedItinerary);
+  }
 
   ngOnDestroy() {
     this.searchSubscription.unsubscribe();

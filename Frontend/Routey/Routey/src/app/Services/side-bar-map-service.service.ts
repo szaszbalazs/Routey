@@ -8,6 +8,9 @@ import { GeocodeResult, ReverseGeocodeResult } from '../map/types/types';
 
 
 export class SideBarMapServiceService {
+  drawRouteOnMap(arg0: any) {
+    throw new Error('Method not implemented.');
+  }
   
   constructor() { }
 
@@ -49,6 +52,7 @@ export class SideBarMapServiceService {
         const city = addr.city || addr.town || addr.village || ''; 
         const road = addr.road || '';
         const houseNumber = addr.house_number || '';
+        console.log(data.lat + ', ' + data.lon);
 
         let shortAddress = `${postcode} ${city}`.trim();
         if (road) shortAddress += `, ${road}`;

@@ -38,6 +38,7 @@ testem.log
 /typings
 .env
 environment.ts
+/test_data/*
 
 # System files
 .DS_Store

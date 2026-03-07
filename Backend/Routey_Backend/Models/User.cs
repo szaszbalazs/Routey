@@ -8,18 +8,18 @@ namespace Routey_Backend.Models
     {
         [Column("Id")]
         [Name("Id")]
-        public string Id { get; set; }
+        public string? Id { get; set; }
 
         [Column("UserName")]
         [Name("UserName")]
-        public string UserName { get; set; }
+        public string? UserName { get; set; }
 
         [Column("Email")]
         [Name("Email")]
-        public string Email { get; set; }
+        public string? Email { get; set; }
 
         [Column("passwordHash")]
         [Name("passwordHash")]
-        public string passwordHash { get; set; }
+        public string? passwordHash { get; set; }
     }
 }

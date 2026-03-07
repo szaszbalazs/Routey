@@ -7,6 +7,7 @@ namespace Routey_Backend.Logic.Interfaces
         Task CreateUserAsync(User user);
         Task DeleteUserAsync(string deleteId);
         Task<User> GetUserAsync(string id);
+        Task<User> LoginAsync(string email, string password);
         Task UpdateUserAsync(User user);
     }
 }
