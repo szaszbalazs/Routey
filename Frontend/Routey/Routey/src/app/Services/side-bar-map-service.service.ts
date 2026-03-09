@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { latLng } from 'leaflet';
+import { BehaviorSubject } from 'rxjs';
 import { GeocodeResult, ReverseGeocodeResult } from '../map/types/types';
 
 @Injectable({
@@ -8,11 +9,16 @@ import { GeocodeResult, ReverseGeocodeResult } from '../map/types/types';
 
 
 export class SideBarMapServiceService {
-  drawRouteOnMap(arg0: any) {
-    throw new Error('Method not implemented.');
+  public instanceId = Math.random();
+
+  private routeToDrawSource = new BehaviorSubject<any>(null); 
+  routeToDraw$ = this.routeToDrawSource.asObservable();
+
+  drawRouteOnMap(itinerary: any) {
+    this.routeToDrawSource.next(itinerary); 
   }
   
-  constructor() { }
+  constructor() {}
 
   geocoding = async (address: string) : Promise<Array<GeocodeResult>> => {
     const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&q=${address}`;
@@ -35,7 +41,6 @@ export class SideBarMapServiceService {
       .finally()
       .catch(err => console.error(err));
     
-    return returnData!;
   }
   */
   reverseGeocoding = async (lat: number, lng: number): Promise<any> => {

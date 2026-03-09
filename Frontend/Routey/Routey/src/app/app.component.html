@@ -2,12 +2,16 @@
   <div class="row h-100">
     
     <div class="col-2 p-0 h-100">
-      <app-sidebar></app-sidebar>
+      <app-sidebar (routeFound)="onSidebarRouteSelected($event)"></app-sidebar>
     </div>
       
     <div class="col-10 p-0 h-100 position-relative">
       <app-auth-widget></app-auth-widget>
-      <app-map></app-map>
+      
+      @if (showMap) {
+        <app-map [routeToDraw]="selectedRouteForMap"></app-map>
+      }
+      
     </div>
     
   </div>

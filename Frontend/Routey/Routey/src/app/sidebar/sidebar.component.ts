@@ -1,12 +1,12 @@
-import { Component, OnDestroy } from '@angular/core';
+import { Component, OnDestroy, Output, EventEmitter } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import { SideBarMapServiceService } from '../Services/side-bar-map-service.service';
 import { OtpService } from '../Services/otp-service.service';
 import { BackendApi, FutarApi } from '../environment';
 import { Subject, Subscription } from 'rxjs';
 import { debounceTime, distinctUntilChanged, switchMap } from 'rxjs/operators';
 import { RouteListComponent } from '../components/route-list/route-list.component';
+import { SideBarMapServiceService } from '../Services/side-bar-map-service.service';
 
 @Component({
   selector: 'app-sidebar',
@@ -15,7 +15,9 @@ import { RouteListComponent } from '../components/route-list/route-list.componen
   templateUrl: './sidebar.component.html',
   styleUrl: './sidebar.component.css'
 })
+
 export class SidebarComponent implements OnDestroy {
+  @Output() routeFound = new EventEmitter<any>();
   locations: Map<string, string>;
   startLocation: string = "";
   destination: string = "";
@@ -84,7 +86,7 @@ export class SidebarComponent implements OnDestroy {
         this.foundItineraries = itineraries;
 
         if (itineraries.length > 0) {
-          this.sideBarMapService.drawRouteOnMap(itineraries[0]);
+          this.routeFound.emit(itineraries[0]);
         }
       },
       error: (err) => console.error("Hiba az OTP lekérésnél", err)
@@ -92,7 +94,7 @@ export class SidebarComponent implements OnDestroy {
   }
 
   onRouteSelected(selectedItinerary: any) {
-    this.sideBarMapService.drawRouteOnMap(selectedItinerary);
+    this.routeFound.emit(selectedItinerary); 
   }
 
   ngOnDestroy() {
