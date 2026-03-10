@@ -1,5 +1,5 @@
 import { Component, OnInit, HostListener, OnDestroy, Input, Inject, PLATFORM_ID } from '@angular/core';
-import { isPlatformBrowser } from '@angular/common';
+import { CommonModule, isPlatformBrowser } from '@angular/common';
 import * as L from 'leaflet'
 
 //Leaflet missing icon fix:
@@ -27,7 +27,7 @@ import { SideBarMapServiceService } from '../Services/side-bar-map-service.servi
 
 @Component({
   selector: 'app-map',
-  imports: [],
+  imports: [CommonModule],
   standalone: true,
   templateUrl: './map.component.html',
   styleUrl: './map.component.css'
@@ -40,6 +40,11 @@ export class MapComponent implements OnInit, OnDestroy {
 
   routeLayerGroup!: L.FeatureGroup; 
   routeSubscription!: Subscription;
+
+  isEditMode: boolean = false;
+  closurePoints: any[] = [];
+  closureMarkers: any[] = [];
+  closureLine: any = null;
 
   private _pendingItinerary: any = null;
 
@@ -70,6 +75,46 @@ export class MapComponent implements OnInit, OnDestroy {
       }
     }
   }
+  clearClosureSelection() {
+    this.closurePoints = [];
+    this.closureMarkers.forEach(m => this.map.removeLayer(m));
+    this.closureMarkers = [];
+    
+    if (this.closureLine) {
+      this.map.removeLayer(this.closureLine);
+      this.closureLine = null;
+    }
+  }
+
+  toggleEditMode() {
+    this.isEditMode = !this.isEditMode;
+    if (!this.isEditMode) {
+      this.clearClosureSelection();
+    }
+  }
+
+  onRouteClick(e: any) {
+    if (!this.isEditMode) return;
+    
+    L.DomEvent.stopPropagation(e);
+
+    // Ha már van 5 pont, nem engedünk többet lerakni
+    if (this.closurePoints.length >= 5) {
+      alert("Maximum 5 pontot jelölhetsz ki!");
+      return;
+    }
+
+    const latlng = e.latlng;
+    this.closurePoints.push(latlng);
+
+    const marker = L.circleMarker(latlng, { color: 'orange', radius: 8, fillOpacity: 1 }).addTo(this.map);
+    this.closureMarkers.push(marker);
+  }
+  submitClosure() {
+    console.log("Láncolt útvonal beküldése a backendnek:", this.closurePoints);
+    // this.backendService.sendClosurePoints(this.closurePoints);
+    this.toggleEditMode();
+  }
   
   @HostListener('window:resize')
   onWindowResize() {
@@ -98,6 +143,32 @@ export class MapComponent implements OnInit, OnDestroy {
 
     this.map.on('click', async (e: any) => {
       const { lat, lng } = e.latlng;
+
+      if (this.isEditMode) {
+        if (this.closurePoints.length >= 5) {
+          alert("Maximum 5 pontot jelölhetsz ki!");
+          return;
+        }
+
+        this.closurePoints.push(e.latlng);
+
+        const marker = L.circleMarker(e.latlng, { color: 'red', radius: 6, fillOpacity: 1 }).addTo(this.map);
+        this.closureMarkers.push(marker);
+
+        if (this.closureLine) {
+          this.map.removeLayer(this.closureLine);
+        }
+        
+        if (this.closurePoints.length > 1) {
+          this.closureLine = L.polyline(this.closurePoints, { 
+            color: 'red', 
+            weight: 4, 
+            dashArray: '5, 5'
+          }).addTo(this.map);
+        }
+        
+        return;
+      }
 
       if (this.currentMarker) {
         this.map.removeLayer(this.currentMarker);
@@ -130,7 +201,7 @@ export class MapComponent implements OnInit, OnDestroy {
       const decodedCoordinates = polyline.decode(leg.legGeometry.points) as [number, number][];
       
       let lineColor = '#007bff'; 
-      let lineWeight = 6;
+      let lineWeight = 10;
       let lineDashArray = '';
 
       if (leg.mode === 'WALK') {
@@ -144,7 +215,8 @@ export class MapComponent implements OnInit, OnDestroy {
         color: lineColor,
         weight: lineWeight,
         dashArray: lineDashArray,
-        opacity: 0.8
+        opacity: 0.8,
+        interactive: true
       });
 
       this.routeLayerGroup.addLayer(polylineObj);
@@ -174,6 +246,9 @@ export class MapComponent implements OnInit, OnDestroy {
         opacity: 0.8,
         smoothFactor: 1
     }).addTo(this.map);
+
+    polylineObj.on('click', (e: any) => this.onRouteClick(e));
+    this.routeLayerGroup.addLayer(polylineObj);
 
     const startPoint = latLngs[0];
     const endPoint = latLngs[latLngs.length - 1];

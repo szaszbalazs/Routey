@@ -1,3 +1,18 @@
 <div class="map-container">
     <div id="map"></div>
+    
+    <div class="map-controls">
+        <button class="edit-btn" (click)="toggleEditMode()" [class.active]="isEditMode">
+            {{ isEditMode ? 'Mégsem' : 'Útzár bejelentése' }}
+        </button>
+        
+        <div class="help-text" *ngIf="isEditMode">
+            Kattints az útvonalra! (Max 5 pont) <br>
+            Kijelölve: {{ closurePoints.length }} / 5
+            
+            <button class="submit-btn" *ngIf="closurePoints.length >= 2" (click)="submitClosure()">
+                Mentés és Beküldés
+            </button>
+        </div>
+    </div>
 </div>
