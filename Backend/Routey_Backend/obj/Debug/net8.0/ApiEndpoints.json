@@ -1,5 +1,21 @@
 [
   {
+    "ContainingType": "Routey_Backend.Controllers.MapController",
+    "Method": "SubmitClosures",
+    "RelativePath": "api/Map/closures",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "points",
+        "Type": "System.Collections.Generic.List\u00601[[Routey_Backend.Logic.DTO.ClosurePointDTO, Routey_Backend, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "Routey_Backend.Controllers.RouteyController",
     "Method": "CreateUser",
     "RelativePath": "api/Routey/CreateUser",

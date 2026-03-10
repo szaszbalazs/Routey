@@ -1,7 +1,8 @@
 import { Injectable } from '@angular/core';
 import { latLng } from 'leaflet';
-import { BehaviorSubject } from 'rxjs';
+import { BehaviorSubject, Observable } from 'rxjs';
 import { GeocodeResult, ReverseGeocodeResult } from '../map/types/types';
+import { HttpClient } from '@angular/common/http';
 
 @Injectable({
   providedIn: 'root'
@@ -10,7 +11,7 @@ import { GeocodeResult, ReverseGeocodeResult } from '../map/types/types';
 
 export class SideBarMapServiceService {
   public instanceId = Math.random();
-
+  private backendUrl = 'https://localhost:44362/api/map/closures';
   private routeToDrawSource = new BehaviorSubject<any>(null); 
   routeToDraw$ = this.routeToDrawSource.asObservable();
 
@@ -18,7 +19,16 @@ export class SideBarMapServiceService {
     this.routeToDrawSource.next(itinerary); 
   }
   
-  constructor() {}
+  constructor(private http: HttpClient) {}
+
+  sendClosurePoints(points: any[]): Observable<any> {
+    const payload = points.map(p => ({
+      Lat: p.lat,
+      Lng: p.lng
+    }));
+
+    return this.http.post(this.backendUrl, payload);
+  }
 
   geocoding = async (address: string) : Promise<Array<GeocodeResult>> => {
     const url = `https://nominatim.openstreetmap.org/search?format=jsonv2&q=${address}`;

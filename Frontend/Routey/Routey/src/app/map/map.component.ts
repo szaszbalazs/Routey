@@ -111,9 +111,19 @@ export class MapComponent implements OnInit, OnDestroy {
     this.closureMarkers.push(marker);
   }
   submitClosure() {
-    console.log("Láncolt útvonal beküldése a backendnek:", this.closurePoints);
-    // this.backendService.sendClosurePoints(this.closurePoints);
-    this.toggleEditMode();
+    console.log("Beküldendő pontok a backendnek:", this.closurePoints);
+    
+    this.sideBarMapService.sendClosurePoints(this.closurePoints).subscribe({
+      next: (response) => {
+        console.log("Backend válasz:", response);
+        alert('Sikeresen rögzítettük a lezárást! Térkép hamarosan frissül.');
+        this.toggleEditMode();
+      },
+      error: (err) => {
+        console.error("Hiba a beküldésnél:", err);
+        alert('Hiba történt a lezárás rögzítésekor: ' + (err.error?.message || err.message));
+      }
+    });
   }
   
   @HostListener('window:resize')

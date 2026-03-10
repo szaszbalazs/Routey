@@ -47,6 +47,8 @@ namespace Routey_Backend
             builder.Services.AddScoped<ILogic, RouteyLogic>();
             builder.Services.AddScoped<IUserHandlingLogic, UserHandlingLogic>();
 
+            builder.Services.AddHttpClient<IMapHandlerLogic, MapHandlerLogic>();
+
             var app = builder.Build();
 
             if (app.Environment.IsDevelopment())
