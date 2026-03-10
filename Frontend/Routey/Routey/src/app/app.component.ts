@@ -15,7 +15,11 @@ export class AppComponent implements OnInit {
   selectedRouteForMap: any = null;
   showMap: boolean = false;
 
-  constructor(@Inject(PLATFORM_ID) private platformId: Object) {}
+  constructor(@Inject(PLATFORM_ID) private platformId: Object) {
+    console.log("Adatok forrása: BKK Zrt., CC BY 4.0" + " https://opendata.bkk.hu/data-sources")
+    console.log("Router:" + " https://www.opentripplanner.org")
+    console.log("Leaflet:" + " https://leafletjs.com/")
+  }
 
   ngOnInit() {
     if (isPlatformBrowser(this.platformId)) {
