@@ -1,13 +1,15 @@
 TODO:
--map responsivity
--searchbar with autofill
--Map-on kirajzolása a két kijelölt pontnak.
--Backend válasz (Backend már válaszol, értelmeset.)
--backendnek küldés (backendnek elküldi korrekten a kezdőkoordinátákat)
--adatbázis kialakítása (KB kész, át kéne állni sql szerver alapúra)
--cache
 -teszt
--A menetrendes GTFS frissül. Lehetne, hogy pár naponta lepullolja és az adatbázisba belöki a changeket. (Akár erre ki is lehetne térni az implementációnál majd.)
+-TODO: User handling fixek. Already Existing User kezelés.
+-Password encryption + handling. Jelenleg elég rossz.
+-Optional: Ha user be van jelentkezve, akkor ne tudjon valaki máshonnan is belépni? Sessions.
+-User Controller megcsinálása.
+-telón GPS használatának lehetősége.
+++^-Ha van gps akkor el is lehessen indítani az útvonalat, és tudjak élőben útovnalakat bejelenteni inaccesible-nek, stb.
+-So far ez kicsit nehéz feladatnak tűnik, először kéne maga az útvonal indítás.
+-Nagyon ritkán veszi be a kijelölt pontokat az accesibility errorer -> TODO
+-User fav leg combinations. 
+-User fav Stops.
 
 2025.04.21.
 -Megtanultam hogy kell bootstrappet és komponenst generálni a projektbe
@@ -64,3 +66,23 @@ karbantartások vagy meghibásodások vannak, real-time újratervezés, ha kés�
 -Nagyon nem a célomnak megfelelő ez az oldal... 
 -Kevés Budapesti hely van dokumentálva, vidéken pl. 22.ker sok helyen nincs megcsinálva. 
 -Ez az oldal főleg helySZÍNekhez ad csak valamilyen értékelést, útvonalakhoz nem.
+
+
+2026.03.07.
+-backend indításkor lefuttatom a python scripteket és behúzom az adatokat.
+-sidebar komponens kiegészítve útvonallistázással.
+-GraphQL query service implementálás.
+
+2026.03.09.
+-Google polyline drawing added (finally)
+-devnote: Osmium python file, ami mondjuk lepullolja azokat a changeket, amik a Futár apin errorok vannak pl. meghibásodott lift és nem kéne oda útvonalat tervezni... + User megállót vagy útvonalszakaszt megjelölhet megközelíthetetlennek. Itt kérdőjeles az, hogy maga a megálló accessible-e vagy maga az onnan eljutás.
+-Valahogy úgy képzelem el a logikát itt, hogy a felhasználó valami "Edit mód"-ban kijelölhet szakaszokat magának. Ezután ezeket elküldi mentéskor az ASP-nek, ASP beparszolja az OSM-es apival ID-kat és azt kiírja egy file-ba. Magát a file-t a batch használja fel amikor indít, kigenerál a Hungary.pbf-ből egy modified.pbf-t ahol a tagek már helyesen vannak beírva, illetve lepullolja az aktuális hibákat a Futár APIból. Ez napi újraindítással kövi nap befrissül.
+-Érdekes lehet az, hogy a current Errorokat hogy tudom handle-elni, hiszen minden ilyenkor újra kell buildeni a gráfot.  
+
+2026.03.10.
+-Implemented "edit" feature for users to send feedback about inaccessible roads. 
+-leszűkítettem Budapestre az OSM-et, cutoltam a helyet és gyorsabban indul
+-Nagyon ritkán veszi be a kijelölt pontokat az accesibility errorer -> TODO
+-OTP route-config.json addolása és real-time routing,alertek bekötése.
+-OTP route-config.json -> walk speed és átszállási idő növelése 
+

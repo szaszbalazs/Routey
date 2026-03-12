@@ -2,11 +2,12 @@ import { Component } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { ReactiveFormsModule } from '@angular/forms'; 
+import { AuthenticatedButtonsService } from '../Services/authenticated-buttons.service';
 
 @Component({
   selector: 'app-auth-widget',
   standalone: true,
-  imports: [ReactiveFormsModule], // CommonModule törölve
+  imports: [ReactiveFormsModule],
   templateUrl: './auth-widget.component.html',
   styleUrls: ['./auth-widget.component.css']
 })
@@ -17,7 +18,7 @@ export class AuthWidgetComponent {
   isLoggedIn = false;
   loggedInEmail = '';
 
-  constructor(private fb: FormBuilder, private http: HttpClient) {
+  constructor(private fb: FormBuilder, private http: HttpClient, private authService: AuthenticatedButtonsService) {
     this.authForm = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
       userName: [''], 
@@ -46,7 +47,8 @@ export class AuthWidgetComponent {
             this.isLoggedIn = true;
             this.loggedInEmail = response.email;
             this.authForm.reset();
-            alert('Login successful!');
+            console.log("Logged in as:" + response.email);
+            this.authService.setLoginStatus(true);
           },
           error: (err) => {
             if (err.status === 401) {
@@ -74,5 +76,6 @@ export class AuthWidgetComponent {
     this.isLoggedIn = false;
     this.loggedInEmail = '';
     this.isLoginMode = true;
+    this.authService.setLoginStatus(false);
   }
 }

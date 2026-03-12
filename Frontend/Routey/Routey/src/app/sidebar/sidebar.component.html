@@ -1,8 +1,24 @@
 <div class="d-flex flex-column h-100 p-3 bg-light shadow-sm">
   
-  <h3 class="mb-4 mt-2 fw-bold text-primary">
-   {{ routeyLogo }}
+  <div class="d-flex justify-content-between align-items-center mb-4 mt-2">
+  <h3 class="fw-bold text-primary m-0">
+    {{ routeyLogo }}
   </h3>
+
+  @if (isUserLoggedIn) {
+    <div class="d-flex gap-2">
+      <button class="btn btn-sm btn-outline-secondary" (click)="onFavLocationsClick()" title="Kedvenc Helyek">
+        📍
+      </button>
+      <button class="btn btn-sm btn-outline-secondary" (click)="onFavStopsClick()" title="Kedvenc Megállók">
+        🚏
+      </button>
+      <button class="btn btn-sm btn-outline-secondary" (click)="onFavRoutesClick()" title="Kedvenc Útvonalak">
+        ⭐
+      </button>
+    </div>
+  }
+</div>
 
   <div class="mb-3 position-relative">
     <label class="form-label text-muted small fw-bold mb-1">STARTING POINT</label>

@@ -7,6 +7,7 @@ import { Subject, Subscription } from 'rxjs';
 import { debounceTime, distinctUntilChanged, switchMap } from 'rxjs/operators';
 import { RouteListComponent } from '../components/route-list/route-list.component';
 import { SideBarMapServiceService } from '../Services/side-bar-map-service.service';
+import { AuthenticatedButtonsService } from '../Services/authenticated-buttons.service';
 
 @Component({
   selector: 'app-sidebar',
@@ -32,7 +33,16 @@ export class SidebarComponent implements OnDestroy {
   private searchSubject = new Subject<string>();
   private searchSubscription: Subscription;
 
-  constructor(private sideBarMapService: SideBarMapServiceService, private otpService: OtpService) {
+  isUserLoggedIn: boolean = false; 
+  private authSubscription!: Subscription;
+
+  ngOnInit() {
+    this.authSubscription = this.authService.isLoggedIn$.subscribe(status => {
+      this.isUserLoggedIn = status;
+    });
+  }
+
+  constructor(private sideBarMapService: SideBarMapServiceService, private otpService: OtpService, private authService: AuthenticatedButtonsService) {
     this.locations = new Map([["start", this.startLocation], ["finish", this.destination]]);
     this.BackendApi = new BackendApi();
     this.FutarApi = new FutarApi();
@@ -99,5 +109,12 @@ export class SidebarComponent implements OnDestroy {
 
   ngOnDestroy() {
     this.searchSubscription.unsubscribe();
+    if(this.authSubscription) {
+      this.authSubscription.unsubscribe();
+    }
   }
+
+  onFavLocationsClick() { console.log('Fav Locations Clicked'); }
+  onFavStopsClick() { console.log('Fav Stops Clicked'); }
+  onFavRoutesClick() { console.log('Fav Routes Clicked'); }
 }
