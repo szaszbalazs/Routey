@@ -61,7 +61,9 @@ namespace Routey_Backend.Logic
             {
                 UserId = userId,
                 Name = dto.Name,
-                StopId = dto.StopId
+                StopId = dto.StopId,
+                Latitude = dto.Latitude,
+                Longitude = dto.Longitude
             };
 
             _context.FavoriteStops.Add(newStop);

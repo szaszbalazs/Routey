@@ -27,7 +27,9 @@ namespace Routey_Backend.Controllers
                 .Select(s => new
                 {
                     id = s.StopId,
-                    name = s.StopName
+                    name = s.StopName,
+                    lat = s.StopLat,
+                    lon = s.StopLon
                 })
                 .Take(10)
                 .ToListAsync();

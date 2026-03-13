@@ -11,6 +11,8 @@
     {
         public string Name { get; set; }
         public string StopId { get; set; }
+        public double Latitude { get; set; }
+        public double Longitude { get; set; }
     }
 
     public class AddFavRouteDto
@@ -18,5 +20,7 @@
         public string Name { get; set; }
         public string RouteIds { get; set; }
         public string DisplayPath { get; set; }
+
+
     }
 }

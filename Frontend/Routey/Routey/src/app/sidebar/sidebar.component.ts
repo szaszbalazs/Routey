@@ -131,7 +131,9 @@ export class SidebarComponent implements OnDestroy {
     if (customName) {
       const payload = {
         name: customName,
-        stopId: stop.id 
+        stopId: stop.id,
+        latitude: stop.lat,
+        longitude: stop.lon
       };
 
       this.http.post(`https://localhost:44362/api/Routey/Favorites/${this.currentUserId}/stops`, payload)
@@ -165,14 +167,14 @@ export class SidebarComponent implements OnDestroy {
   }
 
   selectFavoriteStop(favStop: any) {
-    const stopIdValue = favStop.stopId;
+    const coords = `${favStop.latitude},${favStop.longitude}`; 
     
     if (this.activeField === 'start') {
       this.startLocation = favStop.name; 
-      this.locations.set("start", stopIdValue);     
+      this.locations.set("start", coords);     
     } else {
       this.destination = favStop.name;
-      this.locations.set("finish", stopIdValue);
+      this.locations.set("finish", coords);
     }
 
     this.activeField = null;
