@@ -16,33 +16,175 @@
     "ReturnTypes": []
   },
   {
-    "ContainingType": "Routey_Backend.Controllers.RouteyController",
-    "Method": "CreateUser",
-    "RelativePath": "api/Routey/CreateUser",
-    "HttpMethod": "POST",
+    "ContainingType": "Routey_Backend.Controllers.FavoritesController",
+    "Method": "GetLocations",
+    "RelativePath": "api/Routey/Favorites/{userId}/locations",
+    "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
     "Parameters": [
       {
-        "Name": "user",
-        "Type": "Routey_Backend.Models.User",
+        "Name": "userId",
+        "Type": "System.String",
         "IsRequired": true
       }
     ],
     "ReturnTypes": []
   },
   {
-    "ContainingType": "Routey_Backend.Controllers.RouteyController",
-    "Method": "DeleteUser",
-    "RelativePath": "api/Routey/DeleteUser",
+    "ContainingType": "Routey_Backend.Controllers.FavoritesController",
+    "Method": "AddLocation",
+    "RelativePath": "api/Routey/Favorites/{userId}/locations",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "userId",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "dto",
+        "Type": "Routey_Backend.Logic.DTO.AddFavLocationDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Routey_Backend.Controllers.FavoritesController",
+    "Method": "DeleteLocation",
+    "RelativePath": "api/Routey/Favorites/{userId}/locations/{locationId}",
     "HttpMethod": "DELETE",
     "IsController": true,
     "Order": 0,
     "Parameters": [
       {
-        "Name": "id",
+        "Name": "userId",
         "Type": "System.String",
-        "IsRequired": false
+        "IsRequired": true
+      },
+      {
+        "Name": "locationId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Routey_Backend.Controllers.FavoritesController",
+    "Method": "GetRoutes",
+    "RelativePath": "api/Routey/Favorites/{userId}/routes",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "userId",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Routey_Backend.Controllers.FavoritesController",
+    "Method": "AddRoute",
+    "RelativePath": "api/Routey/Favorites/{userId}/routes",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "userId",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "dto",
+        "Type": "Routey_Backend.Logic.DTO.AddFavRouteDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Routey_Backend.Controllers.FavoritesController",
+    "Method": "DeleteRoute",
+    "RelativePath": "api/Routey/Favorites/{userId}/routes/{routeId}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "userId",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "routeId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Routey_Backend.Controllers.FavoritesController",
+    "Method": "GetStops",
+    "RelativePath": "api/Routey/Favorites/{userId}/stops",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "userId",
+        "Type": "System.String",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Routey_Backend.Controllers.FavoritesController",
+    "Method": "AddStop",
+    "RelativePath": "api/Routey/Favorites/{userId}/stops",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "userId",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "dto",
+        "Type": "Routey_Backend.Logic.DTO.AddFavStopDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Routey_Backend.Controllers.FavoritesController",
+    "Method": "DeleteStop",
+    "RelativePath": "api/Routey/Favorites/{userId}/stops/{stopId}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "userId",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "stopId",
+        "Type": "System.Int32",
+        "IsRequired": true
       }
     ],
     "ReturnTypes": []
@@ -117,38 +259,6 @@
   },
   {
     "ContainingType": "Routey_Backend.Controllers.RouteyController",
-    "Method": "GetUser",
-    "RelativePath": "api/Routey/GetUser",
-    "HttpMethod": "GET",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [
-      {
-        "Name": "id",
-        "Type": "System.String",
-        "IsRequired": false
-      }
-    ],
-    "ReturnTypes": []
-  },
-  {
-    "ContainingType": "Routey_Backend.Controllers.RouteyController",
-    "Method": "Login",
-    "RelativePath": "api/Routey/Login",
-    "HttpMethod": "POST",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [
-      {
-        "Name": "loginData",
-        "Type": "Routey_Backend.Models.User",
-        "IsRequired": true
-      }
-    ],
-    "ReturnTypes": []
-  },
-  {
-    "ContainingType": "Routey_Backend.Controllers.RouteyController",
     "Method": "GetNearestStop",
     "RelativePath": "api/Routey/NearestStop",
     "HttpMethod": "GET",
@@ -190,9 +300,89 @@
     "ReturnTypes": []
   },
   {
-    "ContainingType": "Routey_Backend.Controllers.RouteyController",
+    "ContainingType": "Routey_Backend.Controllers.UserHandlerController",
+    "Method": "CreateUser",
+    "RelativePath": "api/UserHandler/CreateUser",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "user",
+        "Type": "Routey_Backend.Models.User",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Routey_Backend.Controllers.UserHandlerController",
+    "Method": "DeleteUser",
+    "RelativePath": "api/UserHandler/DeleteUser",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Routey_Backend.Controllers.UserHandlerController",
+    "Method": "GetUser",
+    "RelativePath": "api/UserHandler/GetUser",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Routey_Backend.Controllers.UserHandlerController",
+    "Method": "GetUserByUserName",
+    "RelativePath": "api/UserHandler/GetUserByUserName",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "username",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Routey_Backend.Controllers.UserHandlerController",
+    "Method": "Login",
+    "RelativePath": "api/UserHandler/Login",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "loginData",
+        "Type": "Routey_Backend.Models.User",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Routey_Backend.Controllers.UserHandlerController",
     "Method": "UpdateUser",
-    "RelativePath": "api/Routey/UpdateUser",
+    "RelativePath": "api/UserHandler/UpdateUser",
     "HttpMethod": "PUT",
     "IsController": true,
     "Order": 0,

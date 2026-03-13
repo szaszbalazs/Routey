@@ -26,24 +26,36 @@ namespace Routey_Backend.Logic
                 throw new Exception("User not found with this ID!");
             }
         }
+        public async Task<User> GetUserByUserName(string userName)
+        {
+            if (userName != null)
+            { 
+                return await _context.Users.FirstOrDefaultAsync(u => u.UserName == userName);
+            }
+            else
+            {
+                throw new Exception("Username is required!");
+            }
+        }
 
         public async Task CreateUserAsync(User user)
         {
             if (user == null)
                 throw new Exception("User data is missing.");
-            
 
+            bool userExists = await _context.Users.AnyAsync(u => u.UserName == user.UserName || u.Email == user.Email);
+            if (userExists)
+                throw new Exception("Username or Email already exists!");
 
             var tempUser = new User
             {
+                Id = Guid.NewGuid().ToString(),
                 Email = user.Email,
                 UserName = user.UserName,
-                passwordHash = user.passwordHash,
-                Id = Guid.NewGuid().ToString()
+                passwordHash = user.passwordHash
             };
 
             _context.Users.Add(tempUser);
-
             await _context.SaveChangesAsync();
         }
 

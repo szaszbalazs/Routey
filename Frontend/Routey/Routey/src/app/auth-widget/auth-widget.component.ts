@@ -41,14 +41,14 @@ export class AuthWidgetComponent {
         passwordHash: userData.passwordHash
       };
 
-      this.http.post('https://localhost:44362/api/Routey/Login', loginPayload)
+      this.http.post('https://localhost:44362/api/UserHandler/Login', loginPayload)
         .subscribe({
           next: (response: any) => {
             this.isLoggedIn = true;
             this.loggedInEmail = response.email;
             this.authForm.reset();
             console.log("Logged in as:" + response.email);
-            this.authService.setLoginStatus(true);
+            this.authService.setLoginStatus(true, response.id);
           },
           error: (err) => {
             if (err.status === 401) {
@@ -61,7 +61,7 @@ export class AuthWidgetComponent {
         });
         
     } else {
-      this.http.post('https://localhost:44362/api/Routey/CreateUser', userData, { responseType: 'text' })
+      this.http.post('https://localhost:44362/api/UserHandler/CreateUser', userData, { responseType: 'text' })
         .subscribe({
           next: (response) => {
             alert('Registration successful!');
@@ -76,6 +76,6 @@ export class AuthWidgetComponent {
     this.isLoggedIn = false;
     this.loggedInEmail = '';
     this.isLoginMode = true;
-    this.authService.setLoginStatus(false);
+    this.authService.setLoginStatus(false, null);
   }
 }

@@ -22,6 +22,107 @@ namespace Routey_Backend.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("Routey_Backend.Models.FavoriteLocation", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("Id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<double>("Latitude")
+                        .HasColumnType("double precision")
+                        .HasColumnName("Latitude");
+
+                    b.Property<double>("Longitude")
+                        .HasColumnType("double precision")
+                        .HasColumnName("Longitude");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("Name");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("UserId");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("favorite_locations");
+                });
+
+            modelBuilder.Entity("Routey_Backend.Models.FavoriteRoute", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("Id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("DisplayPath")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("DisplayPath");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("Name");
+
+                    b.Property<string>("RouteIds")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("RouteIds");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("UserId");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("favorite_routes");
+                });
+
+            modelBuilder.Entity("Routey_Backend.Models.FavoriteStop", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("Id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("Name");
+
+                    b.Property<string>("StopId")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("StopId");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("UserId");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("favorite_stops");
+                });
+
             modelBuilder.Entity("Routey_Backend.Models.Pathways", b =>
                 {
                     b.Property<string>("PathwayId")
@@ -267,23 +368,62 @@ namespace Routey_Backend.Migrations
                         .HasColumnName("Id");
 
                     b.Property<string>("Email")
-                        .IsRequired()
                         .HasColumnType("text")
                         .HasColumnName("Email");
 
                     b.Property<string>("UserName")
-                        .IsRequired()
                         .HasColumnType("text")
                         .HasColumnName("UserName");
 
                     b.Property<string>("passwordHash")
-                        .IsRequired()
                         .HasColumnType("text")
                         .HasColumnName("passwordHash");
 
                     b.HasKey("Id");
 
                     b.ToTable("users");
+                });
+
+            modelBuilder.Entity("Routey_Backend.Models.FavoriteLocation", b =>
+                {
+                    b.HasOne("Routey_Backend.Models.User", "User")
+                        .WithMany("FavoriteLocations")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Routey_Backend.Models.FavoriteRoute", b =>
+                {
+                    b.HasOne("Routey_Backend.Models.User", "User")
+                        .WithMany("FavoriteRoutes")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Routey_Backend.Models.FavoriteStop", b =>
+                {
+                    b.HasOne("Routey_Backend.Models.User", "User")
+                        .WithMany("FavoriteStops")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("User");
+                });
+
+            modelBuilder.Entity("Routey_Backend.Models.User", b =>
+                {
+                    b.Navigation("FavoriteLocations");
+
+                    b.Navigation("FavoriteRoutes");
+
+                    b.Navigation("FavoriteStops");
                 });
 #pragma warning restore 612, 618
         }

@@ -20,3 +20,37 @@
     background-color: #f8f9fa;
     color: #0d6efd;
 }
+
+.custom-modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.custom-modal-bubble {
+  background-color: white;
+  width: 90%;
+  max-width: 500px;
+  min-height: 300px;
+  padding: 20px;
+  border-radius: 16px;
+  animation: popIn 0.3s ease-out;
+}
+
+@keyframes popIn {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

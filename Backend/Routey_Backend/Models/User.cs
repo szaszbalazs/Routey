@@ -21,5 +21,9 @@ namespace Routey_Backend.Models
         [Column("passwordHash")]
         [Name("passwordHash")]
         public string? passwordHash { get; set; }
+
+        public ICollection<FavoriteLocation>? FavoriteLocations { get; set; }
+        public ICollection<FavoriteStop>? FavoriteStops { get; set; }
+        public ICollection<FavoriteRoute>? FavoriteRoutes { get; set; }
     }
 }

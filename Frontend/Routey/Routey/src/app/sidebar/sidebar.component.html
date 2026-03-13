@@ -77,3 +77,45 @@
 </app-route-list>
   
 </div>
+
+@if (activeModal !== null) {
+  <div class="custom-modal-backdrop" (click)="closeModal()">
+    
+    <div class="custom-modal-bubble shadow-lg" (click)="$event.stopPropagation()">
+      
+      <div class="d-flex justify-content-between align-items-center mb-3 border-bottom pb-2">
+        <h4 class="m-0 text-primary">
+          @if (activeModal === 'locations') { Kedvenc Helyszínek }
+          @if (activeModal === 'stops') { Kedvenc Megállók }
+          @if (activeModal === 'routes') { Kedvenc Útvonalak }
+        </h4>
+        <button class="btn-close" (click)="closeModal()"></button>
+      </div>
+
+  <div class="modal-body">
+    @if (isLoadingFavorites) {
+      <div class="text-center text-muted py-4">
+        <div class="spinner-border spinner-border-sm me-2"></div>
+        Adatok betöltése...
+      </div>
+    } @else {
+    
+    @if (favoriteData.length === 0) {
+      <p class="text-muted text-center py-3">Még nincsenek elmentett kedvenceid.</p>
+    } @else {
+      <ul class="list-group">
+        @for (item of favoriteData; track item.id) {
+          <li class="list-group-item d-flex justify-content-between align-items-center">
+            {{ item.name }} 
+            <button class="btn btn-sm btn-primary">Kiválaszt</button>
+          </li>
+        }
+      </ul>
+    }
+
+  }
+  </div>
+
+  </div>
+  </div>
+}

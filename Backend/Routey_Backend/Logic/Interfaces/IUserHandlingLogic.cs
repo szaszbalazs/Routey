@@ -9,5 +9,7 @@ namespace Routey_Backend.Logic.Interfaces
         Task<User> GetUserAsync(string id);
         Task<User> LoginAsync(string email, string password);
         Task UpdateUserAsync(User user);
+
+        Task<User> GetUserByUserName(string userName);
     }
 }

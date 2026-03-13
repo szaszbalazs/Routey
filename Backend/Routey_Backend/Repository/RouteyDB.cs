@@ -15,6 +15,9 @@ namespace Routey_Backend.Repository
         public DbSet<User> Users { get; set; }
         public DbSet<StopTimes> StopTimes { get; set; }
         public DbSet<Trips> Trips { get; set; }
+        public DbSet<FavoriteLocation> FavoriteLocations { get; set; }
+        public DbSet<FavoriteStop> FavoriteStops { get; set; }
+        public DbSet<FavoriteRoute> FavoriteRoutes { get; set; }
 
         public RouteyDB(DbContextOptions options) : base(options) { }
 

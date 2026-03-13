@@ -8,6 +8,7 @@ import { debounceTime, distinctUntilChanged, switchMap } from 'rxjs/operators';
 import { RouteListComponent } from '../components/route-list/route-list.component';
 import { SideBarMapServiceService } from '../Services/side-bar-map-service.service';
 import { AuthenticatedButtonsService } from '../Services/authenticated-buttons.service';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-sidebar',
@@ -36,13 +37,20 @@ export class SidebarComponent implements OnDestroy {
   isUserLoggedIn: boolean = false; 
   private authSubscription!: Subscription;
 
+  activeModal: 'locations' | 'stops' | 'routes' | null = null;
+  currentUserId: string | null = null;
+  favoriteData: any[] = [];
+  isLoadingFavorites = false;
+
+
   ngOnInit() {
-    this.authSubscription = this.authService.isLoggedIn$.subscribe(status => {
-      this.isUserLoggedIn = status;
+    this.authSubscription = this.authService.userId$.subscribe(id => {
+    this.currentUserId = id;
+    this.isUserLoggedIn = !!id;
     });
   }
 
-  constructor(private sideBarMapService: SideBarMapServiceService, private otpService: OtpService, private authService: AuthenticatedButtonsService) {
+  constructor(private sideBarMapService: SideBarMapServiceService, private otpService: OtpService, private authService: AuthenticatedButtonsService, private http: HttpClient) {
     this.locations = new Map([["start", this.startLocation], ["finish", this.destination]]);
     this.BackendApi = new BackendApi();
     this.FutarApi = new FutarApi();
@@ -54,6 +62,31 @@ export class SidebarComponent implements OnDestroy {
     ).subscribe((results) => {
       this.suggestions = results; 
     });
+  }
+
+  openModal(type: 'locations' | 'stops' | 'routes') {
+    this.activeModal = type;
+    this.favoriteData = [];
+    
+    if (this.currentUserId) {
+      this.isLoadingFavorites = true;
+      
+      this.http.get<any[]>(`https://localhost:44362/api/Routey/Favorites/${this.currentUserId}/${type}`)
+        .subscribe({
+          next: (data) => {
+            this.favoriteData = data;
+            this.isLoadingFavorites = false;
+          },
+          error: (err) => {
+            console.error("Hiba az adatok lekérésekor", err);
+            this.isLoadingFavorites = false;
+          }
+        });
+    }
+  }
+
+  closeModal() {
+    this.activeModal = null;
   }
 
   onInputChange(query: string, field: 'start' | 'finish') {
@@ -114,7 +147,7 @@ export class SidebarComponent implements OnDestroy {
     }
   }
 
-  onFavLocationsClick() { console.log('Fav Locations Clicked'); }
-  onFavStopsClick() { console.log('Fav Stops Clicked'); }
-  onFavRoutesClick() { console.log('Fav Routes Clicked'); }
+  onFavLocationsClick() { this.openModal('locations'); }
+  onFavStopsClick() { this.openModal('stops'); }
+  onFavRoutesClick() { this.openModal('routes'); }
 }
