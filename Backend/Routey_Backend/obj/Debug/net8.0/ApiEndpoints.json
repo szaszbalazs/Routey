@@ -284,6 +284,22 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "Routey_Backend.Controllers.StopsController",
+    "Method": "SearchStops",
+    "RelativePath": "api/Routey/Stops/search",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "query",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "Routey_Backend.Controllers.RouteyController",
     "Method": "GetStopsByVehicle",
     "RelativePath": "api/Routey/StopsByVehicle",

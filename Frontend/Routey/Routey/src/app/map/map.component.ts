@@ -1,6 +1,8 @@
 import { Component, OnInit, HostListener, OnDestroy, Input, Inject, PLATFORM_ID } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import * as L from 'leaflet'
+import { HttpClient } from '@angular/common/http';
+import { AuthenticatedButtonsService } from '../Services/authenticated-buttons.service';
 
 //Leaflet missing icon fix:
 const iconRetinaUrl = 'https://unpkg.com/leaflet@1.9.4/dist/images/marker-icon-2x.png';
@@ -48,6 +50,8 @@ export class MapComponent implements OnInit, OnDestroy {
 
   private _pendingItinerary: any = null;
 
+  currentUserId: string | null = null;
+
   @Input() set routeToDraw(itinerary: any) {
     if (!itinerary) return;
     
@@ -62,6 +66,8 @@ export class MapComponent implements OnInit, OnDestroy {
 
   constructor(
     private sideBarMapService: SideBarMapServiceService,
+    private authService: AuthenticatedButtonsService,
+    private http: HttpClient,
     @Inject(PLATFORM_ID) private platformId: Object) {}
 
   ngOnInit(): void {
@@ -73,6 +79,9 @@ export class MapComponent implements OnInit, OnDestroy {
         this.drawItinerary(this._pendingItinerary);
         this._pendingItinerary = null;
       }
+    }
+    if (isPlatformBrowser(this.platformId)) {
+      this.authService.userId$.subscribe(id => this.currentUserId = id);
     }
   }
   clearClosureSelection() {
@@ -193,11 +202,66 @@ export class MapComponent implements OnInit, OnDestroy {
       try {
         const data = await this.sideBarMapService.reverseGeocoding(lat, lng);
         const locationString = data.display_name;
-        this.currentMarker.setPopupContent(locationString);
+        let popupHtml = `
+          <div style="text-align: center; min-width: 150px;">
+            <p style="margin-bottom: 8px; font-weight: bold;">${locationString}</p>
+        `;
+        if (this.currentUserId) {
+          popupHtml += `
+            <button id="save-location-btn" 
+                    style="width: 100%; padding: 4px 8px; background-color: #ffc107; color: black; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;"
+                    data-lat="${lat}" 
+                    data-lon="${lng}" 
+                    data-name="${locationString}">
+              ⭐ Kedvencekhez adás
+            </button>
+          `;
+        } else {
+          popupHtml += `<small style="color: gray;">Jelentkezz be a mentéshez!</small>`;
+        }
+        popupHtml += `</div>`;
+        this.currentMarker.setPopupContent(popupHtml);
+        setTimeout(() => {
+          const saveBtn = document.getElementById('save-location-btn');
+          if (saveBtn) {
+            saveBtn.addEventListener('click', (event) => {
+              const btn = event.currentTarget as HTMLElement;
+              const bLat = parseFloat(btn.getAttribute('data-lat') || '0');
+              const bLon = parseFloat(btn.getAttribute('data-lon') || '0');
+              const bName = btn.getAttribute('data-name') || 'Ismeretlen hely';
+              
+              this.saveFavoriteLocation(bLat, bLon, bName);
+            });
+          }
+        }, 100);
       } catch (error) {
         this.currentMarker.setPopupContent("Address not found");
       }
     });
+  }
+
+  saveFavoriteLocation(lat: number, lon: number, defaultName: string) {
+    if (!this.currentUserId) return;
+    const shortName = defaultName.split(',')[0] || defaultName;
+    const customName = prompt(`Milyen néven mentsük el ezt a helyet?`, shortName);
+
+    if (customName) {
+      const payload = {
+        name: customName,
+        latitude: lat,
+        longitude: lon
+      };
+
+      this.http.post(`https://localhost:44362/api/Routey/Favorites/${this.currentUserId}/locations`, payload)
+        .subscribe({
+          next: () => {
+            alert('Helyszín sikeresen elmentve a kedvencek közé!');
+            this.map.closePopup();
+            this.sideBarMapService.notifyFavoritesChanged();
+          },
+          error: (err) => console.error('Hiba a helyszín mentésekor', err)
+        });
+    }
   }
 
   drawItinerary(itinerary: any) {

@@ -474,6 +474,27 @@
         }
       }
     },
+    "/api/Routey/Stops/search": {
+      "get": {
+        "tags": [
+          "Stops"
+        ],
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/api/UserHandler/GetUser": {
       "get": {
         "tags": [

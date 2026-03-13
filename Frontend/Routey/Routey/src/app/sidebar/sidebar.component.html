@@ -29,40 +29,91 @@
         placeholder="Where are you?"
         [(ngModel)]="startLocation"
         (input)="onInputChange(startLocation, 'start')"
+        (focus)="onInputFocus('start', startLocation)"
+        (blur)="onInputBlur()" 
         autocomplete="off" 
       >
-    </div>
+      </div>
     
-    @if (suggestions.length > 0 && activeField === 'start') {
-      <ul class="list-group position-absolute w-100 autocomplete-dropdown shadow">
-        @for (result of suggestions; track result.place_id) {
-          <li class="list-group-item list-group-item-action" (click)="selectSuggestion(result)">
-            {{ result.display_name }}
-          </li>
+    @if (activeField === 'start') {
+      <ul class="list-group position-absolute w-100 autocomplete-dropdown shadow" style="z-index: 1050;">
+        
+        @if (showFavoritesDropdown && isUserLoggedIn) {
+          
+          @for (favLoc of myFavLocations; track favLoc.id) {
+            <li class="list-group-item list-group-item-action list-group-item-warning fw-bold" 
+                (click)="selectFavoriteLocation(favLoc)">
+              📍 {{ favLoc.name }} <small class="text-muted fw-normal float-end">Mentett hely</small>
+            </li>
+          }
+
+          @for (favStop of myFavStops; track favStop.id) {
+            <li class="list-group-item list-group-item-action list-group-item-info fw-bold" (click)="selectFavoriteStop(favStop)">
+              🚏 {{ favStop.name }} <small class="text-muted fw-normal float-end">Mentett megálló</small>
+            </li>
+          }
+          
+          @if (myFavLocations.length === 0 && myFavStops.length === 0) {
+            <li class="list-group-item text-muted text-center small">Még nincsenek kedvenceid.</li>
+          }
         }
+
+        @if (!showFavoritesDropdown && suggestions.length > 0) {
+          @for (result of suggestions; track result.place_id) {
+            <li class="list-group-item list-group-item-action" (click)="selectSuggestion(result)">
+              {{ result.display_name || result.name }}
+            </li>
+          }
+        }
+
       </ul>
     }
   </div>
 
-  <div class="mb-4 position-relative">
+  <div class="mb-3 position-relative">
     <label class="form-label text-muted small fw-bold mb-1">DESTINATION</label>
     <div class="input-group shadow-sm">
-      <input 
-        type="text" 
-        class="form-control" 
-        placeholder="Where to?" 
+      <input
+        type="text"
+        class="form-control"
+        placeholder="Where to?"
         [(ngModel)]="destination"
         (input)="onInputChange(destination, 'finish')"
-        autocomplete="off"
+        (focus)="onInputFocus('finish', destination)"
+        (blur)="onInputBlur()" 
+        autocomplete="off" 
       >
     </div>
+    
+    @if (activeField === 'finish') {
+      <ul class="list-group position-absolute w-100 autocomplete-dropdown shadow" style="z-index: 1050;">
+        
+        @if (showFavoritesDropdown && isUserLoggedIn) {
+          @for (favLoc of myFavLocations; track favLoc.id) {
+            <li class="list-group-item list-group-item-action list-group-item-warning fw-bold" 
+              (click)="selectFavoriteLocation(favLoc)">
+              📍 {{ favLoc.name }} <small class="text-muted fw-normal float-end">Mentett hely</small>
+            </li>
+          }
 
-    @if (suggestions.length > 0 && activeField === 'finish') {
-      <ul class="list-group position-absolute w-100 autocomplete-dropdown shadow">
-        @for (result of suggestions; track result.place_id) {
-          <li class="list-group-item list-group-item-action" (click)="selectSuggestion(result)">
-            {{ result.display_name }}
-          </li>
+          @for (favStop of myFavStops; track favStop.id) {
+            <li class="list-group-item list-group-item-action list-group-item-info fw-bold " 
+              (click)="selectFavoriteStop(favStop)">
+              🚏 {{ favStop.name }} <small class="text-muted fw-normal float-end">Mentett megálló</small>
+            </li>
+          }
+          
+          @if (myFavLocations.length === 0 && myFavStops.length === 0) {
+            <li class="list-group-item text-muted text-center small">Még nincsenek kedvenceid.</li>
+          }
+        }
+
+        @if (!showFavoritesDropdown && suggestions.length > 0) {
+          @for (result of suggestions; track result.place_id) {
+            <li class="list-group-item list-group-item-action" (click)="selectSuggestion(result)">
+              {{ result.display_name || result.name }}
+            </li>
+          }
         }
       </ul>
     }
@@ -77,7 +128,6 @@
 </app-route-list>
   
 </div>
-
 @if (activeModal !== null) {
   <div class="custom-modal-backdrop" (click)="closeModal()">
     
@@ -92,30 +142,59 @@
         <button class="btn-close" (click)="closeModal()"></button>
       </div>
 
-  <div class="modal-body">
-    @if (isLoadingFavorites) {
-      <div class="text-center text-muted py-4">
-        <div class="spinner-border spinner-border-sm me-2"></div>
-        Adatok betöltése...
-      </div>
-    } @else {
-    
-    @if (favoriteData.length === 0) {
-      <p class="text-muted text-center py-3">Még nincsenek elmentett kedvenceid.</p>
-    } @else {
-      <ul class="list-group">
-        @for (item of favoriteData; track item.id) {
-          <li class="list-group-item d-flex justify-content-between align-items-center">
-            {{ item.name }} 
-            <button class="btn btn-sm btn-primary">Kiválaszt</button>
-          </li>
+      <div class="modal-body">
+        
+        @if (activeModal === 'stops') {
+          <div class="mb-4 position-relative">
+            <label class="form-label text-muted small fw-bold mb-1">Új megálló mentése</label>
+            <div class="input-group shadow-sm">
+              <input 
+                type="text" 
+                class="form-control" 
+                placeholder="Keress egy megállót..." 
+                [(ngModel)]="stopSearchQuery"
+                (input)="onStopSearchInput()"
+                autocomplete="off"
+              >
+            </div>
+
+            @if (stopSearchResults.length > 0) {
+              <ul class="list-group position-absolute w-100 autocomplete-dropdown shadow" style="z-index: 1050;">
+                @for (stop of stopSearchResults; track stop.id) {
+                  <li class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" (click)="selectAndSaveStop(stop)">
+                    {{ stop.name }}
+                    <span class="badge bg-primary rounded-pill">+</span>
+                  </li>
+                }
+              </ul>
+            }
+          </div>
+          <hr>
+          <h6 class="fw-bold mb-3">Mentett megállóid:</h6>
         }
-      </ul>
-    }
 
-  }
-  </div>
+        @if (isLoadingFavorites) {
+          <div class="text-center text-muted py-4">
+            <div class="spinner-border spinner-border-sm me-2"></div>
+            Adatok betöltése...
+          </div>
+        } @else {
+          
+          @if (favoriteData.length === 0) {
+            <p class="text-muted text-center py-3">Még nincsenek elmentett kedvenceid.</p>
+          } @else {
+            <ul class="list-group">
+              @for (item of favoriteData; track item.id) {
+                <li class="list-group-item d-flex justify-content-between align-items-center">
+                  {{ item.name }} 
+                  <button class="btn btn-sm btn-primary">Kiválaszt</button>
+                </li>
+              }
+            </ul>
+          }
+        }
+      </div>
 
-  </div>
+    </div>
   </div>
 }

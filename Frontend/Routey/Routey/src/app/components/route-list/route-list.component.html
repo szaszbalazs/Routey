@@ -3,9 +3,20 @@
   
   <div class="route-card" *ngFor="let route of itineraries; let i = index" (click)="onSelect(route)">
     
-    <div class="card-header">
-      <strong>{{ i + 1 }}. útvonal</strong>
-      <span class="duration">{{ getDurationInMinutes(route.duration) }} perc</span>
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <div>
+        <strong>{{ i + 1 }}. útvonal</strong>
+        <span class="duration ms-2">{{ getDurationInMinutes(route.duration) }} perc</span>
+      </div>
+      
+      @if (currentUserId) {
+        <button 
+          class="btn btn-outline-warning btn-sm" 
+          (click)="saveFavoriteRoute(route); $event.stopPropagation()"
+          title="Mentés a kedvencek közé">
+          ⭐
+        </button>
+      }
     </div>
 
     <div class="card-times">
@@ -13,21 +24,17 @@
     </div>
 
     <div class="card-legs">
-  <ng-container *ngFor="let leg of route.legs; let last = last">
-    
-    <span class="leg-mode">
-      <span *ngIf="leg.mode === 'WALK'">Séta</span>
-      
-      <span *ngIf="leg.mode !== 'WALK'">
-        {{ leg.mode }} 
-        <strong *ngIf="leg.route?.shortName">{{ leg.route?.shortName }}</strong>
-      </span>
-
-    </span>
-
-    <span *ngIf="!last" class="arrow">>></span>
-  </ng-container>
-</div>
+      <ng-container *ngFor="let leg of route.legs; let last = last">
+        <span class="leg-mode">
+          <span *ngIf="leg.mode === 'WALK'">Séta</span>
+          <span *ngIf="leg.mode !== 'WALK'">
+            {{ leg.mode }} 
+            <strong *ngIf="leg.route?.shortName || leg.route">{{ leg.route?.shortName || leg.route }}</strong>
+          </span>
+        </span>
+        <span *ngIf="!last" class="arrow">>></span>
+      </ng-container>
+    </div>
     
   </div>
 </div>

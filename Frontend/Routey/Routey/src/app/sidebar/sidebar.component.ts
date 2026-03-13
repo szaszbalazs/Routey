@@ -3,7 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { OtpService } from '../Services/otp-service.service';
 import { BackendApi, FutarApi } from '../environment';
-import { Subject, Subscription } from 'rxjs';
+import { Subject, Subscription, of } from 'rxjs';
 import { debounceTime, distinctUntilChanged, switchMap } from 'rxjs/operators';
 import { RouteListComponent } from '../components/route-list/route-list.component';
 import { SideBarMapServiceService } from '../Services/side-bar-map-service.service';
@@ -42,11 +42,41 @@ export class SidebarComponent implements OnDestroy {
   favoriteData: any[] = [];
   isLoadingFavorites = false;
 
+  stopSearchQuery: string = '';
+  stopSearchResults: any[] = [];
+  private stopSearchSubject = new Subject<string>();
+  private stopSearchSubscription!: Subscription;
+
+  myFavLocations: any[] = [];
+  myFavStops: any[] = [];
+  showFavoritesDropdown: boolean = false;
 
   ngOnInit() {
     this.authSubscription = this.authService.userId$.subscribe(id => {
-    this.currentUserId = id;
-    this.isUserLoggedIn = !!id;
+      this.currentUserId = id;
+      this.isUserLoggedIn = !!id;
+
+      if (this.currentUserId) {
+        this.loadUserFavoritesForDropdown();
+      } else {
+        this.myFavLocations = [];
+        this.myFavStops = [];
+      }
+    });
+    this.stopSearchSubscription = this.stopSearchSubject.pipe(
+      debounceTime(300),
+      distinctUntilChanged(),
+      switchMap((query) => {
+        if (!query.trim()) return of([]);
+        return this.sideBarMapService.searchStops(query); 
+      })
+  ).subscribe((results) => {
+    this.stopSearchResults = results;
+  });
+  this.sideBarMapService.favoritesUpdated.subscribe(() => {
+      if (this.currentUserId) {
+        this.loadUserFavoritesForDropdown();
+      }
     });
   }
 
@@ -62,6 +92,91 @@ export class SidebarComponent implements OnDestroy {
     ).subscribe((results) => {
       this.suggestions = results; 
     });
+  }
+  onInputBlur() {
+    setTimeout(() => {
+      this.showFavoritesDropdown = false;
+    }, 200);
+  }
+  
+  loadUserFavoritesForDropdown() {
+    this.http.get<any[]>(`https://localhost:44362/api/Routey/Favorites/${this.currentUserId}/locations`)
+      .subscribe({
+        next: (res) => {
+          console.log("KEDVENC HELYEK BETÖLTVE:", res);
+          this.myFavLocations = res;
+        },
+        error: (err) => console.error("Hiba a helyek lekérésekor:", err)
+      });
+      
+    this.http.get<any[]>(`https://localhost:44362/api/Routey/Favorites/${this.currentUserId}/stops`)
+      .subscribe({
+        next: (res) => {
+          console.log("KEDVENC MEGÁLLÓK BETÖLTVE:", res);
+          this.myFavStops = res;
+        },
+        error: (err) => console.error("Hiba a megállók lekérésekor:", err)
+      });
+  }
+
+  onStopSearchInput() {
+    this.stopSearchSubject.next(this.stopSearchQuery);
+  }
+
+  selectAndSaveStop(stop: any) {
+    if (!this.currentUserId) return;
+
+    const customName = prompt(`Milyen néven mentsük el ezt a megállót?\n(${stop.name})`, stop.name);
+
+    if (customName) {
+      const payload = {
+        name: customName,
+        stopId: stop.id 
+      };
+
+      this.http.post(`https://localhost:44362/api/Routey/Favorites/${this.currentUserId}/stops`, payload)
+        .subscribe({
+          next: () => {
+            alert('Megálló sikeresen elmentve!');
+            this.stopSearchQuery = '';
+            this.stopSearchResults = [];
+            this.openModal('stops');
+            this.loadUserFavoritesForDropdown();
+            this.sideBarMapService.notifyFavoritesChanged();
+          },
+          error: (err) => console.error('Hiba a megálló mentésekor', err)
+        });
+    }
+  }
+
+  selectFavoriteLocation(fav: any) {
+    const coords = `${fav.latitude},${fav.longitude}`;
+    
+    if (this.activeField === 'start') {
+      this.startLocation = fav.name; 
+      this.locations.set("start", coords);     
+    } else {
+      this.destination = fav.name;
+      this.locations.set("finish", coords);
+    }
+
+    this.activeField = null;
+    this.showFavoritesDropdown = false;
+  }
+
+  selectFavoriteStop(favStop: any) {
+    const stopIdValue = favStop.stopId;
+    
+    if (this.activeField === 'start') {
+      this.startLocation = favStop.name; 
+      this.locations.set("start", stopIdValue);     
+    } else {
+      this.destination = favStop.name;
+      this.locations.set("finish", stopIdValue);
+    }
+
+    this.activeField = null;
+    this.showFavoritesDropdown = false;
   }
 
   openModal(type: 'locations' | 'stops' | 'routes') {
@@ -89,9 +204,24 @@ export class SidebarComponent implements OnDestroy {
     this.activeModal = null;
   }
 
-  onInputChange(query: string, field: 'start' | 'finish') {
+  onInputFocus(field: 'start' | 'finish', currentValue: string) {
     this.activeField = field;
-    this.searchSubject.next(query); 
+    if (!currentValue || currentValue.trim() === '') {
+      this.showFavoritesDropdown = true;
+      this.suggestions = [];
+    }
+  }
+
+ onInputChange(query: string, field: 'start' | 'finish') {
+    this.activeField = field;
+    
+    if (!query || query.trim() === '') {
+      this.showFavoritesDropdown = true;
+      this.suggestions = [];
+    } else {
+      this.showFavoritesDropdown = false;
+      this.searchSubject.next(query); 
+    }
   }
 
   selectSuggestion(result: any) {
@@ -108,6 +238,8 @@ export class SidebarComponent implements OnDestroy {
     this.suggestions = [];
     this.activeField = null;
   }
+
+  
 
   searchButtonClick = () => {
     this.updateRouteArray();
@@ -145,6 +277,7 @@ export class SidebarComponent implements OnDestroy {
     if(this.authSubscription) {
       this.authSubscription.unsubscribe();
     }
+    if (this.stopSearchSubscription) this.stopSearchSubscription.unsubscribe();
   }
 
   onFavLocationsClick() { this.openModal('locations'); }

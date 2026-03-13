@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { latLng } from 'leaflet';
-import { BehaviorSubject, Observable } from 'rxjs';
+import { BehaviorSubject, Observable, of, Subject } from 'rxjs';
 import { GeocodeResult, ReverseGeocodeResult } from '../map/types/types';
 import { HttpClient } from '@angular/common/http';
 
@@ -14,13 +14,17 @@ export class SideBarMapServiceService {
   private backendUrl = 'https://localhost:44362/api/map/closures';
   private routeToDrawSource = new BehaviorSubject<any>(null); 
   routeToDraw$ = this.routeToDrawSource.asObservable();
+  public favoritesUpdated = new Subject<void>();
 
   drawRouteOnMap(itinerary: any) {
     this.routeToDrawSource.next(itinerary); 
   }
   
   constructor(private http: HttpClient) {}
-
+  
+  notifyFavoritesChanged() {
+    this.favoritesUpdated.next();
+  }
   sendClosurePoints(points: any[]): Observable<any> {
     const payload = points.map(p => ({
       Lat: p.lat,
@@ -82,7 +86,7 @@ export class SideBarMapServiceService {
       console.error("Reverse geocoding error:", err);
       throw err;
     }
-}
+  }
 
   async searchAddress(query: string): Promise<any[]> {
     if (!query || query.length < 3) return [];
@@ -90,6 +94,9 @@ export class SideBarMapServiceService {
     const url = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query)}&countrycodes=hu&limit=5`;
     const response = await fetch(url);
     return await response.json();
-}
+  } 
+  searchStops(query: string): Observable<any[]> {
+    return this.http.get<any[]>(`https://localhost:44362/api/Routey/Stops/search?query=${query}`);
+  }
 }
 
