@@ -24,5 +24,23 @@ namespace Routey_Backend.Models
 
         [ForeignKey("UserId")]
         public User? User { get; set; }
+
+        [Column("FromLat")]
+        public double FromLat { get; set; }
+
+        [Column("FromLon")]
+        public double FromLon { get; set; }
+
+        [Column("FromName")]
+        public string FromName { get; set; }
+
+        [Column("ToLat")]
+        public double ToLat { get; set; }
+
+        [Column("ToLon")]
+        public double ToLon { get; set; }
+
+        [Column("ToName")]
+        public string ToName { get; set; }
     }
 }

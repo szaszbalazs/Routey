@@ -21,6 +21,14 @@
         public string RouteIds { get; set; }
         public string DisplayPath { get; set; }
 
+        public double FromLat { get; set; }
+        public double FromLon { get; set; }
+        public string FromName { get; set; }
+
+        public double ToLat { get; set; }
+        public double ToLon { get; set; }
+        public string ToName { get; set; }
+
 
     }
 }

@@ -70,6 +70,19 @@ namespace Routey_Backend.Migrations
                         .HasColumnType("text")
                         .HasColumnName("DisplayPath");
 
+                    b.Property<double>("FromLat")
+                        .HasColumnType("double precision")
+                        .HasColumnName("FromLat");
+
+                    b.Property<double>("FromLon")
+                        .HasColumnType("double precision")
+                        .HasColumnName("FromLon");
+
+                    b.Property<string>("FromName")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("FromName");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("text")
@@ -79,6 +92,19 @@ namespace Routey_Backend.Migrations
                         .IsRequired()
                         .HasColumnType("text")
                         .HasColumnName("RouteIds");
+
+                    b.Property<double>("ToLat")
+                        .HasColumnType("double precision")
+                        .HasColumnName("ToLat");
+
+                    b.Property<double>("ToLon")
+                        .HasColumnType("double precision")
+                        .HasColumnName("ToLon");
+
+                    b.Property<string>("ToName")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("ToName");
 
                     b.Property<string>("UserId")
                         .IsRequired()

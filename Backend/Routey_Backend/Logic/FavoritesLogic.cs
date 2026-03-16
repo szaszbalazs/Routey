@@ -96,7 +96,13 @@ namespace Routey_Backend.Logic
                 UserId = userId,
                 Name = dto.Name,
                 RouteIds = dto.RouteIds,
-                DisplayPath = dto.DisplayPath
+                DisplayPath = dto.DisplayPath,
+                FromLat = dto.FromLat,
+                FromLon = dto.FromLon,
+                FromName = dto.FromName,
+                ToLat = dto.ToLat,
+                ToLon = dto.ToLon,
+                ToName = dto.ToName
             };
 
             _context.FavoriteRoutes.Add(newRoute);
