@@ -33,4 +33,16 @@ export class AppComponent implements OnInit {
   onSidebarRouteSelected(itinerary: any) {
     this.selectedRouteForMap = itinerary;
   }
+  onGpsLocationUpdated(coords: {lat: number, lng: number} | null) {
+    console.log("📍 App Component megkapta a GPS jelet a Sidebartól:", coords);
+
+    // ITT KELL SZÓLNI A TÉRKÉPNEK!
+    // Attól függően, hogyan éred el a térképet, kétféleképpen nézhet ki:
+    
+    // MEGOLDÁS A: Ha @ViewChild-al van bekötve a MapComponent:
+    // this.mapComponent.updateUserLocationOnMap(coords);
+
+    // MEGOLDÁS B: Ha egy Service-en keresztül kommunikálnak (pl. SideBarMapService):
+    // this.sideBarMapService.updateGpsLocation(coords);
+  }
 }

@@ -16,10 +16,24 @@ export class SideBarMapServiceService {
   routeToDraw$ = this.routeToDrawSource.asObservable();
   public favoritesUpdated = new Subject<void>();
 
+  private gpsLocationSource = new BehaviorSubject<{lat: number, lng: number} | null>(null);
+  gpsLocation$ = this.gpsLocationSource.asObservable();
+
+  private focusLegSource = new Subject<any>();
+  focusLeg$ = this.focusLegSource.asObservable();
+
+  updateGpsLocation(coords: {lat: number, lng: number} | null) {
+    this.gpsLocationSource.next(coords);
+  }
+  
   drawRouteOnMap(itinerary: any) {
     this.routeToDrawSource.next(itinerary); 
   }
-  
+
+  focusOnLeg(leg: any) {
+    this.focusLegSource.next(leg);
+  }
+
   constructor(private http: HttpClient) {}
   
   notifyFavoritesChanged() {

@@ -14,6 +14,7 @@ export class RouteListComponent {
 
   @Input() itineraries: any[] = [];
   @Output() routeSelected = new EventEmitter<any>();
+  @Output() routeStarted = new EventEmitter<any>();
 
   currentUserId: string | null = null;
 
@@ -23,6 +24,16 @@ export class RouteListComponent {
   ) {
     this.authService.userId$.subscribe(id => this.currentUserId = id);
   }
+  
+  selectRoute(itinerary: any) {
+    this.routeSelected.emit(itinerary);
+  }
+
+  startRoute(itinerary: any, event: Event) {
+    event.stopPropagation();
+    this.routeStarted.emit(itinerary);
+  }
+  
   saveFavoriteRoute(itinerary: any) {
     if (!this.currentUserId) {
       alert("Kérlek, jelentkezz be a kedvencek mentéséhez!");

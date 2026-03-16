@@ -44,8 +44,10 @@ export class OtpService {
             endTime
             legs {
               mode
+              startTime
+              endTime
               duration
-              distance # Opcionális: lekérhetjük a leg távolságát is
+              distance
               from { name lat lon stop { code } }
               to { name lat lon stop { code } }
               route { shortName longName color }

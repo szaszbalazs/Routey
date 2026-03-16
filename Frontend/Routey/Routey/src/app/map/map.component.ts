@@ -51,6 +51,7 @@ export class MapComponent implements OnInit, OnDestroy {
   private _pendingItinerary: any = null;
 
   currentUserId: string | null = null;
+  myLocationMarker: L.Marker | null = null;
 
   @Input() set routeToDraw(itinerary: any) {
     if (!itinerary) return;
@@ -83,7 +84,85 @@ export class MapComponent implements OnInit, OnDestroy {
     if (isPlatformBrowser(this.platformId)) {
       this.authService.userId$.subscribe(id => this.currentUserId = id);
     }
+    this.sideBarMapService.gpsLocation$.subscribe(coords => {
+      
+      if (!coords) {
+        if (this.myLocationMarker) {
+          this.map.removeLayer(this.myLocationMarker);
+          this.myLocationMarker = null;
+        }
+        return;
+      }
+
+      if (this.myLocationMarker) {
+        this.myLocationMarker.setLatLng([coords.lat, coords.lng]);
+      } 
+      else {
+        this.myLocationMarker = L.marker([coords.lat, coords.lng])
+          .addTo(this.map)
+          .bindPopup('📍 Itt vagyok most!')
+          .openPopup();
+          
+        this.map.setView([coords.lat, coords.lng], 16);
+      }
+    });
+    this.sideBarMapService.focusLeg$.subscribe(leg => {
+
+      if (!leg) return;
+
+      try {
+        if (leg.legGeometry && leg.legGeometry.points) {
+          const decodedCoordinates = polyline.decode(leg.legGeometry.points) as [number, number][];
+          const poly = L.polyline(decodedCoordinates);
+          
+          this.map.fitBounds(poly.getBounds(), { 
+            padding: [50, 50],
+            maxZoom: 17,
+            animate: true,
+            duration: 0.5
+          });
+        } 
+        else if (leg.from && leg.to) {
+          const fromLat = leg.from.lat || leg.from.latitude;
+          const fromLon = leg.from.lon || leg.from.longitude;
+          const toLat = leg.to.lat || leg.to.latitude;
+          const toLon = leg.to.lon || leg.to.longitude;
+
+          if (fromLat && fromLon && toLat && toLon) {
+            const bounds = L.latLngBounds([fromLat, fromLon], [toLat, toLon]);
+            this.map.fitBounds(bounds, { padding: [50, 50], maxZoom: 17, animate: true });
+          } else {
+            console.warn("Nincsenek meg a koordináták a zoomoláshoz!");
+          }
+        }
+      } catch (err) {
+        console.error("Hiba történt a rázoomolás közben:", err);
+      }
+    });
   }
+
+  updateUserLocationOnMap(coords: {lat: number, lng: number} | null) {
+    if (!coords) {
+      if (this.myLocationMarker) {
+        this.map.removeLayer(this.myLocationMarker);
+        this.myLocationMarker = null;
+      }
+      return;
+    }
+
+    if (this.myLocationMarker) {
+      this.myLocationMarker.setLatLng([coords.lat, coords.lng]);
+    } 
+    else {
+      this.myLocationMarker = L.marker([coords.lat, coords.lng])
+        .addTo(this.map)
+        .bindPopup('Itt vagyok!')
+        .openPopup();
+      
+      this.map.setView([coords.lat, coords.lng], 16);
+    }
+  }
+
   clearClosureSelection() {
     this.closurePoints = [];
     this.closureMarkers.forEach(m => this.map.removeLayer(m));
@@ -158,11 +237,6 @@ export class MapComponent implements OnInit, OnDestroy {
     }).addTo(this.map);
 
     F.geocoder().addTo(this.map);
-
-    this.currentMarker = L.marker([47.50711395177493, 19.045675895149003])
-      .addTo(this.map)
-      .bindPopup('Országház')
-      .openPopup();
 
     this.map.on('click', async (e: any) => {
       const { lat, lng } = e.latlng;

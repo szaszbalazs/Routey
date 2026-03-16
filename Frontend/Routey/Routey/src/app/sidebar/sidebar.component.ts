@@ -9,6 +9,7 @@ import { RouteListComponent } from '../components/route-list/route-list.componen
 import { SideBarMapServiceService } from '../Services/side-bar-map-service.service';
 import { AuthenticatedButtonsService } from '../Services/authenticated-buttons.service';
 import { HttpClient } from '@angular/common/http';
+import polyline from '@mapbox/polyline';
 
 @Component({
   selector: 'app-sidebar',
@@ -20,6 +21,7 @@ import { HttpClient } from '@angular/common/http';
 
 export class SidebarComponent implements OnDestroy {
   @Output() routeFound = new EventEmitter<any>();
+  @Output() gpsLocationUpdated = new EventEmitter<{lat: number, lng: number} | null>();
   locations: Map<string, string>;
   startLocation: string = "";
   destination: string = "";
@@ -50,6 +52,11 @@ export class SidebarComponent implements OnDestroy {
   myFavLocations: any[] = [];
   myFavStops: any[] = [];
   showFavoritesDropdown: boolean = false;
+
+  activeJourney: any = null;
+  gpsTrackingId: number | null = null;
+  userMarker: any = null;
+
 
   ngOnInit() {
     this.authSubscription = this.authService.userId$.subscribe(id => {
@@ -294,6 +301,7 @@ export class SidebarComponent implements OnDestroy {
 
     this.otpService.planJourney(fromData, toData).subscribe({
       next: (itineraries) => {
+        console.log(itineraries, "Útvonalak")
         this.foundItineraries = itineraries;
         if (itineraries.length > 0) {
           this.routeFound.emit(itineraries[0]);
@@ -304,7 +312,108 @@ export class SidebarComponent implements OnDestroy {
   }
 
   onRouteSelected(selectedItinerary: any) {
-    this.routeFound.emit(selectedItinerary); 
+    this.routeFound.emit(selectedItinerary);
+  }
+
+  onRouteStarted(selectedItinerary: any) {
+    this.routeFound.emit(selectedItinerary);
+    
+    this.activeJourney = selectedItinerary;
+    this.startGpsTracking();
+  }
+
+  stopJourney() {
+    this.activeJourney = null;
+    this.stopGpsTracking();
+    this.startLocation = '';
+    this.destination = '';
+    this.locations.set('start', '');
+    this.locations.set('finish', '');
+    this.foundItineraries = [];
+    this.routeFound.emit(null); 
+  }
+
+  formatTime(timeValue: any): string {
+    if (!timeValue) return '--:--';
+
+    let date: Date;
+    if (!isNaN(Number(timeValue)) && String(timeValue).trim() !== '') {
+      date = new Date(Number(timeValue));
+    } 
+
+    else {
+      date = new Date(timeValue);
+    }
+
+    if (!isNaN(date.getTime())) {
+      return date.toLocaleTimeString('hu-HU', { hour: '2-digit', minute: '2-digit' });
+    }
+
+    return String(timeValue);
+  }
+
+  startGpsTracking() {
+    if ('geolocation' in navigator) {
+      this.gpsTrackingId = navigator.geolocation.watchPosition(
+        (position) => {
+          const lat = position.coords.latitude;
+          const lng = position.coords.longitude;
+          
+          this.sideBarMapService.updateGpsLocation({ lat, lng });
+        },
+        (error) => console.warn("GPS hiba:", error.message),
+        { enableHighAccuracy: true, maximumAge: 10000, timeout: 5000 }
+      );
+    }
+  }
+
+  stopGpsTracking() {
+    if (this.gpsTrackingId !== null) {
+      navigator.geolocation.clearWatch(this.gpsTrackingId);
+      this.gpsTrackingId = null;
+      
+      this.sideBarMapService.updateGpsLocation(null);
+    }
+  }
+
+  focusOnLeg(leg: any) {
+    this.sideBarMapService.focusOnLeg(leg);
+  }
+
+
+  reportObstacle(leg: any) {
+    if (confirm('Biztosan le akarod tiltani ezt a teljes gyalogos szakaszt?')) {
+      
+      let exactPathPoints: any[] = [];
+
+      if (leg.legGeometry && leg.legGeometry.points) {
+        const decoded = polyline.decode(leg.legGeometry.points) as [number, number][];
+        
+        exactPathPoints = decoded.map(coords => ({
+          lat: coords[0],
+          lng: coords[1]
+        }));
+      } 
+      else {
+        exactPathPoints = [
+          { lat: leg.from.lat, lng: leg.from.lon },
+          { lat: leg.to.lat, lng: leg.to.lon }
+        ];
+      }
+
+      console.log("Tiltandó útvonal (részletes pontok) elküldése a backendnek:", exactPathPoints);
+
+      this.sideBarMapService.sendClosurePoints(exactPathPoints).subscribe({
+        next: (response) => {
+          console.log("Backend válasz:", response);
+          alert('Akadály bejelentve! Az OTP gráf hamarosan frissül.');
+        },
+        error: (err) => {
+          console.error("Hiba a beküldésnél:", err);
+          alert('Hiba történt a lezárás rögzítésekor!');
+        }
+      });
+    }
   }
 
   deleteFavorite(itemId: number, event: Event) {
@@ -334,6 +443,7 @@ export class SidebarComponent implements OnDestroy {
       this.authSubscription.unsubscribe();
     }
     if (this.stopSearchSubscription) this.stopSearchSubscription.unsubscribe();
+    this.stopGpsTracking();
   }
 
   onFavLocationsClick() { this.openModal('locations'); }
