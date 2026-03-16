@@ -241,27 +241,60 @@ export class SidebarComponent implements OnDestroy {
     this.activeField = null;
   }
 
-  
+  selectItemFromModal(item: any) {
+    if (this.activeModal === 'routes') {
+      
+      this.startLocation = item.fromName || item.fromname || "Mentett Kezdőpont";
+      this.destination = item.toName || item.toname || "Mentett Végpont";
+
+      const startCoords = `${item.fromLat || item.fromlat},${item.fromLon || item.fromlon}`;
+      const endCoords = `${item.toLat || item.tolat},${item.toLon || item.tolon}`;
+      
+      this.locations.set("start", startCoords);
+      this.locations.set("finish", endCoords);
+
+      this.closeModal();
+
+      this.updateRouteArray(item.routeIds || item.routeids);
+      
+    } 
+    else if (this.activeModal === 'locations') {
+      this.activeField = 'finish'; 
+      this.selectFavoriteLocation(item);
+      this.closeModal();
+    }
+    else if (this.activeModal === 'stops') {
+      this.activeField = 'finish'; 
+      this.selectFavoriteStop(item);
+      this.closeModal();
+    }
+  }
 
   searchButtonClick = () => {
     this.updateRouteArray();
   }
 
-  updateRouteArray = () => {
-    const startParts = this.locations.get("start")?.split(',') || [];
-    const endParts = this.locations.get("finish")?.split(',') || [];
+  updateRouteArray = (preferredRouteIds?: string) => {
+    const startRaw = this.locations.get("start");
+    const endRaw = this.locations.get("finish");
 
-    if (startParts.length < 2 || endParts.length < 2) return;
+    if (!startRaw || !endRaw) return;
 
-    const from = { lat: parseFloat(startParts[0]), lon: parseFloat(startParts[1]) };
-    const to = { lat: parseFloat(endParts[0]), lon: parseFloat(endParts[1]) };
+    const parseLocationData = (rawData: string): any => {
+      if (rawData.includes(',')) {
+        const parts = rawData.split(',');
+        return { lat: parseFloat(parts[0]), lon: parseFloat(parts[1]) };
+      } else {
+        return rawData; 
+      }
+    };
 
-    this.otpService.planJourney(from, to).subscribe({
+    const fromData = parseLocationData(startRaw);
+    const toData = parseLocationData(endRaw);
+
+    this.otpService.planJourney(fromData, toData).subscribe({
       next: (itineraries) => {
-        console.log("útvonalak:", itineraries);
-        
         this.foundItineraries = itineraries;
-
         if (itineraries.length > 0) {
           this.routeFound.emit(itineraries[0]);
         }
@@ -272,6 +305,27 @@ export class SidebarComponent implements OnDestroy {
 
   onRouteSelected(selectedItinerary: any) {
     this.routeFound.emit(selectedItinerary); 
+  }
+
+  deleteFavorite(itemId: number, event: Event) {
+    event.stopPropagation();
+
+    if (!this.currentUserId || !this.activeModal) return;
+
+    if (!confirm('Biztosan törölni szeretnéd ezt a kedvencet?')) return;
+
+    const deleteUrl = `https://localhost:44362/api/Routey/Favorites/${this.currentUserId}/${this.activeModal}/${itemId}`;
+
+    this.http.delete(deleteUrl,{ responseType: 'text' }).subscribe({
+      next: () => {
+        this.favoriteData = this.favoriteData.filter(fav => fav.id !== itemId);
+        this.loadUserFavoritesForDropdown();
+      },
+      error: (err) => {
+        console.error("Hiba a kedvenc törlésekor:", err);
+        alert('Nem sikerült törölni a kedvencet.');
+      }
+    });
   }
 
   ngOnDestroy() {

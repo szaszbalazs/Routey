@@ -30,8 +30,8 @@ export class RouteListComponent {
     }
 
     const routeIdsArray = itinerary.legs
-      .filter((leg: any) => leg.mode !== 'WALK' && leg.routeId)
-      .map((leg: any) => leg.routeId);
+      .filter((leg: any) => leg.mode !== 'WALK' && (leg.routeId || leg.route?.shortName))
+      .map((leg: any) => leg.routeId || leg.route?.shortName);
     
     const routeIdsString = routeIdsArray.join(',');
 
@@ -46,11 +46,23 @@ export class RouteListComponent {
     const routeName = prompt("Milyen néven mentsük el ezt az útvonalat?", "Kedvenc útvonalam");
     
     if (routeName) {
+      
+      const firstLeg = itinerary.legs[0];
+      const lastLeg = itinerary.legs[itinerary.legs.length - 1];
+
       const payload = {
         name: routeName,
         routeIds: routeIdsString,
-        displayPath: displayPathString
+        displayPath: displayPathString,
+        fromLat: firstLeg.from.lat,
+        fromLon: firstLeg.from.lon,
+        fromName: firstLeg.from.name || "Indulás",
+        toLat: lastLeg.to.lat,
+        toLon: lastLeg.to.lon,
+        toName: lastLeg.to.name || "Érkezés"
       };
+
+      console.log("Ezt küldjük a backendnek:", payload);
 
       this.favoritesService.addRoute(this.currentUserId, payload).subscribe({
         next: (res) => alert("Sikeresen elmentve a kedvencek közé!"),

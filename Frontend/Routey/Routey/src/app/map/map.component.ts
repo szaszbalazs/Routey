@@ -152,6 +152,10 @@ export class MapComponent implements OnInit, OnDestroy {
       maxZoom: 19,
       attribution: 'OpenStreetMap'
     }).addTo(this.map);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 19,
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> | Adatok: <a href="https://opendata.bkk.hu/">BKK</a>, <a href="https://portal.opentopography.org/">OpenTopography</a> | Motor: <a href="https://www.opentripplanner.org/">OTP</a>'
+    }).addTo(this.map);
 
     F.geocoder().addTo(this.map);
 

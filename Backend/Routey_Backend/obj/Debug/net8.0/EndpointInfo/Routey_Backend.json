@@ -686,6 +686,30 @@
           "displayPath": {
             "type": "string",
             "nullable": true
+          },
+          "fromLat": {
+            "type": "number",
+            "format": "double"
+          },
+          "fromLon": {
+            "type": "number",
+            "format": "double"
+          },
+          "fromName": {
+            "type": "string",
+            "nullable": true
+          },
+          "toLat": {
+            "type": "number",
+            "format": "double"
+          },
+          "toLon": {
+            "type": "number",
+            "format": "double"
+          },
+          "toName": {
+            "type": "string",
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -780,6 +804,30 @@
           },
           "user": {
             "$ref": "#/components/schemas/User"
+          },
+          "fromLat": {
+            "type": "number",
+            "format": "double"
+          },
+          "fromLon": {
+            "type": "number",
+            "format": "double"
+          },
+          "fromName": {
+            "type": "string",
+            "nullable": true
+          },
+          "toLat": {
+            "type": "number",
+            "format": "double"
+          },
+          "toLon": {
+            "type": "number",
+            "format": "double"
+          },
+          "toName": {
+            "type": "string",
+            "nullable": true
           }
         },
         "additionalProperties": false

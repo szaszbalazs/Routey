@@ -90,11 +90,40 @@ export class SideBarMapServiceService {
 
   async searchAddress(query: string): Promise<any[]> {
     if (!query || query.length < 3) return [];
+    const url = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query)}&countrycodes=hu&limit=5&addressdetails=1`;
     
-    const url = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query)}&countrycodes=hu&limit=5`;
-    const response = await fetch(url);
-    return await response.json();
-  } 
+    try {
+      const response = await fetch(url);
+      const data = await response.json();
+
+      return data.map((item: any) => {
+        const addr = item.address;
+        
+        if (!addr) {
+          return { ...item, formattedName: item.display_name };
+        }
+
+        const postcode = addr.postcode || '';
+        const city = addr.city || addr.town || addr.village || addr.county || '';
+        const street = addr.road || addr.pedestrian || addr.square || '';
+        const houseNumber = addr.house_number || '';
+
+        const part1 = `${postcode} ${city}`.trim();
+        const part2 = `${street} ${houseNumber}`.trim();
+        
+        const formattedName = [part1, part2].filter(Boolean).join(', ');
+
+        return {
+          ...item,
+          formattedName: formattedName || item.display_name.split(',').slice(0, 3).join(',')
+        };
+      });
+
+    } catch (error) {
+      console.error('Hiba a címkeresés során:', error);
+      return [];
+    }
+  }
   searchStops(query: string): Observable<any[]> {
     return this.http.get<any[]>(`https://localhost:44362/api/Routey/Stops/search?query=${query}`);
   }

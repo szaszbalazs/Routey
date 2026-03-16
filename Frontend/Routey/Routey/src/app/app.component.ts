@@ -19,6 +19,7 @@ export class AppComponent implements OnInit {
     console.log("Adatok forrása: BKK Zrt., CC BY 4.0" + " https://opendata.bkk.hu/data-sources")
     console.log("Router:" + " https://www.opentripplanner.org")
     console.log("Leaflet:" + " https://leafletjs.com/")
+    console.log("Topográfiai adatok:" + " https://portal.opentopography.org")
   }
 
   ngOnInit() {
