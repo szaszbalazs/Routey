@@ -3,6 +3,22 @@
   "WorkspaceRootPath": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|e:\\digit\u00E1lis oktat\u00E1s\\.\u00F3budai egyetem\\szakdoga\\projekt\\backend\\routey_backend\\logic\\maphandlerlogic.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|solutionrelative:logic\\maphandlerlogic.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|e:\\digit\u00E1lis oktat\u00E1s\\.\u00F3budai egyetem\\szakdoga\\projekt\\backend\\routey_backend\\logic\\routeylogic.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|solutionrelative:logic\\routeylogic.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|e:\\digit\u00E1lis oktat\u00E1s\\.\u00F3budai egyetem\\szakdoga\\projekt\\backend\\routey_backend\\logic\\dto\\closurepointdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|solutionrelative:logic\\dto\\closurepointdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|e:\\digit\u00E1lis oktat\u00E1s\\.\u00F3budai egyetem\\szakdoga\\projekt\\backend\\routey_backend\\controllers\\mapcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|solutionrelative:controllers\\mapcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|e:\\digit\u00E1lis oktat\u00E1s\\.\u00F3budai egyetem\\szakdoga\\projekt\\backend\\routey_backend\\controllers\\favoritescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|solutionrelative:controllers\\favoritescontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -51,20 +67,8 @@
       "RelativeMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|solutionrelative:logic\\interfaces\\iuserhandlinglogic.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|e:\\digit\u00E1lis oktat\u00E1s\\.\u00F3budai egyetem\\szakdoga\\projekt\\backend\\routey_backend\\controllers\\mapcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|solutionrelative:controllers\\mapcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|e:\\digit\u00E1lis oktat\u00E1s\\.\u00F3budai egyetem\\szakdoga\\projekt\\backend\\routey_backend\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|solutionrelative:program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|e:\\digit\u00E1lis oktat\u00E1s\\.\u00F3budai egyetem\\szakdoga\\projekt\\backend\\routey_backend\\logic\\routeylogic.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|solutionrelative:logic\\routeylogic.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|e:\\digit\u00E1lis oktat\u00E1s\\.\u00F3budai egyetem\\szakdoga\\projekt\\backend\\routey_backend\\logic\\maphandlerlogic.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|solutionrelative:logic\\maphandlerlogic.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|e:\\digit\u00E1lis oktat\u00E1s\\.\u00F3budai egyetem\\szakdoga\\projekt\\backend\\routey_backend\\logic\\interfaces\\imaphandlerlogic.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -85,10 +89,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|e:\\digit\u00E1lis oktat\u00E1s\\.\u00F3budai egyetem\\szakdoga\\projekt\\backend\\routey_backend\\repository\\dailyupdater.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|solutionrelative:repository\\dailyupdater.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|e:\\digit\u00E1lis oktat\u00E1s\\.\u00F3budai egyetem\\szakdoga\\projekt\\backend\\routey_backend\\logic\\dto\\closurepointdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|solutionrelative:logic\\dto\\closurepointdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|e:\\digit\u00E1lis oktat\u00E1s\\.\u00F3budai egyetem\\szakdoga\\projekt\\backend\\routey_backend\\logic\\parsers\\downloadparser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -218,59 +218,11 @@
       "DocumentGroups": [
         {
           "DockedWidth": 339,
-          "SelectedChildIndex": 11,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "FavoriteRoute.cs",
-              "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Models\\FavoriteRoute.cs",
-              "RelativeDocumentMoniker": "Models\\FavoriteRoute.cs",
-              "ToolTip": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Models\\FavoriteRoute.cs",
-              "RelativeToolTip": "Models\\FavoriteRoute.cs",
-              "ViewState": "AgIAAAwAAAAAAAAAAAAUwBwAAAArAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-13T09:57:30.59Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "FavoriteStop.cs",
-              "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Models\\FavoriteStop.cs",
-              "RelativeDocumentMoniker": "Models\\FavoriteStop.cs",
-              "ToolTip": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Models\\FavoriteStop.cs",
-              "RelativeToolTip": "Models\\FavoriteStop.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAqwBEAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-13T09:56:45.552Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "FavoriteLocation.cs",
-              "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Models\\FavoriteLocation.cs",
-              "RelativeDocumentMoniker": "Models\\FavoriteLocation.cs",
-              "ToolTip": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Models\\FavoriteLocation.cs",
-              "RelativeToolTip": "Models\\FavoriteLocation.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAAnAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-13T09:55:18.328Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "UserHandlingLogic.cs",
-              "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Logic\\UserHandlingLogic.cs",
-              "RelativeDocumentMoniker": "Logic\\UserHandlingLogic.cs",
-              "ToolTip": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Logic\\UserHandlingLogic.cs",
-              "RelativeToolTip": "Logic\\UserHandlingLogic.cs",
-              "ViewState": "AgIAAAoAAAAAAAAAAADwvxwAAAAIAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-27T12:21:09.903Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 17,
+              "DocumentIndex": 18,
               "Title": "User.cs",
               "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Models\\User.cs",
               "RelativeDocumentMoniker": "Models\\User.cs",
@@ -282,7 +234,44 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 0,
+              "Title": "MapHandlerLogic.cs",
+              "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Logic\\MapHandlerLogic.cs",
+              "RelativeDocumentMoniker": "Logic\\MapHandlerLogic.cs",
+              "ToolTip": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Logic\\MapHandlerLogic.cs",
+              "RelativeToolTip": "Logic\\MapHandlerLogic.cs",
+              "ViewState": "AgIAAEgAAAAAAAAAAAAQwGIAAAA3AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-10T15:10:31.904Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "FavoriteStop.cs",
+              "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Models\\FavoriteStop.cs",
+              "RelativeDocumentMoniker": "Models\\FavoriteStop.cs",
+              "ToolTip": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Models\\FavoriteStop.cs",
+              "RelativeToolTip": "Models\\FavoriteStop.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAqwBEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-13T09:56:45.552Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "FavoriteRoute.cs",
+              "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Models\\FavoriteRoute.cs",
+              "RelativeDocumentMoniker": "Models\\FavoriteRoute.cs",
+              "ToolTip": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Models\\FavoriteRoute.cs",
+              "RelativeToolTip": "Models\\FavoriteRoute.cs",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAUwBwAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-13T09:57:30.59Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
               "Title": "RouteyController.cs",
               "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Controllers\\RouteyController.cs",
               "RelativeDocumentMoniker": "Controllers\\RouteyController.cs",
@@ -294,19 +283,19 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 3,
               "Title": "MapController.cs",
               "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Controllers\\MapController.cs",
               "RelativeDocumentMoniker": "Controllers\\MapController.cs",
               "ToolTip": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Controllers\\MapController.cs",
               "RelativeToolTip": "Controllers\\MapController.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAEAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-03-10T15:21:04.98Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 15,
               "Title": "IUserHandlingLogic.cs",
               "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Logic\\Interfaces\\IUserHandlingLogic.cs",
               "RelativeDocumentMoniker": "Logic\\Interfaces\\IUserHandlingLogic.cs",
@@ -318,7 +307,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 8,
               "Title": "Favorites.cs",
               "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Logic\\DTO\\Favorites.cs",
               "RelativeDocumentMoniker": "Logic\\DTO\\Favorites.cs",
@@ -330,7 +319,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 5,
               "Title": "FavoritesLogic.cs",
               "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Logic\\FavoritesLogic.cs",
               "RelativeDocumentMoniker": "Logic\\FavoritesLogic.cs",
@@ -342,19 +331,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
-              "Title": "MapHandlerLogic.cs",
-              "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Logic\\MapHandlerLogic.cs",
-              "RelativeDocumentMoniker": "Logic\\MapHandlerLogic.cs",
-              "ToolTip": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Logic\\MapHandlerLogic.cs",
-              "RelativeToolTip": "Logic\\MapHandlerLogic.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAC4AAAARAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-10T15:10:31.904Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 4,
               "Title": "FavoritesController.cs",
               "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Controllers\\FavoritesController.cs",
               "RelativeDocumentMoniker": "Controllers\\FavoritesController.cs",
@@ -362,8 +339,7 @@
               "RelativeToolTip": "Controllers\\FavoritesController.cs",
               "ViewState": "AgIAAEAAAAAAAAAAAAAcwEUAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-13T10:21:50.961Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-13T10:21:50.961Z"
             },
             {
               "$type": "Document",
@@ -379,7 +355,55 @@
             },
             {
               "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ClosurePointDTO.cs",
+              "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Logic\\DTO\\ClosurePointDTO.cs",
+              "RelativeDocumentMoniker": "Logic\\DTO\\ClosurePointDTO.cs",
+              "ToolTip": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Logic\\DTO\\ClosurePointDTO.cs",
+              "RelativeToolTip": "Logic\\DTO\\ClosurePointDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAgAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-10T15:04:59.704Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "RouteyLogic.cs",
+              "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Logic\\RouteyLogic.cs",
+              "RelativeDocumentMoniker": "Logic\\RouteyLogic.cs",
+              "ToolTip": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Logic\\RouteyLogic.cs",
+              "RelativeToolTip": "Logic\\RouteyLogic.cs",
+              "ViewState": "AgIAAA4AAAAAAAAAAAAQwBcAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-11-21T10:36:14.127Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "UserHandlingLogic.cs",
+              "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Logic\\UserHandlingLogic.cs",
+              "RelativeDocumentMoniker": "Logic\\UserHandlingLogic.cs",
+              "ToolTip": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Logic\\UserHandlingLogic.cs",
+              "RelativeToolTip": "Logic\\UserHandlingLogic.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAADwvxwAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-27T12:21:09.903Z"
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 6,
+              "Title": "FavoriteLocation.cs",
+              "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Models\\FavoriteLocation.cs",
+              "RelativeDocumentMoniker": "Models\\FavoriteLocation.cs",
+              "ToolTip": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Models\\FavoriteLocation.cs",
+              "RelativeToolTip": "Models\\FavoriteLocation.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABkAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-13T09:55:18.328Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
               "Title": "StopsController.cs",
               "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Controllers\\StopsController.cs",
               "RelativeDocumentMoniker": "Controllers\\StopsController.cs",
@@ -391,7 +415,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 9,
               "Title": "StopDTO.cs",
               "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Logic\\DTO\\StopDTO.cs",
               "RelativeDocumentMoniker": "Logic\\DTO\\StopDTO.cs",
@@ -427,7 +451,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 13,
               "Title": "UserHandlerController.cs",
               "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Controllers\\UserHandlerController.cs",
               "RelativeDocumentMoniker": "Controllers\\UserHandlerController.cs",
@@ -451,7 +475,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 18,
+              "DocumentIndex": 19,
               "Title": "Trips.cs",
               "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Models\\Trips.cs",
               "RelativeDocumentMoniker": "Models\\Trips.cs",
@@ -463,7 +487,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 16,
               "Title": "Program.cs",
               "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Program.cs",
               "RelativeDocumentMoniker": "Program.cs",
@@ -475,7 +499,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 16,
+              "DocumentIndex": 17,
               "Title": "IMapHandlerLogic.cs",
               "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Logic\\Interfaces\\IMapHandlerLogic.cs",
               "RelativeDocumentMoniker": "Logic\\Interfaces\\IMapHandlerLogic.cs",
@@ -484,18 +508,6 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-03-10T15:17:53.133Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 14,
-              "Title": "RouteyLogic.cs",
-              "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Logic\\RouteyLogic.cs",
-              "RelativeDocumentMoniker": "Logic\\RouteyLogic.cs",
-              "ToolTip": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Logic\\RouteyLogic.cs",
-              "RelativeToolTip": "Logic\\RouteyLogic.cs",
-              "ViewState": "AgIAAA4AAAAAAAAAAAAQwBcAAAAIAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-21T10:36:14.127Z"
             },
             {
               "$type": "Document",
@@ -559,7 +571,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 20,
+              "DocumentIndex": 21,
               "Title": "DailyUpdater.cs",
               "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Repository\\DailyUpdater.cs",
               "RelativeDocumentMoniker": "Repository\\DailyUpdater.cs",
@@ -571,7 +583,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 19,
+              "DocumentIndex": 20,
               "Title": "RouteyDB.cs",
               "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Repository\\RouteyDB.cs",
               "RelativeDocumentMoniker": "Repository\\RouteyDB.cs",
@@ -592,18 +604,6 @@
               "ViewState": "AgIAAEoAAAAAAAAAAAAIwFsAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-12-06T18:22:05.275Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 21,
-              "Title": "ClosurePointDTO.cs",
-              "DocumentMoniker": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Logic\\DTO\\ClosurePointDTO.cs",
-              "RelativeDocumentMoniker": "Logic\\DTO\\ClosurePointDTO.cs",
-              "ToolTip": "E:\\Digit\u00E1lis oktat\u00E1s\\.\u00D3budai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Logic\\DTO\\ClosurePointDTO.cs",
-              "RelativeToolTip": "Logic\\DTO\\ClosurePointDTO.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAgAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-10T15:04:59.704Z"
             },
             {
               "$type": "Document",

@@ -11,9 +11,6 @@
 .list-group-item {
     font-size: 0.85rem;
     padding: 10px 15px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
 }
 
 .list-group-item:hover {

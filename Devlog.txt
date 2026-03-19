@@ -1,15 +1,55 @@
-TODO:
--teszt
--TODO: User handling fixek. Already Existing User kezelés.
--Password encryption + handling. Jelenleg elég rossz.
--Optional: Ha user be van jelentkezve, akkor ne tudjon valaki máshonnan is belépni? Sessions.
--User Controller megcsinálása.
--telón GPS használatának lehetősége.
-++^-Ha van gps akkor el is lehessen indítani az útvonalat, és tudjak élőben útovnalakat bejelenteni inaccesible-nek, stb.
--So far ez kicsit nehéz feladatnak tűnik, először kéne maga az útvonal indítás.
--Nagyon ritkán veszi be a kijelölt pontokat az accesibility errorer -> TODO
+DONE:
+-User handling fixek. Already Existing User kezelés.
 -User fav leg combinations. 
 -User fav Stops.
+-User fav locations.
+-Amikor kikerül fókuszból akkor is megjelennek a megállók, helyszínek. Kicsit ront a user xp-n.
+-Ha frissítem a db-t, akkor belekattintáskor nem jelenik meg az új lokáció.
+-User Controller megcsinálása
+-Scrollable sidebar
+-Autofill elég szarul működik. Visszaad egy csomó infót és nem is látszódik.
+-Útbejelentő fix. //néha mükszik csak sajnos, pl nagyon közeli pontokra.
+-telón GPS használatának lehetősége.
+++^-Ha van gps akkor el is lehessen indítani az útvonalat, és tudjak élőben útovnalakat bejelenteni inaccesible-nek, stb.
+-RT újratervezés késéskor, elakadáskor.
+-GPS gomb hogy a helyzetemről tudjak tervezni
+-SWAP locations button
+-Nagyon ritkán veszi be a kijelölt pontokat az accesibility errorer
+-Ha nincs útvonal OTP szerint, akkor negatív itinerary-t akar adni. Gellérthegy - Clark Ádám tér. teszt nem működött. -Devnote: szerintem a walk túl nagy penalty-ra van állítva és átszökik negatívba az itinerary
+-késési idők fix
+-Realtime recalculation (Probs the hardest) 
+-Kedvencekhez valami cím jó lenne, hogy könnyebb legyen beazonosítani.
+
+TODO:
+-teszt ---> ???
+-GPS tesztelés
+-cache-elés.
+-Password encryption + handling. Jelenleg elég rossz.
+-So far ez kicsit nehéz feladatnak tűnik, először kéne maga az útvonal indítás.
+-GPS teszt telefonon
+-Telefon teszt - UI és működés(CORS,OTP elérés stb..)
+
+
+-Kedvenc helyszínek, megállók Kiválaszt gombja helyett Start Cél gombok amik beírják a megfelelő helyre.
+-Kezdő idő és vég idő beállítása.
+-OSM tag validálás és ellenőrzésnél jó lenne ha nem lenne duplikáció, bár nem változtat semmin.
+
+Bugfix:
+-GPS lejárata teszt.
+-UI fix: Kedvenc helyek listázása: ha sok van nagyon összenyomódnak.
+-UI fix: Telefon UI nem reszponzív, kitakar.
+-Devnote: Megpróbáltam local storage-be menteni user-t de kicsit bugos. Auth ugyanúgy logoutolva látja, viszont a login buttonok megvannak.
+
+Optional:
+-RT frissítés revise. Lehetne sessionoket csinálni és csak az adott pár trip-et ellenőrizni mindig. jelenleg újraszámol mindent.
+-accessiblity cloud értékelése kiírása kedvenceknél, searchbarba esetleg utazásoz.
+-Esetleg az útzár bejelentőnél valami queue implementálása lock helyett.
+-Haversine-t logicba valami Utilsba rakni
+-Kedvencek... listázása a térképen bejelentkezéskor interaktív pinupokkal.
+-Országházas marker nem akar eltűnni.
+-Kedvencek mellé Address is tárolása + kiírása.
+-Optional: Ha user be van jelentkezve, akkor ne tudjon valaki máshonnan is belépni? Sessions.
+-Felhasználó az OTP által visszaadott UI-n tudjon kattintani, ha nem szeretne egy járatot a kalkulálásba venni.
 
 2025.04.21.
 -Megtanultam hogy kell bootstrappet és komponenst generálni a projektbe
@@ -86,3 +126,32 @@ karbantartások vagy meghibásodások vannak, real-time újratervezés, ha kés�
 -OTP route-config.json addolása és real-time routing,alertek bekötése.
 -OTP route-config.json -> walk speed és átszállási idő növelése 
 
+2026.03.13.
+-BackEnd Userhandling logichoz csináltam külön controllert
+-Favorites Controller + Logic + interface 
+-Front-end user mostmár az ID-ját is tárolja, DEVNOTE: szebb lenne JWT-t használni inkább és nem userId-t dobálgatni.
+-Favorites Button done. 
+-Favorite Lokáció mentéshez nagy challange volt, hogy a html (DOM)-t nekem kellett beégetni és eventlistenerrel szórakozni, hogy működjön a mentés.
+-Controllerek szétdobálása, Logicok írása. User handling bővült egy id megtalálással.
+
+2026.03.16.
+-Imported Favourite Routes (Backend-Frontend)
+-Autocomplete fix
+-Sidebar scrollable
+-Deletable Favorites
+-Devnote: Megpróbáltam local storage-be menteni user-t de kicsit bugos. Auth ugyanúgy logoutolva látja, viszont a login buttonok megvannak.
+-Útzárbejelentés fix. 
+-User tud utazást indítani
+
+
+2026.03.18.
+-Újratervezés lokációból
+-Késések kiírása
+-OTP 2.6-ra fallback GTFS-RT feed routeId hiánya miatt 75%->92% complete lett a járatok.
+-Current location gomb
+-Fallback ha nincs rendes akadálymentes útvonal.
+
+2026.03.19.
+-Késés kalkuláció fix
+-Kedvenc címek UI overlappelése fix.
+-Kedvenc címek, megállókhoz cím is kiíródik.

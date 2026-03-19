@@ -3,7 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { OtpService } from '../Services/otp-service.service';
 import { BackendApi, FutarApi } from '../environment';
-import { Subject, Subscription, of } from 'rxjs';
+import { Subject, Subscription, of, interval } from 'rxjs';
 import { debounceTime, distinctUntilChanged, switchMap } from 'rxjs/operators';
 import { RouteListComponent } from '../components/route-list/route-list.component';
 import { SideBarMapServiceService } from '../Services/side-bar-map-service.service';
@@ -57,6 +57,8 @@ export class SidebarComponent implements OnDestroy {
   gpsTrackingId: number | null = null;
   userMarker: any = null;
 
+  Math = Math;
+  private realTimeSub!: Subscription;
 
   ngOnInit() {
     this.authSubscription = this.authService.userId$.subscribe(id => {
@@ -100,6 +102,38 @@ export class SidebarComponent implements OnDestroy {
       this.suggestions = results; 
     });
   }
+  
+  swapLocations() {
+    const tempName = this.startLocation;
+    this.startLocation = this.destination;
+    this.destination = tempName;
+
+    const startCoords = this.locations.get("start") || "";
+    const finishCoords = this.locations.get("finish") || "";
+
+    this.locations.set("start", finishCoords);
+    this.locations.set("finish", startCoords);
+
+    this.activeField = null;
+    this.showFavoritesDropdown = false;
+    this.suggestions = [];
+  }
+
+  async resolveAddressesForFavorites(favorites: any[]) {
+    for (const item of favorites) {
+      try {
+        const geoData = await this.sideBarMapService.reverseGeocoding(item.latitude, item.longitude);
+        
+        item.resolvedAddress = geoData.display_name;
+        
+      } catch (err) {
+        console.warn("Nem sikerült feloldani a címet:", item.name);
+        item.resolvedAddress = `${Number(item.latitude).toFixed(4)}, ${Number(item.longitude).toFixed(4)}`;
+      }
+    }
+  }
+
+
   onInputBlur() {
     setTimeout(() => {
       this.showFavoritesDropdown = false;
@@ -112,6 +146,7 @@ export class SidebarComponent implements OnDestroy {
         next: (res) => {
           console.log("KEDVENC HELYEK BETÖLTVE:", res);
           this.myFavLocations = res;
+          this.resolveAddressesForFavorites(this.myFavLocations);
         },
         error: (err) => console.error("Hiba a helyek lekérésekor:", err)
       });
@@ -121,6 +156,7 @@ export class SidebarComponent implements OnDestroy {
         next: (res) => {
           console.log("KEDVENC MEGÁLLÓK BETÖLTVE:", res);
           this.myFavStops = res;
+          this.resolveAddressesForFavorites(this.myFavStops);
         },
         error: (err) => console.error("Hiba a megállók lekérésekor:", err)
       });
@@ -316,8 +352,8 @@ export class SidebarComponent implements OnDestroy {
   }
 
   onRouteStarted(selectedItinerary: any) {
+    this.startRealTimeUpdates();
     this.routeFound.emit(selectedItinerary);
-    
     this.activeJourney = selectedItinerary;
     this.startGpsTracking();
   }
@@ -331,6 +367,7 @@ export class SidebarComponent implements OnDestroy {
     this.locations.set('finish', '');
     this.foundItineraries = [];
     this.routeFound.emit(null); 
+    this.stopRealTimeUpdates();
   }
 
   formatTime(timeValue: any): string {
@@ -437,6 +474,95 @@ export class SidebarComponent implements OnDestroy {
     });
   }
 
+  startRealTimeUpdates() {
+    this.realTimeSub = interval(60000).subscribe(() => {
+      if (!this.activeJourney) return;
+
+      this.activeJourney.legs.forEach((leg: any) => {
+        
+        if (leg.mode !== 'WALK' && leg.trip && leg.trip.gtfsId) {
+          
+          this.otpService.getTripDelay(leg.trip.gtfsId).subscribe({
+            next: (tripData) => {
+              if (tripData && tripData.stoptimes) {
+                const myStop = tripData.stoptimes.find((st: any) => st.stop.name === leg.from.name);
+                
+                if (myStop && myStop.realtimeState === 'UPDATED') {
+                  leg.realTime = true;
+                  leg.departureDelay = myStop.departureDelay;
+                  leg.arrivalDelay = myStop.arrivalDelay;
+                  
+                  console.log(`[Élő adat] ${leg.route?.shortName || leg.mode} késése frissítve: ${myStop.departureDelay} mp`);
+                }
+              }
+            },
+            error: (err) => console.error(`Hiba a(z) ${leg.trip.id} frissítésekor:`, err)
+          });
+        }
+      });
+    });
+  }
+
+  useCurrentLocation() {
+    if ('geolocation' in navigator) {
+      
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const lat = position.coords.latitude;
+          const lng = position.coords.longitude;
+          const coords = `${lat},${lng}`;
+
+          this.startLocation = "Jelenlegi pozícióm";
+          
+          this.locations.set("start", coords);
+          
+          this.activeField = null;
+          this.showFavoritesDropdown = false;
+        },
+        (error) => {
+          console.warn("GPS hiba:", error.message);
+          alert("Nem sikerült lekérni a pozíciódat. Kérlek, engedélyezd a böngészőben a helyhozzáférést!");
+        },
+        { enableHighAccuracy: true, timeout: 5000, maximumAge: 0 }
+      );
+      
+    } else {
+      alert("A te böngésződ vagy eszközöd nem támogatja a helymeghatározást.");
+    }
+  }
+
+  stopRealTimeUpdates() {
+    if (this.realTimeSub) {
+      this.realTimeSub.unsubscribe();
+    }
+  }
+
+  replanFromLeg(leg: any, event: Event) {
+    event.stopPropagation();
+    
+    if (!confirm(`Biztosan újratervezed az utat ettől a megállótól?\n(${leg.from.name})`)) {
+      return;
+    }
+
+    const newStartCoords = `${leg.from.lat},${leg.from.lon}`;
+    this.startLocation = leg.from.name;
+    this.locations.set("start", newStartCoords);
+
+    this.activeJourney = null;
+    this.stopRealTimeUpdates();
+    
+    this.searchButtonClick();
+  }
+
+  parseLocationData(rawData: string): any {
+    if (rawData.includes(',')) {
+      const parts = rawData.split(',');
+      return { lat: parseFloat(parts[0]), lon: parseFloat(parts[1]) };
+    } else {
+      return rawData; 
+    }
+  }
+
   ngOnDestroy() {
     this.searchSubscription.unsubscribe();
     if(this.authSubscription) {
@@ -444,6 +570,7 @@ export class SidebarComponent implements OnDestroy {
     }
     if (this.stopSearchSubscription) this.stopSearchSubscription.unsubscribe();
     this.stopGpsTracking();
+    this.stopRealTimeUpdates();
   }
 
   onFavLocationsClick() { this.openModal('locations'); }

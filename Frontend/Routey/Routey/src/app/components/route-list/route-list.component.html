@@ -1,5 +1,8 @@
 <div class="route-list-container" *ngIf="itineraries && itineraries.length > 0">
   <h3>Útvonalak</h3>
+  <div *ngIf="itineraries[0].isFallback" class="alert alert-warning p-2 mb-3 small fw-bold shadow-sm rounded-3">
+    ⚠️ Nem találtunk ideális akadálymentes útvonalat. Ezek kompromisszumos ajánlatok (hosszabb séta / több átszállás)!
+  </div>
   
   <div class="route-card" *ngFor="let route of itineraries; let i = index" (click)="onSelect(route)">
     
