@@ -2,18 +2,24 @@
 using Routey_Backend.Logic.Interfaces;
 using System.Text;
 using System.Text.Json;
+using System.Threading.Channels;
 
 namespace Routey_Backend.Logic
 {
-    public class MapHandlerLogic : IMapHandlerLogic
+    public class MapHandlerLogic : IMapHandlerLogic, IDisposable
     {
         private readonly HttpClient _httpClient;
-        private static readonly object _fileLock = new object();
+        private readonly Channel<long> _closureIdChannel;
+        private readonly Task _fileWriterTask;
+        private readonly CancellationTokenSource _cts;
 
         public MapHandlerLogic(HttpClient httpClient)
         {
             _httpClient = httpClient;
             _httpClient.DefaultRequestHeaders.Add("User-Agent", "RouteyApp/1.0");
+            _closureIdChannel = Channel.CreateUnbounded<long>();
+            _cts = new CancellationTokenSource();
+            _fileWriterTask = Task.Run(() => ProcessFileWritingAsync(_cts.Token));
         }
 
         public async Task<List<long>> ValidateClosureAsync(List<ClosurePointDTO> points)
@@ -60,15 +66,47 @@ namespace Routey_Backend.Logic
 
             var validWayIds = overpassData.Elements.Select(e => e.Id).Distinct().ToList();
 
-            if (validWayIds.Any())
+            foreach (var wayId in validWayIds)
             {
-                lock (_fileLock)
-                {
-                    File.AppendAllLines("closures.txt", validWayIds.Select(id => id.ToString()));
-                }
+                _closureIdChannel.Writer.TryWrite(wayId);
             }
 
             return validWayIds;
+        }
+
+        private async Task ProcessFileWritingAsync(CancellationToken cancellationToken)
+        {
+            const string fileName = "closures.txt";
+            var buffer = new List<string>();
+
+            try
+            {
+                await foreach (var wayId in _closureIdChannel.Reader.ReadAllAsync(cancellationToken))
+                {
+                    buffer.Add(wayId.ToString());
+
+                    if (buffer.Count >= 10 || !_closureIdChannel.Reader.TryPeek(out _))
+                    {
+                        await File.AppendAllLinesAsync(fileName, buffer, cancellationToken);
+                        buffer.Clear();
+                    }
+                }
+            }
+            catch (OperationCanceledException)
+            {
+                if (buffer.Any())
+                {
+                    File.AppendAllLines(fileName, buffer);
+                }
+            }
+        }
+
+        public void Dispose()
+        {
+            _closureIdChannel.Writer.Complete();
+            _cts.Cancel();
+            _fileWriterTask.Wait(TimeSpan.FromSeconds(2));
+            _cts.Dispose();
         }
 
         private List<ClosurePointDTO> InterpolatePoints(ClosurePointDTO start, ClosurePointDTO end, double intervalMeters)
