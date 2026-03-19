@@ -16,6 +16,7 @@ export class OtpService {
         $fromLat: Float!, $fromLon: Float!, 
         $toLat: Float!, $toLon: Float!, 
         $date: String!, $time: String!, 
+        $arriveBy: Boolean!,
         $wheelchair: Boolean!, 
         $transferPenalty: Int!, 
         $numItineraries: Int!,
@@ -27,6 +28,7 @@ export class OtpService {
           to: { lat: $toLat, lon: $toLon }
           date: $date
           time: $time
+          arriveBy: $arriveBy
           numItineraries: $numItineraries
           wheelchair: $wheelchair
           transferPenalty: $transferPenalty
@@ -41,7 +43,7 @@ export class OtpService {
               trip { gtfsId }
               from { name lat lon stop { code } }
               to { name lat lon stop { code } }
-              route { shortName longName color }
+              route { shortName longName color textColor }
               legGeometry { points }
             }
           }
@@ -50,15 +52,47 @@ export class OtpService {
     `;
   }
 
-  planJourney(from: {lat: number, lon: number}, to: {lat: number, lon: number}): Observable<any> {
-    const now = new Date();
-    const dateStr = now.toISOString().split('T')[0];
-    const timeStr = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+  searchStopsOTP(searchQuery: string): Observable<any[]> {
+    const query = `
+      query SearchStops($searchQuery: String) {
+        stops(name: $searchQuery) {
+          gtfsId
+          name
+          lat
+          lon
+          desc
+          wheelchairBoarding
+          routes {
+            shortName
+            color
+            textColor
+          }
+        }
+      }
+    `;
+    
+    return this.http.post(this.OTP_GRAPHQL_URL, { query, variables: { searchQuery } }).pipe(
+      map((res: any) => {
+        const stops = res.data?.stops || [];
+        return stops.slice(0, 10).map((s: any) => ({
+          ...s,
+          id: s.gtfsId
+        }));
+      }),
+      catchError((err) => {
+        console.error("Hiba az OTP megálló keresésekor:", err);
+        return of([]);
+      })
+    );
+  }
 
+  planJourney(from: {lat: number, lon: number}, to: {lat: number, lon: number}, dateStr: string, timeStr: string, arriveBy: boolean): Observable<any> {
+    
     const strictVariables = {
       fromLat: from.lat, fromLon: from.lon,
       toLat: to.lat, toLon: to.lon,
       date: dateStr, time: timeStr,
+      arriveBy: arriveBy,
       wheelchair: true,
       transferPenalty: 1200,
       numItineraries: 5,

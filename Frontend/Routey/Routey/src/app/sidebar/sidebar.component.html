@@ -141,6 +141,25 @@
       }
     </div>
 
+    <div class="card bg-light border-0 shadow-sm mb-3 rounded-3">
+      <div class="card-body p-2 d-flex gap-2 align-items-center">
+        
+        <select class="form-select form-select-sm border-0 bg-white shadow-sm" [(ngModel)]="timeMode" style="width: auto; cursor: pointer; font-weight: 600;">
+          <option value="DEPARTURE">Indulás</option>
+          <option value="ARRIVAL">Érkezés</option>
+        </select>
+
+        <input type="date" class="form-control form-control-sm border-0 bg-white shadow-sm px-1" [(ngModel)]="selectedDate" style="cursor: pointer;">
+        
+        <input type="time" class="form-control form-control-sm border-0 bg-white shadow-sm px-1" [(ngModel)]="selectedTime" style="cursor: pointer; max-width: 75px;">
+        
+        <button class="btn btn-sm btn-outline-success bg-green shadow-sm fw-bold px-2" (click)="resetToCurrentTime()" title="Vissza a jelenlegi időpontra">
+          🕛
+        </button>
+
+      </div>
+    </div>
+
     <button type="button" class="btn btn-primary w-100 shadow-sm py-2 mb-3" (click)="searchButtonClick()">
       Tervezés
     </button>
@@ -235,11 +254,42 @@
               <input type="text" class="form-control" placeholder="Keress egy megállót..." [(ngModel)]="stopSearchQuery" (input)="onStopSearchInput()" autocomplete="off">
             </div>
             @if (stopSearchResults.length > 0) {
-              <ul class="list-group position-absolute w-100 autocomplete-dropdown shadow" style="z-index: 1050;">
+              <ul class="list-group position-absolute w-100 autocomplete-dropdown shadow" style="z-index: 1050; max-height: 250px; overflow-y: auto;">
                 @for (stop of stopSearchResults; track stop.id) {
-                  <li class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" (click)="selectAndSaveStop(stop)">
-                    {{ stop.name }}
-                    <span class="badge bg-primary rounded-pill">+</span>
+                  <li class="list-group-item list-group-item-action d-flex flex-column py-2" 
+                      style="cursor: pointer;" (click)="selectAndSaveStop(stop)">
+                    
+                    <div class="d-flex justify-content-between align-items-center w-100 mb-1">
+                      <span class="fw-bold text-truncate" style="max-width: 85%;">{{ stop.name }}</span>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center w-100 mt-1">
+                      
+                      <div class="d-flex flex-wrap gap-1" style="max-width: 80%;">
+                        @if (stop.desc) {
+                          <small class="text-muted d-block w-100 mb-1" style="font-size: 0.7rem;">{{ stop.desc }}</small>
+                        }
+                        
+                        @if (stop.routes && stop.routes.length > 0) {
+                          @for (r of stop.routes; track r.shortName) {
+                            <span class="badge border" 
+                                  [style.background-color]="r.color ? '#' + r.color : '#6c757d'" 
+                                  [style.color]="r.textColor ? '#' + r.textColor : '#ffffff'"
+                                  style="font-size: 0.65rem;">
+                              {{ r.shortName }}
+                            </span>
+                          }
+                        } @else {
+                          <small class="text-muted" style="font-size: 0.7rem;">{{ stop.lat | number:'1.4-4' }}, {{ stop.lon | number:'1.4-4' }}</small>
+                        }
+                      </div>
+                      
+                      @if (stop.wheelchairBoarding === 1 || stop.wheelchairBoarding === 'POSSIBLE' || stop.wheelchairBoarding === 'ACCESSIBLE') {
+                        <span title="Akadálymentes" style="font-size: 0.85rem;">♿</span>
+                      } @else if (stop.wheelchairBoarding === 2 || stop.wheelchairBoarding === 'NOT_POSSIBLE' || stop.wheelchairBoarding === 'NOT_ACCESSIBLE') {
+                        <span title="Nem akadálymentes" class="text-danger" style="font-size: 0.75rem;">❌♿</span>
+                      }
+                      
+                    </div>
                   </li>
                 }
               </ul>
@@ -265,8 +315,14 @@
                     <small class="text-muted" style="font-size: 0.8em;">{{ item.displayPath || item.displaypath || item.address }}</small> 
                   </div>
                   <div class="d-flex gap-2 text-nowrap">
-                    <button class="btn btn-sm btn-primary">Kiválaszt</button>
-                    <button class="btn btn-sm btn-outline-danger" (click)="deleteFavorite(item.id, $event)">❌</button>
+                    @if (activeModal === 'routes') {
+                      <button class="btn btn-sm btn-primary" (click)="selectItemFromModal(item)">Betöltés</button>
+                    } 
+                    @else {
+                      <button class="btn btn-sm btn-success" (click)="setFavoriteAs(item, 'start')">Start</button>
+                      <button class="btn btn-sm btn-primary" (click)="setFavoriteAs(item, 'finish')">Cél</button>
+                    }
+                    <button class="btn btn-sm btn-outline-danger" (click)="deleteFavorite(item.id, $event)" title="Törlés">❌</button>
                   </div>
                 </li>
               }

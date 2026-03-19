@@ -60,10 +60,18 @@ export class SidebarComponent implements OnDestroy {
   Math = Math;
   private realTimeSub!: Subscription;
 
+  timeMode: 'DEPARTURE' | 'ARRIVAL' = 'DEPARTURE';
+  selectedDate: string = '';
+  selectedTime: string = '';
+
   ngOnInit() {
+    const now = new Date();
+    this.selectedDate = now.toISOString().split('T')[0];
+    this.selectedTime = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+
     this.authSubscription = this.authService.userId$.subscribe(id => {
-      this.currentUserId = id;
-      this.isUserLoggedIn = !!id;
+    this.currentUserId = id;
+    this.isUserLoggedIn = !!id;
 
       if (this.currentUserId) {
         this.loadUserFavoritesForDropdown();
@@ -77,7 +85,7 @@ export class SidebarComponent implements OnDestroy {
       distinctUntilChanged(),
       switchMap((query) => {
         if (!query.trim()) return of([]);
-        return this.sideBarMapService.searchStops(query); 
+        return this.otpService.searchStopsOTP(query);
       })
   ).subscribe((results) => {
     this.stopSearchResults = results;
@@ -335,7 +343,8 @@ export class SidebarComponent implements OnDestroy {
     const fromData = parseLocationData(startRaw);
     const toData = parseLocationData(endRaw);
 
-    this.otpService.planJourney(fromData, toData).subscribe({
+    const isArrival = this.timeMode === 'ARRIVAL';
+    this.otpService.planJourney(fromData, toData, this.selectedDate, this.selectedTime, isArrival).subscribe({
       next: (itineraries) => {
         console.log(itineraries, "Útvonalak")
         this.foundItineraries = itineraries;
@@ -347,6 +356,13 @@ export class SidebarComponent implements OnDestroy {
     });
   }
 
+  resetToCurrentTime() {
+    const now = new Date();
+    this.selectedDate = now.toISOString().split('T')[0];
+    this.selectedTime = now.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+    this.timeMode = 'DEPARTURE';
+  }
+  
   onRouteSelected(selectedItinerary: any) {
     this.routeFound.emit(selectedItinerary);
   }
@@ -535,6 +551,20 @@ export class SidebarComponent implements OnDestroy {
     if (this.realTimeSub) {
       this.realTimeSub.unsubscribe();
     }
+  }
+
+  setFavoriteAs(item: any, field: 'start' | 'finish') {
+    const coords = `${item.latitude},${item.longitude}`; 
+    
+    if (field === 'start') {
+      this.startLocation = item.name; 
+      this.locations.set("start", coords);     
+    } else {
+      this.destination = item.name;
+      this.locations.set("finish", coords);
+    }
+
+    this.closeModal();
   }
 
   replanFromLeg(leg: any, event: Event) {
