@@ -388,8 +388,8 @@
     "Order": 0,
     "Parameters": [
       {
-        "Name": "loginData",
-        "Type": "Routey_Backend.Models.User",
+        "Name": "dto",
+        "Type": "Routey_Backend.Logic.DTO.LoginDto",
         "IsRequired": true
       }
     ],

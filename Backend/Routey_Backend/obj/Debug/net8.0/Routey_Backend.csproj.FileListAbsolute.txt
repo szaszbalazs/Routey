@@ -180,3 +180,5 @@ E:\Digitális oktatás\.Óbudai Egyetem\Szakdoga\Projekt\Backend\Routey_Backend\
 E:\Digitális oktatás\.Óbudai Egyetem\Szakdoga\Projekt\Backend\Routey_Backend\bin\Debug\net8.0\Npgsql.Json.NET.dll
 E:\Digitális oktatás\.Óbudai Egyetem\Szakdoga\Projekt\Backend\Routey_Backend\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
 E:\Digitális oktatás\.Óbudai Egyetem\Szakdoga\Projekt\Backend\Routey_Backend\bin\Debug\net8.0\BCrypt.Net-Next.dll
+E:\Digitális oktatás\.Óbudai Egyetem\Szakdoga\Projekt\Backend\Routey_Backend\bin\Debug\net8.0\JWT.dll
+E:\Digitális oktatás\.Óbudai Egyetem\Szakdoga\Projekt\Backend\Routey_Backend\bin\Debug\net8.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll

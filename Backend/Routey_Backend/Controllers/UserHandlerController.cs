@@ -1,18 +1,27 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.IdentityModel.Tokens;
+using Routey_Backend.Logic.DTO;
 using Routey_Backend.Logic.Interfaces;
 using Routey_Backend.Models;
+using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
+using System.Text;
 
 namespace Routey_Backend.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize]
     public class UserHandlerController : ControllerBase
     {
         private readonly IUserHandlingLogic _userHandlingLogic;
+        private readonly IConfiguration _config;
 
-        public UserHandlerController(IUserHandlingLogic logic)
+        public UserHandlerController(IUserHandlingLogic logic, IConfiguration config)
         {
             _userHandlingLogic = logic;
+            _config = config;
         }
 
         [HttpGet("GetUser")]
@@ -43,6 +52,7 @@ namespace Routey_Backend.Controllers
         }
 
         [HttpPost("CreateUser")]
+        [AllowAnonymous]
         public async Task<IActionResult> CreateUser([FromBody] User user)
         {
             if (user == null) return BadRequest("User data is missing.");
@@ -82,22 +92,51 @@ namespace Routey_Backend.Controllers
         }
 
         [HttpPost("Login")]
-        public async Task<IActionResult> Login([FromBody] User loginData)
+        [AllowAnonymous]
+        public async Task<IActionResult> Login([FromBody] LoginDto dto)
         {
-            if (loginData == null || string.IsNullOrEmpty(loginData.Email) || string.IsNullOrEmpty(loginData.passwordHash))
-                return BadRequest("Missing login credentials.");
-
             try
             {
-                var user = await _userHandlingLogic.LoginAsync(loginData.Email, loginData.passwordHash);
 
-                return Ok(user);
+                var user = await _userHandlingLogic.LoginAsync(dto.Email, dto.Password);
+                
+
+                var tokenHandler = new JwtSecurityTokenHandler();
+                var key = Encoding.UTF8.GetBytes(_config["Jwt:Key"]);
+
+                var claims = new List<Claim>
+                {
+                    new Claim(JwtRegisteredClaimNames.Sub, user.Id),
+                    new Claim(JwtRegisteredClaimNames.Email, user.Email),
+                    new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
+                };
+
+                var tokenDescriptor = new SecurityTokenDescriptor
+                {
+                    Subject = new ClaimsIdentity(claims),
+                    Expires = DateTime.UtcNow.AddHours(2),
+                    Issuer = _config["Jwt:Issuer"],
+                    Audience = _config["Jwt:Audience"],
+                    SigningCredentials = new SigningCredentials(new SymmetricSecurityKey(key), SecurityAlgorithms.HmacSha256Signature)
+                };
+
+                var token = tokenHandler.CreateToken(tokenDescriptor);
+                var jwtString = tokenHandler.WriteToken(token);
+
+                return Ok(new
+                {
+                    Token = jwtString,
+                    Id = user.Id,
+                    Email = user.Email,
+                    UserName = user.UserName,
+                    Message = "Sikeres bejelentkezés!"
+                });
             }
             catch (Exception ex)
             {
                 return Unauthorized(ex.Message);
             }
         }
-
     }
+    
 }

@@ -38,23 +38,26 @@ export class AuthWidgetComponent {
     if (this.isLoginMode) {
       const loginPayload = {
         email: userData.email,
-        passwordHash: userData.passwordHash
+        password: userData.passwordHash 
       };
 
       this.http.post('https://localhost:44362/api/UserHandler/Login', loginPayload)
         .subscribe({
           next: (response: any) => {
+            localStorage.setItem('jwt_token', response.token);
+
             this.isLoggedIn = true;
-            this.loggedInEmail = response.email;
+            this.loggedInEmail = response.email; 
             this.authForm.reset();
-            console.log("Logged in as:" + response.email);
-            this.authService.setLoginStatus(true, response.id);
+            
+            console.log("Logged in as: " + response.email);
+            this.authService.setLoginStatus(true, response.id); 
           },
           error: (err) => {
             if (err.status === 401) {
-              alert('Login failed: Invalid email or password.');
+              alert('Hibás email vagy jelszó.');
             } else {
-              alert('Error during login: ' + err.message);
+              alert('Hiba a bejelentkezés során: ' + err.message);
             }
             console.error(err);
           }
@@ -64,15 +67,17 @@ export class AuthWidgetComponent {
       this.http.post('https://localhost:44362/api/UserHandler/CreateUser', userData, { responseType: 'text' })
         .subscribe({
           next: (response) => {
-            alert('Registration successful!');
+            alert('Sikeres regisztráció! Most már bejelentkezhetsz.');
             this.toggleMode();
           },
-          error: (err) => alert('Error: ' + err.message)
+          error: (err) => alert('Hiba: ' + err.message)
         });
     }
-}
+  }
 
   logout() {
+    localStorage.removeItem('jwt_token');
+
     this.isLoggedIn = false;
     this.loggedInEmail = '';
     this.isLoginMode = true;

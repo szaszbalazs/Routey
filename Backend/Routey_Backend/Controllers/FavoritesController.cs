@@ -1,10 +1,12 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Routey_Backend.Logic.DTO;
 using Routey_Backend.Logic.Interfaces;
 
 namespace Routey_Backend.Controllers
 {
     [ApiController]
+    [Authorize]
     [Route("api/Routey/[controller]")]
     public class FavoritesController : ControllerBase
     {

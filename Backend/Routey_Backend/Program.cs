@@ -5,6 +5,9 @@ using Routey_Backend.Logic.Parsers;
 using Routey_Backend.Repository;
 using System;
 using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
+using System.Text;
 
 
 namespace Routey_Backend
@@ -50,6 +53,22 @@ namespace Routey_Backend
             builder.Services.AddHttpClient<IMapHandlerLogic, MapHandlerLogic>();
             builder.Services.AddMemoryCache();
 
+            builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+            .AddJwtBearer(options =>
+            {
+                options.TokenValidationParameters = new TokenValidationParameters
+                {
+                    ValidateIssuer = true,
+                    ValidateAudience = true,
+                    ValidateLifetime = true,
+                    ValidateIssuerSigningKey = true,
+                    ValidIssuer = builder.Configuration["Jwt:Issuer"],
+                    ValidAudience = builder.Configuration["Jwt:Audience"],
+                    IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"]))
+                };
+            });
+
+            builder.Services.AddAuthorization();
             var app = builder.Build();
 
             if (app.Environment.IsDevelopment())
@@ -57,11 +76,10 @@ namespace Routey_Backend
                 app.UseSwagger();
                 app.UseSwaggerUI();
             }
-
             app.UseRouting();
             app.UseCors("AllowAll");
+            app.UseAuthentication();
             app.UseAuthorization();
-
             app.MapControllers();
 
             app.Run();
