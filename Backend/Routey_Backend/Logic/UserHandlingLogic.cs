@@ -2,6 +2,7 @@
 using Routey_Backend.Logic.Interfaces;
 using Routey_Backend.Models;
 using Routey_Backend.Repository;
+using BCrypt.Net;
 
 namespace Routey_Backend.Logic
 {
@@ -40,19 +41,21 @@ namespace Routey_Backend.Logic
 
         public async Task CreateUserAsync(User user)
         {
-            if (user == null)
-                throw new Exception("User data is missing.");
+            if (user == null || string.IsNullOrEmpty(user.passwordHash))
+                throw new Exception("User data or password is missing.");
 
             bool userExists = await _context.Users.AnyAsync(u => u.UserName == user.UserName || u.Email == user.Email);
             if (userExists)
                 throw new Exception("Username or Email already exists!");
+
+            string hashedPassword = BCrypt.Net.BCrypt.HashPassword(user.passwordHash);
 
             var tempUser = new User
             {
                 Id = Guid.NewGuid().ToString(),
                 Email = user.Email,
                 UserName = user.UserName,
-                passwordHash = user.passwordHash
+                passwordHash = hashedPassword
             };
 
             _context.Users.Add(tempUser);
@@ -94,11 +97,18 @@ namespace Routey_Backend.Logic
                 throw new Exception("Email and password are required.");
 
             var user = await _context.Users
-                .FirstOrDefaultAsync(u => u.Email == email && u.passwordHash == password);
+                .FirstOrDefaultAsync(u => u.Email == email);
 
-            if (user != null)
+            if (user == null)
             {
-                return user; 
+                throw new Exception("Invalid email or password!");
+            }
+
+            bool isPasswordValid = BCrypt.Net.BCrypt.Verify(password, user.passwordHash);
+
+            if (isPasswordValid)
+            {
+                return user;
             }
             else
             {

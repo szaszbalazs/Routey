@@ -1,11 +1,12 @@
 {
   "version": 2,
-  "dgSpecHash": "GlwWx0oLQ34=",
+  "dgSpecHash": "EzrJ3ndcrw0=",
   "success": true,
   "projectFilePath": "E:\\Digitális oktatás\\.Óbudai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Routey_Backend.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\baala\\.nuget\\packages\\azure.core\\1.38.0\\azure.core.1.38.0.nupkg.sha512",
     "C:\\Users\\baala\\.nuget\\packages\\azure.identity\\1.11.4\\azure.identity.1.11.4.nupkg.sha512",
+    "C:\\Users\\baala\\.nuget\\packages\\bcrypt.net-next\\4.1.0\\bcrypt.net-next.4.1.0.nupkg.sha512",
     "C:\\Users\\baala\\.nuget\\packages\\csvhelper\\33.0.1\\csvhelper.33.0.1.nupkg.sha512",
     "C:\\Users\\baala\\.nuget\\packages\\google.protobuf\\3.31.0\\google.protobuf.3.31.0.nupkg.sha512",
     "C:\\Users\\baala\\.nuget\\packages\\google.protobuf.tools\\3.31.0\\google.protobuf.tools.3.31.0.nupkg.sha512",

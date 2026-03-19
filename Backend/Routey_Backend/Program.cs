@@ -47,8 +47,8 @@ namespace Routey_Backend
             builder.Services.AddScoped<ILogic, RouteyLogic>();
             builder.Services.AddScoped<IFavoritesLogic, FavoritesLogic>();
             builder.Services.AddScoped<IUserHandlingLogic, UserHandlingLogic>();
-
             builder.Services.AddHttpClient<IMapHandlerLogic, MapHandlerLogic>();
+            builder.Services.AddMemoryCache();
 
             var app = builder.Build();
 

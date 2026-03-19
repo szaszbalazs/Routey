@@ -1,4 +1,5 @@
 ﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Caching.Memory;
 using Routey_Backend.Logic.DTO;
 using Routey_Backend.Logic.Interfaces;
 using Routey_Backend.Models;
@@ -9,17 +10,31 @@ namespace Routey_Backend.Logic
     public class FavoritesLogic : IFavoritesLogic
     {
         private readonly RouteyDB _context;
+        private readonly IMemoryCache _cache;
 
-        public FavoritesLogic(RouteyDB context)
+        public FavoritesLogic(RouteyDB context, IMemoryCache cache)
         {
             _context = context;
+            _cache = cache;
         }
 
         public async Task<List<FavoriteLocation>> GetLocationsAsync(string userId)
         {
-            return await _context.FavoriteLocations
-                .Where(f => f.UserId == userId)
-                .ToListAsync();
+            string cacheKey = $"FavLocations_{userId}";
+
+            if (!_cache.TryGetValue(cacheKey, out List<FavoriteLocation>? favorites))
+            {
+                favorites = await _context.FavoriteLocations
+                    .Where(f => f.UserId == userId)
+                    .ToListAsync();
+
+                var cacheOptions = new MemoryCacheEntryOptions()
+                    .SetAbsoluteExpiration(TimeSpan.FromMinutes(10));
+
+                _cache.Set(cacheKey, favorites, cacheOptions);
+            }
+
+            return favorites!;
         }
 
         public async Task<FavoriteLocation> AddLocationAsync(string userId, AddFavLocationDto dto)
@@ -34,6 +49,8 @@ namespace Routey_Backend.Logic
 
             _context.FavoriteLocations.Add(newLocation);
             await _context.SaveChangesAsync();
+            _cache.Remove($"FavLocations_{userId}");
+
             return newLocation;
         }
 
@@ -46,13 +63,29 @@ namespace Routey_Backend.Logic
 
             _context.FavoriteLocations.Remove(location);
             await _context.SaveChangesAsync();
+
+            _cache.Remove($"FavLocations_{userId}");
+
             return true;
         }
+
         public async Task<List<FavoriteStop>> GetStopsAsync(string userId)
         {
-            return await _context.FavoriteStops
-                .Where(f => f.UserId == userId)
-                .ToListAsync();
+            string cacheKey = $"FavStops_{userId}";
+
+            if (!_cache.TryGetValue(cacheKey, out List<FavoriteStop>? favorites))
+            {
+                favorites = await _context.FavoriteStops
+                    .Where(f => f.UserId == userId)
+                    .ToListAsync();
+
+                var cacheOptions = new MemoryCacheEntryOptions()
+                    .SetAbsoluteExpiration(TimeSpan.FromMinutes(10));
+
+                _cache.Set(cacheKey, favorites, cacheOptions);
+            }
+
+            return favorites!;
         }
 
         public async Task<FavoriteStop> AddStopsAsync(string userId, AddFavStopDto dto)
@@ -68,6 +101,9 @@ namespace Routey_Backend.Logic
 
             _context.FavoriteStops.Add(newStop);
             await _context.SaveChangesAsync();
+
+            _cache.Remove($"FavStops_{userId}");
+
             return newStop;
         }
 
@@ -80,13 +116,29 @@ namespace Routey_Backend.Logic
 
             _context.FavoriteStops.Remove(stop);
             await _context.SaveChangesAsync();
+
+            _cache.Remove($"FavStops_{userId}");
+
             return true;
         }
+
         public async Task<List<FavoriteRoute>> GetRoutesAsync(string userId)
         {
-            return await _context.FavoriteRoutes
-                .Where(f => f.UserId == userId)
-                .ToListAsync();
+            string cacheKey = $"FavRoutes_{userId}";
+
+            if (!_cache.TryGetValue(cacheKey, out List<FavoriteRoute>? favorites))
+            {
+                favorites = await _context.FavoriteRoutes
+                    .Where(f => f.UserId == userId)
+                    .ToListAsync();
+
+                var cacheOptions = new MemoryCacheEntryOptions()
+                    .SetAbsoluteExpiration(TimeSpan.FromMinutes(10));
+
+                _cache.Set(cacheKey, favorites, cacheOptions);
+            }
+
+            return favorites!;
         }
 
         public async Task<FavoriteRoute> AddRoutesAsync(string userId, AddFavRouteDto dto)
@@ -107,6 +159,9 @@ namespace Routey_Backend.Logic
 
             _context.FavoriteRoutes.Add(newRoute);
             await _context.SaveChangesAsync();
+
+            _cache.Remove($"FavRoutes_{userId}");
+
             return newRoute;
         }
 
@@ -119,6 +174,9 @@ namespace Routey_Backend.Logic
 
             _context.FavoriteRoutes.Remove(route);
             await _context.SaveChangesAsync();
+
+            _cache.Remove($"FavRoutes_{userId}");
+
             return true;
         }
     }
