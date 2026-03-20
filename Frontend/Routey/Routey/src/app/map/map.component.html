@@ -1,18 +1,27 @@
 <div class="map-container">
-    <div id="map"></div>
-    
-    <div class="map-controls">
-        <button class="edit-btn" (click)="toggleEditMode()" [class.active]="isEditMode">
-            {{ isEditMode ? 'Mégsem' : 'Útzár bejelentése' }}
-        </button>
-        
-        <div class="help-text" *ngIf="isEditMode">
-            Kattints az útvonalra! (Max 5 pont) <br>
-            Kijelölve: {{ closurePoints.length }} / 5
-            
-            <button class="submit-btn" *ngIf="closurePoints.length >= 2" (click)="submitClosure()">
-                Mentés és Beküldés
-            </button>
-        </div>
+  <div id="map"></div>
+
+  <div class="map-floating-controls">
+    <div class="help-text-bubble shadow-lg mb-2" *ngIf="isEditMode">
+      <span class="fw-bold d-block text-primary">Kattints az útvonalra! (Max 5 pont)</span>
+      <span class="small text-muted">Kijelölve: {{ closurePoints.length }} / 5</span>
+      <button
+        class="btn btn-sm btn-success w-100 mt-2 fw-bold"
+        *ngIf="closurePoints.length >= 2"
+        (click)="submitClosure()"
+      >
+        Mentés
+      </button>
     </div>
+  </div>
+
+  <div class="map-floating-btn">
+    <button
+      class="btn fw-bold shadow-lg rounded-pill px-4 py-2"
+      [ngClass]="isEditMode ? 'btn-secondary' : 'btn-danger'"
+      (click)="toggleEditMode()"
+    >
+      {{ isEditMode ? "✖ Mégsem" : "🚧 Útzár bejelentése" }}
+    </button>
+  </div>
 </div>

@@ -1,12 +1,13 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, map, catchError, of, switchMap } from 'rxjs';
+import { environment } from '../environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class OtpService {
-  private readonly OTP_GRAPHQL_URL = 'http://localhost:8081/otp/gtfs/v1';
+  private readonly OTP_GRAPHQL_URL = `${environment.otpUrl}`;
 
   constructor(private http: HttpClient) {}
 

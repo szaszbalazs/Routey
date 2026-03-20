@@ -1,12 +1,13 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { environment } from '../environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class FavoritesService {
-  private baseUrl = 'https://localhost:44362/api/Routey/Favorites';
+  private baseUrl = `${environment.backendUrl}Favorites`;
 
   constructor(private http: HttpClient) { }
 

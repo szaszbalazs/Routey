@@ -1,21 +1,16 @@
-<div class="container-fluid vh-100 overflow-hidden">
+<div class="container-fluid vh-100 overflow-x: hidden; overflow-y: auto;">
   <div class="row h-100">
-    
-  <div class="col-2 p-0 h-100">
-    <app-sidebar 
-      (routeFound)="onSidebarRouteSelected($event)"
-      (gpsLocationUpdated)="onGpsLocationUpdated($event)">
-    </app-sidebar>
-  </div>  
-      
-    <div class="col-10 p-0 h-100 position-relative">
+    <div class="col-2 p-0 h-100 sidebar-col">
+      <app-sidebar 
+        (routeFound)="onSidebarRouteSelected($event)"
+        (gpsLocationUpdated)="onGpsLocationUpdated($event)">
+      </app-sidebar>
+    </div>  
+    <div class="col-10 p-0 h-100 position-relative map-col">
       <app-auth-widget></app-auth-widget>
-      
       @if (showMap) {
         <app-map [routeToDraw]="selectedRouteForMap"></app-map>
       }
-      
     </div>
-    
   </div>
 </div>

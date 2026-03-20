@@ -19,13 +19,13 @@ const iconDefault = L.icon({
   shadowSize: [41, 41]
 });
 L.Marker.prototype.options.icon = iconDefault;
-//
-import * as F from 'leaflet-control-geocoder'
+
 import { ShapePoint } from '../map/types/types';
 import rawShapes from '../test_data/58_test_shape.json'
 import * as polyline from '@mapbox/polyline';
 import { Subscription } from 'rxjs';
 import { SideBarMapServiceService } from '../Services/side-bar-map-service.service';
+import { environment } from '../environment';
 
 @Component({
   selector: 'app-map',
@@ -224,9 +224,12 @@ export class MapComponent implements OnInit, OnDestroy {
   configmap() {
     this.map = L.map('map', {
       center: [47.50711395177493, 19.045675895149003],
-      zoom: 14
+      zoom: 14,
+      zoomControl: false
     });
 
+    L.control.zoom({ position: 'bottomright' }).addTo(this.map);
+    
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
       maxZoom: 19,
       attribution: 'OpenStreetMap'
@@ -236,7 +239,6 @@ export class MapComponent implements OnInit, OnDestroy {
       attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> | Adatok: <a href="https://opendata.bkk.hu/">BKK</a>, <a href="https://portal.opentopography.org/">OpenTopography</a> | Motor: <a href="https://www.opentripplanner.org/">OTP</a>'
     }).addTo(this.map);
 
-    F.geocoder().addTo(this.map);
 
     this.map.on('click', async (e: any) => {
       const { lat, lng } = e.latlng;
@@ -330,7 +332,7 @@ export class MapComponent implements OnInit, OnDestroy {
         longitude: lon
       };
 
-      this.http.post(`https://localhost:44362/api/Routey/Favorites/${this.currentUserId}/locations`, payload)
+      this.http.post(`${environment.backendUrl}Favorites/${this.currentUserId}/locations`, payload)
         .subscribe({
           next: () => {
             alert('Helyszín sikeresen elmentve a kedvencek közé!');

@@ -3,6 +3,7 @@ import { latLng } from 'leaflet';
 import { BehaviorSubject, Observable, of, Subject } from 'rxjs';
 import { GeocodeResult, ReverseGeocodeResult } from '../map/types/types';
 import { HttpClient } from '@angular/common/http';
+import { environment } from '../environment';
 
 @Injectable({
   providedIn: 'root'
@@ -11,7 +12,7 @@ import { HttpClient } from '@angular/common/http';
 
 export class SideBarMapServiceService {
   public instanceId = Math.random();
-  private backendUrl = 'https://localhost:44362/api/map/closures';
+  private backendUrl = `${environment.backendUrl}map/closures`;
   private routeToDrawSource = new BehaviorSubject<any>(null); 
   routeToDraw$ = this.routeToDrawSource.asObservable();
   public favoritesUpdated = new Subject<void>();
@@ -138,7 +139,7 @@ export class SideBarMapServiceService {
     }
   }
   searchStops(query: string): Observable<any[]> {
-    return this.http.get<any[]>(`https://localhost:44362/api/Routey/Stops/search?query=${query}`);
+    return this.http.get<any[]>(`${environment.backendUrl}Stops/search?query=${query}`);
   }
 }
 

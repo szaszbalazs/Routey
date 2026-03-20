@@ -3,6 +3,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 import { ReactiveFormsModule } from '@angular/forms'; 
 import { AuthenticatedButtonsService } from '../Services/authenticated-buttons.service';
+import { environment } from '../environment';
 
 @Component({
   selector: 'app-auth-widget',
@@ -16,7 +17,10 @@ export class AuthWidgetComponent {
   isLoginMode = true;
 
   isLoggedIn = false;
-  loggedInEmail = '';
+  loggedInUser = '';
+  isAuthOpen: boolean = false;
+
+
 
   constructor(private fb: FormBuilder, private http: HttpClient, private authService: AuthenticatedButtonsService) {
     this.authForm = this.fb.group({
@@ -41,13 +45,13 @@ export class AuthWidgetComponent {
         password: userData.passwordHash 
       };
 
-      this.http.post('https://localhost:44362/api/UserHandler/Login', loginPayload)
+      this.http.post(`${environment.backendUrl}UserHandler/Login`, loginPayload)
         .subscribe({
           next: (response: any) => {
             localStorage.setItem('jwt_token', response.token);
 
             this.isLoggedIn = true;
-            this.loggedInEmail = response.email; 
+            this.loggedInUser = response.userName;
             this.authForm.reset();
             
             console.log("Logged in as: " + response.email);
@@ -64,7 +68,7 @@ export class AuthWidgetComponent {
         });
         
     } else {
-      this.http.post('https://localhost:44362/api/UserHandler/CreateUser', userData, { responseType: 'text' })
+      this.http.post(`${environment.backendUrl}UserHandler/CreateUser`, userData, { responseType: 'text' })
         .subscribe({
           next: (response) => {
             alert('Sikeres regisztráció! Most már bejelentkezhetsz.');
@@ -75,11 +79,15 @@ export class AuthWidgetComponent {
     }
   }
 
+  toggleAuth() {
+    this.isAuthOpen = !this.isAuthOpen;
+  }
+
   logout() {
     localStorage.removeItem('jwt_token');
 
     this.isLoggedIn = false;
-    this.loggedInEmail = '';
+    this.loggedInUser = '';
     this.isLoginMode = true;
     this.authService.setLoginStatus(false, null);
   }

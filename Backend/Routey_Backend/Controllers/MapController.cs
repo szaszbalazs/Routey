@@ -4,7 +4,7 @@ using Routey_Backend.Logic.Interfaces;
 
 namespace Routey_Backend.Controllers
 {
-    [Route("api/[controller]")]
+    [Route("api/Routey/[controller]")]
     [ApiController]
     public class MapController : ControllerBase
     {

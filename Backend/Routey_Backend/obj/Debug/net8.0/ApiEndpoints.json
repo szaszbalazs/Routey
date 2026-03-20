@@ -1,21 +1,5 @@
 [
   {
-    "ContainingType": "Routey_Backend.Controllers.MapController",
-    "Method": "SubmitClosures",
-    "RelativePath": "api/Map/closures",
-    "HttpMethod": "POST",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [
-      {
-        "Name": "points",
-        "Type": "System.Collections.Generic.List\u00601[[Routey_Backend.Logic.DTO.ClosurePointDTO, Routey_Backend, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
-        "IsRequired": true
-      }
-    ],
-    "ReturnTypes": []
-  },
-  {
     "ContainingType": "Routey_Backend.Controllers.FavoritesController",
     "Method": "GetLocations",
     "RelativePath": "api/Routey/Favorites/{userId}/locations",
@@ -190,9 +174,25 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "Routey_Backend.Controllers.MapController",
+    "Method": "SubmitClosures",
+    "RelativePath": "api/Routey/Map/closures",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "points",
+        "Type": "System.Collections.Generic.List\u00601[[Routey_Backend.Logic.DTO.ClosurePointDTO, Routey_Backend, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "Routey_Backend.Controllers.RouteyController",
     "Method": "GetShapesByStopId",
-    "RelativePath": "api/Routey/GetShapesByStopId",
+    "RelativePath": "api/Routey/Routey/GetShapesByStopId",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
@@ -218,7 +218,7 @@
   {
     "ContainingType": "Routey_Backend.Controllers.RouteyController",
     "Method": "GetShapesByTripID",
-    "RelativePath": "api/Routey/GetShapesByTripID",
+    "RelativePath": "api/Routey/Routey/GetShapesByTripID",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
@@ -234,7 +234,7 @@
   {
     "ContainingType": "Routey_Backend.Controllers.RouteyController",
     "Method": "GetTripsByTimeAtStop",
-    "RelativePath": "api/Routey/GetTripsByTimeAtStop",
+    "RelativePath": "api/Routey/Routey/GetTripsByTimeAtStop",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
@@ -260,7 +260,7 @@
   {
     "ContainingType": "Routey_Backend.Controllers.RouteyController",
     "Method": "GetNearestStop",
-    "RelativePath": "api/Routey/NearestStop",
+    "RelativePath": "api/Routey/Routey/NearestStop",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
@@ -276,11 +276,27 @@
   {
     "ContainingType": "Routey_Backend.Controllers.RouteyController",
     "Method": "GetRoutes",
-    "RelativePath": "api/Routey/Routes",
+    "RelativePath": "api/Routey/Routey/Routes",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
     "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Routey_Backend.Controllers.RouteyController",
+    "Method": "GetStopsByVehicle",
+    "RelativePath": "api/Routey/Routey/StopsByVehicle",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "vehicle",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
     "ReturnTypes": []
   },
   {
@@ -300,25 +316,9 @@
     "ReturnTypes": []
   },
   {
-    "ContainingType": "Routey_Backend.Controllers.RouteyController",
-    "Method": "GetStopsByVehicle",
-    "RelativePath": "api/Routey/StopsByVehicle",
-    "HttpMethod": "GET",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [
-      {
-        "Name": "vehicle",
-        "Type": "System.String",
-        "IsRequired": false
-      }
-    ],
-    "ReturnTypes": []
-  },
-  {
     "ContainingType": "Routey_Backend.Controllers.UserHandlerController",
     "Method": "CreateUser",
-    "RelativePath": "api/UserHandler/CreateUser",
+    "RelativePath": "api/Routey/UserHandler/CreateUser",
     "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
@@ -334,7 +334,7 @@
   {
     "ContainingType": "Routey_Backend.Controllers.UserHandlerController",
     "Method": "DeleteUser",
-    "RelativePath": "api/UserHandler/DeleteUser",
+    "RelativePath": "api/Routey/UserHandler/DeleteUser",
     "HttpMethod": "DELETE",
     "IsController": true,
     "Order": 0,
@@ -350,7 +350,7 @@
   {
     "ContainingType": "Routey_Backend.Controllers.UserHandlerController",
     "Method": "GetUser",
-    "RelativePath": "api/UserHandler/GetUser",
+    "RelativePath": "api/Routey/UserHandler/GetUser",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
@@ -366,7 +366,7 @@
   {
     "ContainingType": "Routey_Backend.Controllers.UserHandlerController",
     "Method": "GetUserByUserName",
-    "RelativePath": "api/UserHandler/GetUserByUserName",
+    "RelativePath": "api/Routey/UserHandler/GetUserByUserName",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
@@ -382,7 +382,7 @@
   {
     "ContainingType": "Routey_Backend.Controllers.UserHandlerController",
     "Method": "Login",
-    "RelativePath": "api/UserHandler/Login",
+    "RelativePath": "api/Routey/UserHandler/Login",
     "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
@@ -398,7 +398,7 @@
   {
     "ContainingType": "Routey_Backend.Controllers.UserHandlerController",
     "Method": "UpdateUser",
-    "RelativePath": "api/UserHandler/UpdateUser",
+    "RelativePath": "api/Routey/UserHandler/UpdateUser",
     "HttpMethod": "PUT",
     "IsController": true,
     "Order": 0,

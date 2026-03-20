@@ -92,4 +92,32 @@ export class RouteListComponent {
   formatTime(timestamp: number): string {
     return new Date(timestamp).toLocaleTimeString('hu-HU', { hour: '2-digit', minute: '2-digit' });
   }
+  
+  getModeName(mode: string): string {
+    switch (mode?.toUpperCase()) {
+      case 'WALK': return 'Séta';
+      case 'BUS': return 'Busz';
+      case 'TRAM': return 'Villamos';
+      case 'SUBWAY': return 'Metró';
+      case 'TROLLEYBUS': return 'Troli';
+      case 'RAIL': return 'Vonat';
+      case 'FERRY': return 'Hajó';
+      case 'BICYCLE': return 'Bicikli';
+      default: return mode || 'Ismeretlen';
+    }
+  }
+
+  getModeIcon(mode: string): string {
+    switch (mode?.toUpperCase()) {
+      case 'WALK': return '🚶';
+      case 'BUS': return '🚌';
+      case 'TRAM': return '🚋';
+      case 'SUBWAY': return '🚇';
+      case 'TROLLEYBUS': return '🚎';
+      case 'RAIL': return '🚆';
+      case 'FERRY': return '⛴️';
+      case 'BICYCLE': return '🚲';
+      default: return '📍';
+    }
+  }
 }

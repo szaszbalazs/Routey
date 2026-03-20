@@ -2,7 +2,7 @@ import { Component, OnDestroy, Output, EventEmitter } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { OtpService } from '../Services/otp-service.service';
-import { BackendApi, FutarApi } from '../environment';
+import { BackendApi, environment, FutarApi } from '../environment';
 import { Subject, Subscription, of, interval } from 'rxjs';
 import { debounceTime, distinctUntilChanged, switchMap } from 'rxjs/operators';
 import { RouteListComponent } from '../components/route-list/route-list.component';
@@ -63,6 +63,8 @@ export class SidebarComponent implements OnDestroy {
   timeMode: 'DEPARTURE' | 'ARRIVAL' = 'DEPARTURE';
   selectedDate: string = '';
   selectedTime: string = '';
+  
+  isSidebarOpen: boolean = false;
 
   ngOnInit() {
     const now = new Date();
@@ -110,7 +112,44 @@ export class SidebarComponent implements OnDestroy {
       this.suggestions = results; 
     });
   }
+
+
+  toggleSidebar() {
+    this.isSidebarOpen = !this.isSidebarOpen;
+    
+    setTimeout(() => {
+      window.dispatchEvent(new Event('resize'));
+    }, 300);
+  }
   
+  getModeName(mode: string): string {
+    switch (mode?.toUpperCase()) {
+      case 'WALK': return 'Séta';
+      case 'BUS': return 'Busz';
+      case 'TRAM': return 'Villamos';
+      case 'SUBWAY': return 'Metró';
+      case 'TROLLEYBUS': return 'Troli';
+      case 'RAIL': return 'Vonat';
+      case 'FERRY': return 'Hajó';
+      case 'BICYCLE': return 'Bicikli';
+      default: return mode || 'Ismeretlen';
+    }
+  }
+
+  getModeIcon(mode: string): string {
+    switch (mode?.toUpperCase()) {
+      case 'WALK': return '🚶';
+      case 'BUS': return '🚌';
+      case 'TRAM': return '🚋';
+      case 'SUBWAY': return '🚇';
+      case 'TROLLEYBUS': return '🚎';
+      case 'RAIL': return '🚆';
+      case 'FERRY': return '⛴️';
+      case 'BICYCLE': return '🚲';
+      default: return '📍';
+    }
+  }
+
   swapLocations() {
     const tempName = this.startLocation;
     this.startLocation = this.destination;
@@ -149,7 +188,7 @@ export class SidebarComponent implements OnDestroy {
   }
   
   loadUserFavoritesForDropdown() {
-    this.http.get<any[]>(`https://localhost:44362/api/Routey/Favorites/${this.currentUserId}/locations`)
+    this.http.get<any[]>(`${environment.backendUrl}Favorites/${this.currentUserId}/locations`)
       .subscribe({
         next: (res) => {
           console.log("KEDVENC HELYEK BETÖLTVE:", res);
@@ -159,7 +198,7 @@ export class SidebarComponent implements OnDestroy {
         error: (err) => console.error("Hiba a helyek lekérésekor:", err)
       });
       
-    this.http.get<any[]>(`https://localhost:44362/api/Routey/Favorites/${this.currentUserId}/stops`)
+    this.http.get<any[]>(`${environment.backendUrl}Favorites/${this.currentUserId}/stops`)
       .subscribe({
         next: (res) => {
           console.log("KEDVENC MEGÁLLÓK BETÖLTVE:", res);
@@ -187,7 +226,7 @@ export class SidebarComponent implements OnDestroy {
         longitude: stop.lon
       };
 
-      this.http.post(`https://localhost:44362/api/Routey/Favorites/${this.currentUserId}/stops`, payload)
+      this.http.post(`${environment.backendUrl}Favorites/${this.currentUserId}/stops`, payload)
         .subscribe({
           next: () => {
             alert('Megálló sikeresen elmentve!');
@@ -239,7 +278,7 @@ export class SidebarComponent implements OnDestroy {
     if (this.currentUserId) {
       this.isLoadingFavorites = true;
       
-      this.http.get<any[]>(`https://localhost:44362/api/Routey/Favorites/${this.currentUserId}/${type}`)
+      this.http.get<any[]>(`${environment.backendUrl}Favorites/${this.currentUserId}/${type}`)
         .subscribe({
           next: (data) => {
             this.favoriteData = data;
@@ -377,12 +416,14 @@ export class SidebarComponent implements OnDestroy {
   stopJourney() {
     this.activeJourney = null;
     this.stopGpsTracking();
+    /* 
     this.startLocation = '';
     this.destination = '';
     this.locations.set('start', '');
     this.locations.set('finish', '');
     this.foundItineraries = [];
     this.routeFound.emit(null); 
+    */
     this.stopRealTimeUpdates();
   }
 
@@ -476,7 +517,7 @@ export class SidebarComponent implements OnDestroy {
 
     if (!confirm('Biztosan törölni szeretnéd ezt a kedvencet?')) return;
 
-    const deleteUrl = `https://localhost:44362/api/Routey/Favorites/${this.currentUserId}/${this.activeModal}/${itemId}`;
+    const deleteUrl = `${environment.backendUrl}Favorites/${this.currentUserId}/${this.activeModal}/${itemId}`;
 
     this.http.delete(deleteUrl,{ responseType: 'text' }).subscribe({
       next: () => {

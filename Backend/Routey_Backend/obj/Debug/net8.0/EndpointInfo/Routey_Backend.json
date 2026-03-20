@@ -282,7 +282,7 @@
         }
       }
     },
-    "/api/Map/closures": {
+    "/api/Routey/Map/closures": {
       "post": {
         "tags": [
           "Map"
@@ -322,7 +322,7 @@
         }
       }
     },
-    "/api/Routey/Routes": {
+    "/api/Routey/Routey/Routes": {
       "get": {
         "tags": [
           "Routey"
@@ -334,7 +334,7 @@
         }
       }
     },
-    "/api/Routey/NearestStop": {
+    "/api/Routey/Routey/NearestStop": {
       "get": {
         "tags": [
           "Routey"
@@ -358,7 +358,7 @@
         }
       }
     },
-    "/api/Routey/StopsByVehicle": {
+    "/api/Routey/Routey/StopsByVehicle": {
       "get": {
         "tags": [
           "Routey"
@@ -379,7 +379,7 @@
         }
       }
     },
-    "/api/Routey/GetShapesByStopId": {
+    "/api/Routey/Routey/GetShapesByStopId": {
       "get": {
         "tags": [
           "Routey"
@@ -416,7 +416,7 @@
         }
       }
     },
-    "/api/Routey/GetShapesByTripID": {
+    "/api/Routey/Routey/GetShapesByTripID": {
       "get": {
         "tags": [
           "Routey"
@@ -437,7 +437,7 @@
         }
       }
     },
-    "/api/Routey/GetTripsByTimeAtStop": {
+    "/api/Routey/Routey/GetTripsByTimeAtStop": {
       "get": {
         "tags": [
           "Routey"
@@ -495,7 +495,7 @@
         }
       }
     },
-    "/api/UserHandler/GetUser": {
+    "/api/Routey/UserHandler/GetUser": {
       "get": {
         "tags": [
           "UserHandler"
@@ -516,7 +516,7 @@
         }
       }
     },
-    "/api/UserHandler/GetUserByUserName": {
+    "/api/Routey/UserHandler/GetUserByUserName": {
       "get": {
         "tags": [
           "UserHandler"
@@ -537,7 +537,7 @@
         }
       }
     },
-    "/api/UserHandler/CreateUser": {
+    "/api/Routey/UserHandler/CreateUser": {
       "post": {
         "tags": [
           "UserHandler"
@@ -568,7 +568,7 @@
         }
       }
     },
-    "/api/UserHandler/DeleteUser": {
+    "/api/Routey/UserHandler/DeleteUser": {
       "delete": {
         "tags": [
           "UserHandler"
@@ -589,7 +589,7 @@
         }
       }
     },
-    "/api/UserHandler/UpdateUser": {
+    "/api/Routey/UserHandler/UpdateUser": {
       "put": {
         "tags": [
           "UserHandler"
@@ -620,7 +620,7 @@
         }
       }
     },
-    "/api/UserHandler/Login": {
+    "/api/Routey/UserHandler/Login": {
       "post": {
         "tags": [
           "UserHandler"

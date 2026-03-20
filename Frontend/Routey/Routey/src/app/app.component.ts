@@ -14,12 +14,14 @@ import { AuthWidgetComponent } from './auth-widget/auth-widget.component';
 export class AppComponent implements OnInit {
   selectedRouteForMap: any = null;
   showMap: boolean = false;
+  title: string = 'Routey';
 
   constructor(@Inject(PLATFORM_ID) private platformId: Object) {
     console.log("Adatok forrása: BKK Zrt., CC BY 4.0" + " https://opendata.bkk.hu/data-sources")
     console.log("Router:" + " https://www.opentripplanner.org")
     console.log("Leaflet:" + " https://leafletjs.com/")
     console.log("Topográfiai adatok:" + " https://portal.opentopography.org")
+    
   }
 
   ngOnInit() {
