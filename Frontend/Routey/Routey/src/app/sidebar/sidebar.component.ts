@@ -97,6 +97,23 @@ export class SidebarComponent implements OnDestroy {
         this.loadUserFavoritesForDropdown();
       }
     });
+
+    this.sideBarMapService.setRoutePoint$.subscribe(point => {
+      const coords = `${point.lat},${point.lng}`;
+      
+      const exactName = point.name; 
+      
+      if (point.type === 'start') {
+        this.startLocation = exactName;
+        this.locations.set("start", coords);
+      } else {
+        this.destination = exactName;
+        this.locations.set("finish", coords);
+      }
+      if (window.innerWidth <= 768 && !this.isSidebarOpen) {
+        this.toggleSidebar();
+      }
+    });
   }
 
   constructor(private sideBarMapService: SideBarMapServiceService, private otpService: OtpService, private authService: AuthenticatedButtonsService, private http: HttpClient) {

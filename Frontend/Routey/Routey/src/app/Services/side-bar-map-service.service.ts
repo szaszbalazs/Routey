@@ -23,6 +23,13 @@ export class SideBarMapServiceService {
   private focusLegSource = new Subject<any>();
   focusLeg$ = this.focusLegSource.asObservable();
 
+  private setRoutePointSource = new Subject<{type: 'start' | 'finish', lat: number, lng: number, name: string}>();
+  setRoutePoint$ = this.setRoutePointSource.asObservable();
+
+  setRoutePointFromMap(type: 'start' | 'finish', lat: number, lng: number, name: string) {
+    this.setRoutePointSource.next({ type, lat, lng, name });
+  }
+
   updateGpsLocation(coords: {lat: number, lng: number} | null) {
     this.gpsLocationSource.next(coords);
   }

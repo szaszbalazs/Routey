@@ -282,38 +282,63 @@ export class MapComponent implements OnInit, OnDestroy {
       try {
         const data = await this.sideBarMapService.reverseGeocoding(lat, lng);
         const locationString = data.display_name;
+        
         let popupHtml = `
-          <div style="text-align: center; min-width: 150px;">
-            <p style="margin-bottom: 8px; font-weight: bold;">${locationString}</p>
+          <div style="text-align: center; min-width: 180px;">
+            <p style="margin-bottom: 12px; font-weight: bold; border-bottom: 1px solid #ccc; padding-bottom: 8px;">${locationString}</p>
+            
+            <div style="display: flex; gap: 5px; margin-bottom: 8px;">
+              <button id="set-start-btn" style="flex: 1; padding: 6px; background-color: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;" data-lat="${lat}" data-lon="${lng}" data-name="${locationString}">
+                🏁 Start
+              </button>
+              <button id="set-finish-btn" style="flex: 1; padding: 6px; background-color: #0d6efd; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;" data-lat="${lat}" data-lon="${lng}" data-name="${locationString}">
+                📍 Cél
+              </button>
+            </div>
         `;
+
         if (this.currentUserId) {
           popupHtml += `
-            <button id="save-location-btn" 
-                    style="width: 100%; padding: 4px 8px; background-color: #ffc107; color: black; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;"
-                    data-lat="${lat}" 
-                    data-lon="${lng}" 
-                    data-name="${locationString}">
+            <button id="save-location-btn" style="width: 100%; padding: 6px; background-color: #ffc107; color: black; border: none; border-radius: 4px; cursor: pointer; font-weight: bold;" data-lat="${lat}" data-lon="${lng}" data-name="${locationString}">
               ⭐ Kedvencekhez adás
             </button>
           `;
         } else {
-          popupHtml += `<small style="color: gray;">Jelentkezz be a mentéshez!</small>`;
+          popupHtml += `<small style="color: gray; display: block; margin-top: 5px;">Jelentkezz be a mentéshez!</small>`;
         }
+        
         popupHtml += `</div>`;
+        
         this.currentMarker.setPopupContent(popupHtml);
+        
         setTimeout(() => {
-          const saveBtn = document.getElementById('save-location-btn');
-          if (saveBtn) {
-            saveBtn.addEventListener('click', (event) => {
-              const btn = event.currentTarget as HTMLElement;
-              const bLat = parseFloat(btn.getAttribute('data-lat') || '0');
-              const bLon = parseFloat(btn.getAttribute('data-lon') || '0');
-              const bName = btn.getAttribute('data-name') || 'Ismeretlen hely';
-              
-              this.saveFavoriteLocation(bLat, bLon, bName);
-            });
-          }
+          const bindBtn = (id: string, action: (lat: number, lon: number, name: string) => void) => {
+            const btn = document.getElementById(id);
+            if (btn) {
+              btn.addEventListener('click', (event) => {
+                const target = event.currentTarget as HTMLElement;
+                const bLat = parseFloat(target.getAttribute('data-lat') || '0');
+                const bLon = parseFloat(target.getAttribute('data-lon') || '0');
+                const bName = target.getAttribute('data-name') || 'Ismeretlen hely';
+                action(bLat, bLon, bName);
+              });
+            }
+          };
+
+          bindBtn('save-location-btn', (l, lon, n) => this.saveFavoriteLocation(l, lon, n));
+          
+          bindBtn('set-start-btn', (l, lon, n) => {
+            this.sideBarMapService.setRoutePointFromMap('start', l, lon, n);
+            this.map.closePopup();
+          });
+          
+          bindBtn('set-finish-btn', (l, lon, n) => {
+            this.sideBarMapService.setRoutePointFromMap('finish', l, lon, n);
+            this.map.closePopup();
+          });
+          
         }, 100);
+
       } catch (error) {
         this.currentMarker.setPopupContent("Address not found");
       }
