@@ -25,5 +25,10 @@ namespace Routey_Backend.Models
         public ICollection<FavoriteLocation>? FavoriteLocations { get; set; }
         public ICollection<FavoriteStop>? FavoriteStops { get; set; }
         public ICollection<FavoriteRoute>? FavoriteRoutes { get; set; }
+
+        public int? MaxWalkDistance { get; set; } = 1000;
+        public double? WalkSpeed { get; set; } = 1.33;
+        public int? MaxTransfers { get; set; } = 3;
+        public bool? WheelChair { get; set; } = true;
     }
 }

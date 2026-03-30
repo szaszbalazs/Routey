@@ -1,8 +1,9 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using BCrypt.Net;
+using Microsoft.EntityFrameworkCore;
+using Routey_Backend.Logic.DTO;
 using Routey_Backend.Logic.Interfaces;
 using Routey_Backend.Models;
 using Routey_Backend.Repository;
-using BCrypt.Net;
 
 namespace Routey_Backend.Logic
 {
@@ -114,6 +115,25 @@ namespace Routey_Backend.Logic
             {
                 throw new Exception("Invalid email or password!");
             }
+        }
+
+        public async Task<bool> UpdateUserPreferencesAsync(string userId, UserPreferencesDTO preferences)
+        {
+            var user = await _context.Users.FirstOrDefaultAsync(u => u.Id == userId);
+
+            if (user == null)
+            {
+                return false;
+            }
+
+            user.MaxWalkDistance = preferences.MaxWalkDistance ?? user.MaxWalkDistance;
+            user.WalkSpeed = preferences.WalkSpeed ?? user.WalkSpeed;
+            user.MaxTransfers = preferences.MaxTransfers ?? user.MaxTransfers;
+            user.WheelChair = preferences.WheelChair ?? user.WheelChair;
+
+            await _context.SaveChangesAsync();
+
+            return true;
         }
     }
 }

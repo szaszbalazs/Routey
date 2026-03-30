@@ -33,6 +33,38 @@ namespace Routey_Backend.Controllers
                 return StatusCode(500, new { message = "Hiba történt a feldolgozás során.", details = ex.Message });
             }
         }
+
+
+        [HttpGet("getClosures")]
+        public async Task<IActionResult> GetClosures()
+        {
+            try
+            {
+                var closures = await _mapHandlerLogic.GetClosuresAsync();
+                return Ok(closures);
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { message = "Hiba történt a lekérdezés során.", details = ex.Message });
+            }
+        }
+
+        [HttpDelete("deleteClosure/{wayId}")]
+        public async Task<IActionResult> DeleteClosure(long wayId)
+        {
+            try
+            {
+                bool success = await _mapHandlerLogic.DeleteClosureAsync(wayId);
+                if (success)
+                    return Ok(new { message = "Sikeres törlés!" });
+                else
+                    return NotFound(new { message = "Nem található a megadott wayId-vel zárás." });
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { message = "Hiba történt a törlés során.", details = ex.Message });
+            }
+        }
     }
 }
 

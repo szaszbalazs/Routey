@@ -137,6 +137,26 @@ namespace Routey_Backend.Controllers
                 return Unauthorized(ex.Message);
             }
         }
+
+        [HttpPut("{userId}/preferences")]
+        public async Task<IActionResult> UpdatePreferences(string userId, [FromBody] UserPreferencesDTO preferences)
+        {
+            try
+            {
+                var success = await _userHandlingLogic.UpdateUserPreferencesAsync(userId, preferences);
+
+                if (!success)
+                {
+                    return NotFound(new { message = "Felhasználó nem található." });
+                }
+
+                return Ok(new { message = "Beállítások sikeresen mentve!" });
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { message = "Hiba történt a mentés során.", error = ex.Message });
+            }
+        }
     }
     
 }

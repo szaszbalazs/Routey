@@ -12,6 +12,16 @@ namespace Routey_Backend.Logic.DTO
     {
         [JsonPropertyName("elements")]
         public List<OverpassElement> Elements { get; set; } = new();
+
+    }
+
+    public class OverpassGeometry
+    {
+        [JsonPropertyName("lat")]
+        public double Lat { get; set; }
+
+        [JsonPropertyName("lon")]
+        public double Lon { get; set; }
     }
 
     public class OverpassElement
@@ -21,5 +31,14 @@ namespace Routey_Backend.Logic.DTO
 
         [JsonPropertyName("tags")]
         public Dictionary<string, string> Tags { get; set; } = new();
+
+        [JsonPropertyName("geometry")]
+        public List<OverpassGeometry> Geometry { get; set; }
+    }
+
+    public class ClosedWayDTO
+    {
+        public long WayId { get; set; }
+        public List<ClosurePointDTO> Coordinates { get; set; } = new();
     }
 }

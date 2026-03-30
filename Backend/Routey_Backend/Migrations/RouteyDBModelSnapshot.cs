@@ -405,9 +405,21 @@ namespace Routey_Backend.Migrations
                         .HasColumnType("text")
                         .HasColumnName("Email");
 
+                    b.Property<int?>("MaxTransfers")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("MaxWalkDistance")
+                        .HasColumnType("integer");
+
                     b.Property<string>("UserName")
                         .HasColumnType("text")
                         .HasColumnName("UserName");
+
+                    b.Property<double?>("WalkSpeed")
+                        .HasColumnType("double precision");
+
+                    b.Property<bool?>("WheelChair")
+                        .HasColumnType("boolean");
 
                     b.Property<string>("passwordHash")
                         .HasColumnType("text")

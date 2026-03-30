@@ -13,6 +13,9 @@ namespace Routey_Backend.Logic
         private readonly Task _fileWriterTask;
         private readonly CancellationTokenSource _cts;
 
+        private readonly SemaphoreSlim _fileLock = new SemaphoreSlim(1, 1);
+        private readonly string _fileName = "closures.txt";
+
         public MapHandlerLogic(HttpClient httpClient)
         {
             _httpClient = httpClient;
@@ -76,7 +79,6 @@ namespace Routey_Backend.Logic
 
         private async Task ProcessFileWritingAsync(CancellationToken cancellationToken)
         {
-            const string fileName = "closures.txt";
             var buffer = new List<string>();
 
             try
@@ -87,7 +89,15 @@ namespace Routey_Backend.Logic
 
                     if (buffer.Count >= 10 || !_closureIdChannel.Reader.TryPeek(out _))
                     {
-                        await File.AppendAllLinesAsync(fileName, buffer, cancellationToken);
+                        await _fileLock.WaitAsync(cancellationToken);
+                        try
+                        {
+                            await File.AppendAllLinesAsync(_fileName, buffer, cancellationToken);
+                        }
+                        finally
+                        {
+                            _fileLock.Release();
+                        }
                         buffer.Clear();
                     }
                 }
@@ -96,9 +106,95 @@ namespace Routey_Backend.Logic
             {
                 if (buffer.Any())
                 {
-                    File.AppendAllLines(fileName, buffer);
+                    _fileLock.Wait();
+                    try { File.AppendAllLines(_fileName, buffer); }
+                    finally { _fileLock.Release(); }
                 }
             }
+        }
+
+        public async Task<List<ClosedWayDTO>> GetClosuresAsync()
+        {
+            var result = new List<ClosedWayDTO>();
+
+            if (!File.Exists(_fileName)) return result;
+
+            List<string> lines;
+
+            await _fileLock.WaitAsync();
+            try
+            {
+                lines = (await File.ReadAllLinesAsync(_fileName)).Where(l => !string.IsNullOrWhiteSpace(l)).Distinct().ToList();
+            }
+            finally
+            {
+                _fileLock.Release();
+            }
+
+            if (!lines.Any()) return result;
+
+            var queryBuilder = new StringBuilder();
+            queryBuilder.AppendLine("[out:json][timeout:25];");
+            queryBuilder.AppendLine("(");
+
+            foreach (var id in lines)
+            {
+                queryBuilder.AppendLine($"  way({id});");
+            }
+
+            queryBuilder.AppendLine(");");
+            queryBuilder.AppendLine("out geom;");
+
+            var requestContent = new StringContent("data=" + Uri.EscapeDataString(queryBuilder.ToString()), Encoding.UTF8, "application/x-www-form-urlencoded");
+            var response = await _httpClient.PostAsync("https://overpass-api.de/api/interpreter", requestContent);
+            response.EnsureSuccessStatusCode();
+
+            var jsonString = await response.Content.ReadAsStringAsync();
+
+            var overpassData = JsonSerializer.Deserialize<OverpassResponse>(jsonString, new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+
+            if (overpassData?.Elements != null)
+            {
+                foreach (var element in overpassData.Elements)
+                {
+                    if (element.Geometry != null)
+                    {
+                        result.Add(new ClosedWayDTO
+                        {
+                            WayId = element.Id,
+                            Coordinates = element.Geometry.Select(g => new ClosurePointDTO { Lat = g.Lat, Lng = g.Lon }).ToList()
+                        });
+                    }
+                }
+            }
+
+            return result;
+        }
+
+        public async Task<bool> DeleteClosureAsync(long wayId)
+        {
+            if (!File.Exists(_fileName)) return false;
+
+            bool wasRemoved = false;
+
+            await _fileLock.WaitAsync();
+            try
+            {
+                var lines = (await File.ReadAllLinesAsync(_fileName)).ToList();
+
+                wasRemoved = lines.RemoveAll(l => l.Trim() == wayId.ToString()) > 0;
+
+                if (wasRemoved)
+                {
+                    await File.WriteAllLinesAsync(_fileName, lines);
+                }
+            }
+            finally
+            {
+                _fileLock.Release();
+            }
+
+            return wasRemoved;
         }
 
         public void Dispose()

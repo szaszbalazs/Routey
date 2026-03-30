@@ -29,6 +29,12 @@
         public double ToLon { get; set; }
         public string ToName { get; set; }
 
-
+    }
+    public class UserPreferencesDTO
+    {
+        public int? MaxWalkDistance { get; set; }
+        public double? WalkSpeed { get; set; }
+        public int? MaxTransfers { get; set; }
+        public bool? WheelChair { get; set; }
     }
 }

@@ -3,7 +3,7 @@ import os
 from pathlib import Path
 
 GTFS_URL = "https://go.bkk.hu/api/static/v1/public-gtfs/budapest_gtfs.zip"
-TARGET_DIR = "E:\\Digitális oktatás\\.Óbudai Egyetem\\Szakdoga\\Projekt\\Backend\\OTP\\"
+TARGET_DIR = "E:\\Digitális_oktatas\\Obudai_Egyetem\\Szakdoga\\Projekt\\Backend\\OTP\\"
 FILE_NAME = "budapest_gtfs.zip"
 
 def download_and_save_gtfs(url: str, target_path: str):

@@ -322,6 +322,41 @@
         }
       }
     },
+    "/api/Routey/Map/getClosures": {
+      "get": {
+        "tags": [
+          "Map"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Routey/Map/deleteClosure/{wayId}": {
+      "delete": {
+        "tags": [
+          "Map"
+        ],
+        "parameters": [
+          {
+            "name": "wayId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/api/Routey/Routey/Routes": {
       "get": {
         "tags": [
@@ -650,6 +685,47 @@
           }
         }
       }
+    },
+    "/api/Routey/UserHandler/{userId}/preferences": {
+      "put": {
+        "tags": [
+          "UserHandler"
+        ],
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserPreferencesDTO"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserPreferencesDTO"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserPreferencesDTO"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -922,6 +998,50 @@
             "items": {
               "$ref": "#/components/schemas/FavoriteRoute"
             },
+            "nullable": true
+          },
+          "maxWalkDistance": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "walkSpeed": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "maxTransfers": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "wheelChair": {
+            "type": "boolean",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "UserPreferencesDTO": {
+        "type": "object",
+        "properties": {
+          "maxWalkDistance": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "walkSpeed": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "maxTransfers": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "wheelChair": {
+            "type": "boolean",
             "nullable": true
           }
         },

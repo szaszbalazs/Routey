@@ -2,7 +2,7 @@ import requests
 from pathlib import Path
 
 OSM_URL = "https://download.bbbike.org/osm/bbbike/Budapest/Budapest.osm.pbf"
-SAVE_PATH = Path("E:\\Digitális oktatás\\.Óbudai Egyetem\\Szakdoga\\Projekt\\Backend\\OTP\\budapest.osm.pbf")
+SAVE_PATH = Path("E:\\Digitalis_oktatas\\Obudai_Egyetem\\Szakdoga\\Projekt\\Backend\\OTP\\budapest.osm.pbf")
 
 def download_osm_pbf(url: str, output_path: Path):
     output_path.parent.mkdir(parents=True, exist_ok=True)

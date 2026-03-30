@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "3j500qe276Q=",
+  "dgSpecHash": "9Vp0vF71/hA=",
   "success": true,
-  "projectFilePath": "E:\\Digitális oktatás\\.Óbudai Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Routey_Backend.csproj",
+  "projectFilePath": "E:\\Digitalis_oktatas\\Obudai_Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Routey_Backend.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\baala\\.nuget\\packages\\azure.core\\1.38.0\\azure.core.1.38.0.nupkg.sha512",
     "C:\\Users\\baala\\.nuget\\packages\\azure.identity\\1.11.4\\azure.identity.1.11.4.nupkg.sha512",

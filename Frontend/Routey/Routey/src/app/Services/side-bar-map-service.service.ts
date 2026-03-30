@@ -26,6 +26,14 @@ export class SideBarMapServiceService {
   private setRoutePointSource = new Subject<{type: 'start' | 'finish', lat: number, lng: number, name: string}>();
   setRoutePoint$ = this.setRoutePointSource.asObservable();
 
+  getClosures(): Observable<any[]> {
+    return this.http.get<any[]>(`${environment.backendUrl}Map/getClosures`);
+  }
+
+  deleteClosure(wayId: number): Observable<any> {
+    return this.http.delete(`${environment.backendUrl}Map/deleteClosure/${wayId}`);
+  }
+
   setRoutePointFromMap(type: 'start' | 'finish', lat: number, lng: number, name: string) {
     this.setRoutePointSource.next({ type, lat, lng, name });
   }

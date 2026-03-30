@@ -53,6 +53,8 @@ export class MapComponent implements OnInit, OnDestroy {
   currentUserId: string | null = null;
   myLocationMarker: L.Marker | null = null;
 
+  existingClosuresLayer!: L.FeatureGroup;
+
   @Input() set routeToDraw(itinerary: any) {
     if (!itinerary) return;
     
@@ -75,6 +77,7 @@ export class MapComponent implements OnInit, OnDestroy {
     if (isPlatformBrowser(this.platformId)) {
       this.configmap();
       this.routeLayerGroup = L.featureGroup().addTo(this.map);
+      this.existingClosuresLayer = L.featureGroup().addTo(this.map);
       
       if (this._pendingItinerary) {
         this.drawItinerary(this._pendingItinerary);
@@ -178,7 +181,51 @@ export class MapComponent implements OnInit, OnDestroy {
     this.isEditMode = !this.isEditMode;
     if (!this.isEditMode) {
       this.clearClosureSelection();
+      this.existingClosuresLayer.clearLayers();
+    } else {
+      this.loadExistingClosures();
     }
+  }
+
+  loadExistingClosures() {
+    this.sideBarMapService.getClosures().subscribe({
+      next: (closures) => {
+        this.drawExistingClosures(closures);
+      },
+      error: (err) => console.error("Hiba a lezárások betöltésekor", err)
+    });
+  }
+
+  drawExistingClosures(closures: any[]) {
+    this.existingClosuresLayer.clearLayers();
+    
+    closures.forEach(closure => {
+      // 1. Koordináták átalakítása Leaflet formátumba
+      const coords = closure.coordinates.map((c: any) => [c.lat, c.lng] as [number, number]);
+      
+      // 2. Piros, szaggatott vonal létrehozása
+      const poly = L.polyline(coords, { 
+        color: 'red', 
+        weight: 6, 
+        dashArray: '10, 10'
+      });
+
+      poly.on('click', (e: any) => {
+        L.DomEvent.stopPropagation(e);
+        
+        if (confirm('Biztosan törölni szeretnéd ezt az útzárat?')) {
+          this.sideBarMapService.deleteClosure(closure.wayId).subscribe({
+            next: () => {
+              alert('Lezárás sikeresen törölve! A térkép frissül.');
+              this.existingClosuresLayer.removeLayer(poly); // Azonnal levesszük a térképről
+            },
+            error: (err) => alert('Hiba a törlés során!')
+          });
+        }
+      });
+
+      this.existingClosuresLayer.addLayer(poly);
+    });
   }
 
   onRouteClick(e: any) {

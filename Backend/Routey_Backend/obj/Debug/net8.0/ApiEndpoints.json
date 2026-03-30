@@ -190,6 +190,32 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "Routey_Backend.Controllers.MapController",
+    "Method": "DeleteClosure",
+    "RelativePath": "api/Routey/Map/deleteClosure/{wayId}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "wayId",
+        "Type": "System.Int64",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Routey_Backend.Controllers.MapController",
+    "Method": "GetClosures",
+    "RelativePath": "api/Routey/Map/getClosures",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "Routey_Backend.Controllers.RouteyController",
     "Method": "GetShapesByStopId",
     "RelativePath": "api/Routey/Routey/GetShapesByStopId",
@@ -311,6 +337,27 @@
         "Name": "query",
         "Type": "System.String",
         "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Routey_Backend.Controllers.UserHandlerController",
+    "Method": "UpdatePreferences",
+    "RelativePath": "api/Routey/UserHandler/{userId}/preferences",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "userId",
+        "Type": "System.String",
+        "IsRequired": true
+      },
+      {
+        "Name": "preferences",
+        "Type": "Routey_Backend.Logic.DTO.UserPreferencesDTO",
+        "IsRequired": true
       }
     ],
     "ReturnTypes": []

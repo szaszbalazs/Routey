@@ -1,4 +1,5 @@
-﻿using Routey_Backend.Models;
+﻿using Routey_Backend.Logic.DTO;
+using Routey_Backend.Models;
 
 namespace Routey_Backend.Logic.Interfaces
 {
@@ -11,5 +12,6 @@ namespace Routey_Backend.Logic.Interfaces
         Task UpdateUserAsync(User user);
 
         Task<User> GetUserByUserName(string userName);
+        Task<bool> UpdateUserPreferencesAsync(string userId, UserPreferencesDTO preferences);
     }
 }
