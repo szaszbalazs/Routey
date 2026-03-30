@@ -296,6 +296,26 @@
         </button>
 
         <h4 class="fw-bold text-primary mb-3">Útvonal részletei</h4>
+        <h4 class="fw-bold text-primary mb-3">Útvonal részletei</h4>
+
+        @if (missedConnectionAlert) {
+          <div class="alert alert-danger shadow-sm border-danger p-3 mb-3 rounded-3 position-relative overflow-hidden">
+            <div class="d-flex align-items-center mb-2">
+              <span class="fs-4 me-2">🚨</span>
+              <strong class="text-danger">Vigyázz!</strong>
+            </div>
+            <p class="small fw-bold mb-3">{{ missedConnectionAlert }}</p>
+            <button class="btn btn-danger btn-sm w-100 fw-bold shadow-sm" (click)="replanDueToDelay()">
+              🔄 Újratervezés a jelenlegi pozíciómból
+            </button>
+          </div>
+        }
+
+        @if (activeJourney.isFallback) {
+          <div class="alert alert-warning p-2 mb-3 small fw-bold shadow-sm rounded-3">
+            ⚠️ Figyelem: Ez egy kompromisszumos útvonal...
+          </div>
+        }
         @if (activeJourney.isFallback) {
           <div
             class="alert alert-warning p-2 mb-3 small fw-bold shadow-sm rounded-3"
