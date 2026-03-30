@@ -230,21 +230,8 @@
       "DocumentGroups": [
         {
           "DockedWidth": 339,
-          "SelectedChildIndex": 8,
+          "SelectedChildIndex": 1,
           "Children": [
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "20260330070127_AddUserPreferences.cs",
-              "DocumentMoniker": "E:\\Digitalis_oktatas\\Obudai_Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Migrations\\20260330070127_AddUserPreferences.cs",
-              "RelativeDocumentMoniker": "Migrations\\20260330070127_AddUserPreferences.cs",
-              "ToolTip": "E:\\Digitalis_oktatas\\Obudai_Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Migrations\\20260330070127_AddUserPreferences.cs",
-              "RelativeToolTip": "Migrations\\20260330070127_AddUserPreferences.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAsAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-30T07:01:27.713Z",
-              "EditorCaption": ""
-            },
             {
               "$type": "Document",
               "DocumentIndex": 7,
@@ -256,6 +243,32 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-03-30T06:47:27.407Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "UserHandlerController.cs",
+              "DocumentMoniker": "E:\\Digitalis_oktatas\\Obudai_Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Controllers\\UserHandlerController.cs",
+              "RelativeDocumentMoniker": "Controllers\\UserHandlerController.cs",
+              "ToolTip": "E:\\Digitalis_oktatas\\Obudai_Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Controllers\\UserHandlerController.cs",
+              "RelativeToolTip": "Controllers\\UserHandlerController.cs",
+              "ViewState": "AgIAAIAAAAAAAAAAAAAowJUAAABOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-13T10:46:44.842Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "20260330070127_AddUserPreferences.cs",
+              "DocumentMoniker": "E:\\Digitalis_oktatas\\Obudai_Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Migrations\\20260330070127_AddUserPreferences.cs",
+              "RelativeDocumentMoniker": "Migrations\\20260330070127_AddUserPreferences.cs",
+              "ToolTip": "E:\\Digitalis_oktatas\\Obudai_Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Migrations\\20260330070127_AddUserPreferences.cs",
+              "RelativeToolTip": "Migrations\\20260330070127_AddUserPreferences.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAsAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-30T07:01:27.713Z",
               "EditorCaption": ""
             },
             {
@@ -338,19 +351,6 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "UserHandlerController.cs",
-              "DocumentMoniker": "E:\\Digitalis_oktatas\\Obudai_Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Controllers\\UserHandlerController.cs",
-              "RelativeDocumentMoniker": "Controllers\\UserHandlerController.cs",
-              "ToolTip": "E:\\Digitalis_oktatas\\Obudai_Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Controllers\\UserHandlerController.cs",
-              "RelativeToolTip": "Controllers\\UserHandlerController.cs",
-              "ViewState": "AgIAAH0AAAAAAAAAAAAuwIgAAAAwAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-13T10:46:44.842Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
               "DocumentIndex": 2,
               "Title": "IUserHandlingLogic.cs",
               "DocumentMoniker": "E:\\Digitalis_oktatas\\Obudai_Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Logic\\Interfaces\\IUserHandlingLogic.cs",
@@ -368,8 +368,8 @@
               "Title": "UserHandlingLogic.cs",
               "DocumentMoniker": "E:\\Digitalis_oktatas\\Obudai_Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Logic\\UserHandlingLogic.cs",
               "RelativeDocumentMoniker": "Logic\\UserHandlingLogic.cs",
-              "ToolTip": "E:\\Digitalis_oktatas\\Obudai_Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Logic\\UserHandlingLogic.cs*",
-              "RelativeToolTip": "Logic\\UserHandlingLogic.cs*",
+              "ToolTip": "E:\\Digitalis_oktatas\\Obudai_Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Logic\\UserHandlingLogic.cs",
+              "RelativeToolTip": "Logic\\UserHandlingLogic.cs",
               "ViewState": "AgIAAGYAAAAAAAAAAAAowIAAAABTAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-02-27T12:21:09.903Z",
