@@ -1,7 +1,6 @@
 import { Component } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
-import { ReactiveFormsModule } from '@angular/forms'; 
 import { AuthenticatedButtonsService } from '../Services/authenticated-buttons.service';
 import { environment } from '../environment';
 
@@ -14,19 +13,27 @@ import { environment } from '../environment';
 })
 export class AuthWidgetComponent {
   authForm: FormGroup;
+  prefForm: FormGroup; // EZ HIÁNYZOTT: A beállítások formja
+  
   isLoginMode = true;
-
   isLoggedIn = false;
   loggedInUser = '';
+  currentUserId: string | null = null;
   isAuthOpen: boolean = false;
-
-
 
   constructor(private fb: FormBuilder, private http: HttpClient, private authService: AuthenticatedButtonsService) {
     this.authForm = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
       userName: [''], 
       passwordHash: ['', [Validators.required, Validators.minLength(6)]] 
+    });
+
+    // EZ HIÁNYZOTT: A beállítások formjának inicializálása alapértékekkel
+    this.prefForm = this.fb.group({
+      maxWalkDistance: [1000],
+      walkSpeed: [1.33],
+      maxTransfers: [3],
+      wheelChair: [false]
     });
   }
 
@@ -40,37 +47,36 @@ export class AuthWidgetComponent {
     const userData = this.authForm.value;
 
     if (this.isLoginMode) {
-      const loginPayload = {
-        email: userData.email,
-        password: userData.passwordHash 
-      };
+      const loginPayload = { email: userData.email, password: userData.passwordHash };
 
       this.http.post(`${environment.backendUrl}UserHandler/Login`, loginPayload)
         .subscribe({
           next: (response: any) => {
             localStorage.setItem('jwt_token', response.token);
-
             this.isLoggedIn = true;
             this.loggedInUser = response.userName;
-            this.authForm.reset();
+            this.currentUserId = response.id; 
             
-            console.log("Logged in as: " + response.email);
+            // Ha a backend küldi az elmentett beállításokat, itt betöltjük őket
+            this.prefForm.patchValue({
+              maxWalkDistance: response.maxWalkDistance ?? 1000,
+              walkSpeed: response.walkSpeed ?? 1.33,
+              maxTransfers: response.maxTransfers ?? 3,
+              wheelChair: response.wheelChair ?? false
+            });
+
+            this.authForm.reset();
             this.authService.setLoginStatus(true, response.id); 
           },
           error: (err) => {
-            if (err.status === 401) {
-              alert('Hibás email vagy jelszó.');
-            } else {
-              alert('Hiba a bejelentkezés során: ' + err.message);
-            }
-            console.error(err);
+            if (err.status === 401) alert('Hibás email vagy jelszó.');
+            else alert('Hiba a bejelentkezés során: ' + err.message);
           }
         });
-        
     } else {
       this.http.post(`${environment.backendUrl}UserHandler/CreateUser`, userData, { responseType: 'text' })
         .subscribe({
-          next: (response) => {
+          next: () => {
             alert('Sikeres regisztráció! Most már bejelentkezhetsz.');
             this.toggleMode();
           },
@@ -79,15 +85,27 @@ export class AuthWidgetComponent {
     }
   }
 
+  // EZ HIÁNYZOTT: Beállítások mentése metódus
+  savePreferences() {
+    if (!this.currentUserId) return;
+    const prefs = this.prefForm.value;
+
+    this.http.put(`${environment.backendUrl}UserHandler/${this.currentUserId}/preferences`, prefs)
+      .subscribe({
+        next: () => alert('Személyes beállítások sikeresen mentve!'),
+        error: (err) => alert('Hiba történt a mentés során!')
+      });
+  }
+
   toggleAuth() {
     this.isAuthOpen = !this.isAuthOpen;
   }
 
   logout() {
     localStorage.removeItem('jwt_token');
-
     this.isLoggedIn = false;
     this.loggedInUser = '';
+    this.currentUserId = null;
     this.isLoginMode = true;
     this.authService.setLoginStatus(false, null);
   }

@@ -57,7 +57,9 @@
   flex-direction: column;
 }
 
-input {
+input[type="text"],
+input[type="email"],
+input[type="password"] {
   padding: 8px;
   margin-top: 4px;
   border: 1px solid #ccc;
