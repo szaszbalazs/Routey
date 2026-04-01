@@ -51,6 +51,7 @@ namespace Routey_Backend
             builder.Services.AddScoped<IFavoritesLogic, FavoritesLogic>();
             builder.Services.AddScoped<IUserHandlingLogic, UserHandlingLogic>();
             builder.Services.AddHttpClient<IMapHandlerLogic, MapHandlerLogic>();
+            builder.Services.AddHttpClient<IRouteOptimizationLogic, RouteOptimizationLogic>();
             builder.Services.AddMemoryCache();
 
             builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)

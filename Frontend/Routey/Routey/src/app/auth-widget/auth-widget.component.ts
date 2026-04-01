@@ -57,14 +57,14 @@ export class AuthWidgetComponent {
             this.loggedInUser = response.userName;
             this.currentUserId = response.id; 
             
-            // Ha a backend küldi az elmentett beállításokat, itt betöltjük őket
             this.prefForm.patchValue({
               maxWalkDistance: response.maxWalkDistance ?? 1000,
               walkSpeed: response.walkSpeed ?? 1.33,
               maxTransfers: response.maxTransfers ?? 3,
               wheelChair: response.wheelChair ?? false
             });
-
+            const currentPrefs = this.prefForm.value;
+            this.authService.setUserPreferences(currentPrefs);
             this.authForm.reset();
             this.authService.setLoginStatus(true, response.id); 
           },
@@ -85,14 +85,16 @@ export class AuthWidgetComponent {
     }
   }
 
-  // EZ HIÁNYZOTT: Beállítások mentése metódus
   savePreferences() {
     if (!this.currentUserId) return;
     const prefs = this.prefForm.value;
 
     this.http.put(`${environment.backendUrl}UserHandler/${this.currentUserId}/preferences`, prefs)
       .subscribe({
-        next: () => alert('Személyes beállítások sikeresen mentve!'),
+        next: () => {
+          alert('Személyes beállítások sikeresen mentve!');
+          this.authService.setUserPreferences(prefs); 
+        },
         error: (err) => alert('Hiba történt a mentés során!')
       });
   }
@@ -108,5 +110,6 @@ export class AuthWidgetComponent {
     this.currentUserId = null;
     this.isLoginMode = true;
     this.authService.setLoginStatus(false, null);
+    this.authService.setUserPreferences(null);
   }
 }

@@ -5,15 +5,36 @@
     ⚠️ Nem találtunk ideális akadálymentes útvonalat. Ezek kompromisszumos ajánlatok (hosszabb séta / több átszállás)!
   </div>
   
-  <div class="card bg-white border-0 shadow-sm mb-3 rounded-3 overflow-hidden route-card" 
+  <div class="card bg-white shadow-sm mb-3 rounded-3 overflow-hidden route-card border-start border-5" 
        *ngFor="let route of itineraries; let i = index" 
+       [ngClass]="{
+         'border-success': route.matchColor === 'GREEN',
+         'border-warning': route.matchColor === 'YELLOW',
+         'border-danger': route.matchColor === 'RED',
+         'border-light': !route.matchColor
+       }"
        style="cursor: pointer; transition: transform 0.2s;"
        (click)="onSelect(route)">
     
     <div class="card-header bg-light border-bottom p-2 d-flex justify-content-between align-items-center">
-      <div>
+      <div class="d-flex align-items-center flex-wrap gap-2">
         <strong class="text-primary">{{ i + 1 }}. útvonal</strong>
-        <span class="badge bg-secondary ms-2">{{ getDurationInMinutes(route.duration) }} perc</span>
+        <span class="badge bg-secondary">{{ getDurationInMinutes(route.duration) }} perc</span>
+        
+        @if (route.matchColor) {
+          <span class="badge shadow-sm" 
+                [ngClass]="{
+                  'bg-success': route.matchColor === 'GREEN',
+                  'bg-warning text-dark': route.matchColor === 'YELLOW',
+                  'bg-danger': route.matchColor === 'RED'
+                }"
+                [title]="route.matchTooltip"
+                style="cursor: help; font-size: 0.75rem;">
+            @if (route.matchColor === 'GREEN') { Ideális }
+            @if (route.matchColor === 'YELLOW') { Kompromisszum }
+            @if (route.matchColor === 'RED') { Több eltérés }
+          </span>
+        }
       </div>
       
       @if (currentUserId) {

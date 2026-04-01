@@ -129,7 +129,12 @@ namespace Routey_Backend.Controllers
                     Id = user.Id,
                     Email = user.Email,
                     UserName = user.UserName,
-                    Message = "Sikeres bejelentkezés!"
+                    Message = "Sikeres bejelentkezés!",
+
+                    maxWalkDistance = user.MaxWalkDistance,
+                    walkSpeed = user.WalkSpeed,
+                    maxTransfers = user.MaxTransfers,
+                    wheelChair = user.WheelChair
                 });
             }
             catch (Exception ex)

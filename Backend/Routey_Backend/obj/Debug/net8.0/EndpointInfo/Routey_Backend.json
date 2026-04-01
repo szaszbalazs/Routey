@@ -357,6 +357,79 @@
         }
       }
     },
+    "/api/Routey/RoutePlanner/Plan": {
+      "post": {
+        "tags": [
+          "RoutePlanner"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanRequestDTO"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanRequestDTO"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/PlanRequestDTO"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Routey/RoutePlanner/SearchStops": {
+      "get": {
+        "tags": [
+          "RoutePlanner"
+        ],
+        "parameters": [
+          {
+            "name": "query",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Routey/RoutePlanner/TripDelay": {
+      "get": {
+        "tags": [
+          "RoutePlanner"
+        ],
+        "parameters": [
+          {
+            "name": "tripId",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/api/Routey/Routey/Routes": {
       "get": {
         "tags": [
@@ -956,6 +1029,54 @@
           "password": {
             "minLength": 1,
             "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PlanRequestDTO": {
+        "type": "object",
+        "properties": {
+          "fromLat": {
+            "type": "number",
+            "format": "double"
+          },
+          "fromLon": {
+            "type": "number",
+            "format": "double"
+          },
+          "toLat": {
+            "type": "number",
+            "format": "double"
+          },
+          "toLon": {
+            "type": "number",
+            "format": "double"
+          },
+          "date": {
+            "type": "string",
+            "nullable": true
+          },
+          "time": {
+            "type": "string",
+            "nullable": true
+          },
+          "arriveBy": {
+            "type": "boolean"
+          },
+          "walkSpeed": {
+            "type": "number",
+            "format": "double"
+          },
+          "maxWalkDistance": {
+            "type": "number",
+            "format": "double"
+          },
+          "maxTransfers": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "wheelchair": {
+            "type": "boolean"
           }
         },
         "additionalProperties": false

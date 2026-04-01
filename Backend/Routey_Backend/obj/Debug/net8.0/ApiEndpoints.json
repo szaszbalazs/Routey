@@ -216,6 +216,54 @@
     "ReturnTypes": []
   },
   {
+    "ContainingType": "Routey_Backend.Controllers.RoutePlannerController",
+    "Method": "PlanRoute",
+    "RelativePath": "api/Routey/RoutePlanner/Plan",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "Routey_Backend.Logic.DTO.PlanRequestDTO",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Routey_Backend.Controllers.RoutePlannerController",
+    "Method": "SearchStops",
+    "RelativePath": "api/Routey/RoutePlanner/SearchStops",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "query",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Routey_Backend.Controllers.RoutePlannerController",
+    "Method": "GetTripDelay",
+    "RelativePath": "api/Routey/RoutePlanner/TripDelay",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "tripId",
+        "Type": "System.String",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
     "ContainingType": "Routey_Backend.Controllers.RouteyController",
     "Method": "GetShapesByStopId",
     "RelativePath": "api/Routey/Routey/GetShapesByStopId",
