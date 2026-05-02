@@ -3,6 +3,26 @@
   "WorkspaceRootPath": "E:\\Digitalis_oktatas\\Obudai_Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|e:\\digitalis_oktatas\\obudai_egyetem\\szakdoga\\projekt\\backend\\routey_backend\\logic\\routeoptimizationlogic.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|solutionrelative:logic\\routeoptimizationlogic.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|e:\\digitalis_oktatas\\obudai_egyetem\\szakdoga\\projekt\\backend\\routey_backend\\environment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|solutionrelative:environment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|e:\\digitalis_oktatas\\obudai_egyetem\\szakdoga\\projekt\\backend\\routey_backend\\logic\\dto\\planrequestdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|solutionrelative:logic\\dto\\planrequestdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|e:\\digitalis_oktatas\\obudai_egyetem\\szakdoga\\projekt\\backend\\routey_backend\\logic\\dto\\closurepointdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|solutionrelative:logic\\dto\\closurepointdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|e:\\digitalis_oktatas\\obudai_egyetem\\szakdoga\\projekt\\backend\\routey_backend\\logic\\interfaces\\irouteoptimizationlogic.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|solutionrelative:logic\\interfaces\\irouteoptimizationlogic.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|e:\\digitalis_oktatas\\obudai_egyetem\\szakdoga\\projekt\\backend\\routey_backend\\logic\\maphandlerlogic.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|solutionrelative:logic\\maphandlerlogic.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -19,28 +39,8 @@
       "RelativeMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|solutionrelative:logic\\userhandlinglogic.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|e:\\digitalis_oktatas\\obudai_egyetem\\szakdoga\\projekt\\backend\\routey_backend\\logic\\routeoptimizationlogic.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|solutionrelative:logic\\routeoptimizationlogic.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|e:\\digitalis_oktatas\\obudai_egyetem\\szakdoga\\projekt\\backend\\routey_backend\\controllers\\routeplannercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|solutionrelative:controllers\\routeplannercontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|e:\\digitalis_oktatas\\obudai_egyetem\\szakdoga\\projekt\\backend\\routey_backend\\logic\\interfaces\\irouteoptimizationlogic.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|solutionrelative:logic\\interfaces\\irouteoptimizationlogic.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|e:\\digitalis_oktatas\\obudai_egyetem\\szakdoga\\projekt\\backend\\routey_backend\\logic\\dto\\closurepointdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|solutionrelative:logic\\dto\\closurepointdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|e:\\digitalis_oktatas\\obudai_egyetem\\szakdoga\\projekt\\backend\\routey_backend\\logic\\dto\\planrequestdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|solutionrelative:logic\\dto\\planrequestdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|e:\\digitalis_oktatas\\obudai_egyetem\\szakdoga\\projekt\\backend\\routey_backend\\environment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|solutionrelative:environment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A1C8DAED-CE26-4C42-B0FA-54E0BA40D28B}|Routey_Backend.csproj|e:\\digitalis_oktatas\\obudai_egyetem\\szakdoga\\projekt\\backend\\routey_backend\\logic\\interfaces\\imaphandlerlogic.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -246,50 +246,11 @@
       "DocumentGroups": [
         {
           "DockedWidth": 339,
-          "SelectedChildIndex": 5,
+          "SelectedChildIndex": 10,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "RouteOptimizationLogic.cs",
-              "DocumentMoniker": "E:\\Digitalis_oktatas\\Obudai_Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Logic\\RouteOptimizationLogic.cs",
-              "RelativeDocumentMoniker": "Logic\\RouteOptimizationLogic.cs",
-              "ToolTip": "E:\\Digitalis_oktatas\\Obudai_Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Logic\\RouteOptimizationLogic.cs",
-              "RelativeToolTip": "Logic\\RouteOptimizationLogic.cs",
-              "ViewState": "AgIAALQAAAAAAAAAAAAcwNYAAAAMAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-01T09:49:32.645Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "PlanRequestDTO.cs",
-              "DocumentMoniker": "E:\\Digitalis_oktatas\\Obudai_Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Logic\\DTO\\PlanRequestDTO.cs",
-              "RelativeDocumentMoniker": "Logic\\DTO\\PlanRequestDTO.cs",
-              "ToolTip": "E:\\Digitalis_oktatas\\Obudai_Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Logic\\DTO\\PlanRequestDTO.cs",
-              "RelativeToolTip": "Logic\\DTO\\PlanRequestDTO.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAqwAIAAAARAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-01T09:48:43.826Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "IMapHandlerLogic.cs",
-              "DocumentMoniker": "E:\\Digitalis_oktatas\\Obudai_Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Logic\\Interfaces\\IMapHandlerLogic.cs",
-              "RelativeDocumentMoniker": "Logic\\Interfaces\\IMapHandlerLogic.cs",
-              "ToolTip": "E:\\Digitalis_oktatas\\Obudai_Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Logic\\Interfaces\\IMapHandlerLogic.cs",
-              "RelativeToolTip": "Logic\\Interfaces\\IMapHandlerLogic.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-30T06:47:27.407Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 7,
               "Title": "UserHandlerController.cs",
               "DocumentMoniker": "E:\\Digitalis_oktatas\\Obudai_Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Controllers\\UserHandlerController.cs",
               "RelativeDocumentMoniker": "Controllers\\UserHandlerController.cs",
@@ -297,8 +258,7 @@
               "RelativeToolTip": "Controllers\\UserHandlerController.cs",
               "ViewState": "AgIAAGQAAAAAAAAAAAAIwIQAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-13T10:46:44.842Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-13T10:46:44.842Z"
             },
             {
               "$type": "Document",
@@ -314,20 +274,19 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 5,
               "Title": "MapHandlerLogic.cs",
               "DocumentMoniker": "E:\\Digitalis_oktatas\\Obudai_Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Logic\\MapHandlerLogic.cs",
               "RelativeDocumentMoniker": "Logic\\MapHandlerLogic.cs",
               "ToolTip": "E:\\Digitalis_oktatas\\Obudai_Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Logic\\MapHandlerLogic.cs",
               "RelativeToolTip": "Logic\\MapHandlerLogic.cs",
-              "ViewState": "AgIAAKQAAAAAAAAAAAAIwBAAAAApAAAAAAAAAA==",
+              "ViewState": "AgIAAI8AAAAAAAAAAAAIwL8AAAATAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-10T15:10:31.904Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-10T15:10:31.904Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 3,
               "Title": "ClosurePointDTO.cs",
               "DocumentMoniker": "E:\\Digitalis_oktatas\\Obudai_Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Logic\\DTO\\ClosurePointDTO.cs",
               "RelativeDocumentMoniker": "Logic\\DTO\\ClosurePointDTO.cs",
@@ -335,8 +294,7 @@
               "RelativeToolTip": "Logic\\DTO\\ClosurePointDTO.cs",
               "ViewState": "AgIAAA4AAAAAAAAAAAAIwCEAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-10T15:04:59.704Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-03-10T15:04:59.704Z"
             },
             {
               "$type": "Document",
@@ -364,7 +322,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 8,
               "Title": "UserHandlingLogic.cs",
               "DocumentMoniker": "E:\\Digitalis_oktatas\\Obudai_Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Logic\\UserHandlingLogic.cs",
               "RelativeDocumentMoniker": "Logic\\UserHandlingLogic.cs",
@@ -372,12 +330,11 @@
               "RelativeToolTip": "Logic\\UserHandlingLogic.cs",
               "ViewState": "AgIAAFYAAAAAAAAAAAAwwIsAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-02-27T12:21:09.903Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-02-27T12:21:09.903Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 6,
               "Title": "Program.cs",
               "DocumentMoniker": "E:\\Digitalis_oktatas\\Obudai_Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Program.cs",
               "RelativeDocumentMoniker": "Program.cs",
@@ -385,25 +342,73 @@
               "RelativeToolTip": "Program.cs",
               "ViewState": "AgIAACAAAAAAAAAAAAAIwC0AAAANAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-06T17:54:30.185Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-12-06T17:54:30.185Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 4,
               "Title": "IRouteOptimizationLogic.cs",
               "DocumentMoniker": "E:\\Digitalis_oktatas\\Obudai_Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Logic\\Interfaces\\IRouteOptimizationLogic.cs",
               "RelativeDocumentMoniker": "Logic\\Interfaces\\IRouteOptimizationLogic.cs",
               "ToolTip": "E:\\Digitalis_oktatas\\Obudai_Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Logic\\Interfaces\\IRouteOptimizationLogic.cs",
               "RelativeToolTip": "Logic\\Interfaces\\IRouteOptimizationLogic.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAqwAkAAAAZAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAZAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-01T10:22:55.043Z",
+              "WhenOpened": "2026-04-01T10:22:55.043Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "environment.cs",
+              "DocumentMoniker": "E:\\Digitalis_oktatas\\Obudai_Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\environment.cs",
+              "RelativeDocumentMoniker": "environment.cs",
+              "ToolTip": "E:\\Digitalis_oktatas\\Obudai_Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\environment.cs",
+              "RelativeToolTip": "environment.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-12-06T18:07:21.395Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 0,
+              "Title": "RouteOptimizationLogic.cs",
+              "DocumentMoniker": "E:\\Digitalis_oktatas\\Obudai_Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Logic\\RouteOptimizationLogic.cs",
+              "RelativeDocumentMoniker": "Logic\\RouteOptimizationLogic.cs",
+              "ToolTip": "E:\\Digitalis_oktatas\\Obudai_Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Logic\\RouteOptimizationLogic.cs",
+              "RelativeToolTip": "Logic\\RouteOptimizationLogic.cs",
+              "ViewState": "AgIAAIUAAAAAAAAAAAAcwJ0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-01T09:49:32.645Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "IMapHandlerLogic.cs",
+              "DocumentMoniker": "E:\\Digitalis_oktatas\\Obudai_Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Logic\\Interfaces\\IMapHandlerLogic.cs",
+              "RelativeDocumentMoniker": "Logic\\Interfaces\\IMapHandlerLogic.cs",
+              "ToolTip": "E:\\Digitalis_oktatas\\Obudai_Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Logic\\Interfaces\\IMapHandlerLogic.cs",
+              "RelativeToolTip": "Logic\\Interfaces\\IMapHandlerLogic.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-30T06:47:27.407Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "PlanRequestDTO.cs",
+              "DocumentMoniker": "E:\\Digitalis_oktatas\\Obudai_Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Logic\\DTO\\PlanRequestDTO.cs",
+              "RelativeDocumentMoniker": "Logic\\DTO\\PlanRequestDTO.cs",
+              "ToolTip": "E:\\Digitalis_oktatas\\Obudai_Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Logic\\DTO\\PlanRequestDTO.cs",
+              "RelativeToolTip": "Logic\\DTO\\PlanRequestDTO.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAxAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-01T09:48:43.826Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
               "Title": "RoutePlannerController.cs",
               "DocumentMoniker": "E:\\Digitalis_oktatas\\Obudai_Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Controllers\\RoutePlannerController.cs",
               "RelativeDocumentMoniker": "Controllers\\RoutePlannerController.cs",
@@ -411,8 +416,7 @@
               "RelativeToolTip": "Controllers\\RoutePlannerController.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-04-01T10:23:58.872Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-04-01T10:23:58.872Z"
             },
             {
               "$type": "Document",
@@ -425,19 +429,6 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAqwA4AAABdAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-02-27T18:10:34.947Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "environment.cs",
-              "DocumentMoniker": "E:\\Digitalis_oktatas\\Obudai_Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\environment.cs",
-              "RelativeDocumentMoniker": "environment.cs",
-              "ToolTip": "E:\\Digitalis_oktatas\\Obudai_Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\environment.cs",
-              "RelativeToolTip": "environment.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-06T18:07:21.395Z",
-              "EditorCaption": ""
             },
             {
               "$type": "Document",
