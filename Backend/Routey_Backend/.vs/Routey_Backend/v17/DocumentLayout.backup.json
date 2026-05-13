@@ -246,20 +246,8 @@
       "DocumentGroups": [
         {
           "DockedWidth": 339,
-          "SelectedChildIndex": 11,
+          "SelectedChildIndex": 10,
           "Children": [
-            {
-              "$type": "Document",
-              "DocumentIndex": 10,
-              "Title": "IMapHandlerLogic.cs",
-              "DocumentMoniker": "E:\\Digitalis_oktatas\\Obudai_Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Logic\\Interfaces\\IMapHandlerLogic.cs",
-              "RelativeDocumentMoniker": "Logic\\Interfaces\\IMapHandlerLogic.cs",
-              "ToolTip": "E:\\Digitalis_oktatas\\Obudai_Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Logic\\Interfaces\\IMapHandlerLogic.cs",
-              "RelativeToolTip": "Logic\\Interfaces\\IMapHandlerLogic.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-03-30T06:47:27.407Z"
-            },
             {
               "$type": "Document",
               "DocumentIndex": 7,
@@ -378,8 +366,7 @@
               "RelativeToolTip": "environment.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-12-06T18:07:21.395Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-12-06T18:07:21.395Z"
             },
             {
               "$type": "Document",
@@ -389,10 +376,22 @@
               "RelativeDocumentMoniker": "Logic\\RouteOptimizationLogic.cs",
               "ToolTip": "E:\\Digitalis_oktatas\\Obudai_Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Logic\\RouteOptimizationLogic.cs",
               "RelativeToolTip": "Logic\\RouteOptimizationLogic.cs",
-              "ViewState": "AgIAAIUAAAAAAAAAAAAcwJ0AAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAJ0AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-04-01T09:49:32.645Z",
               "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "IMapHandlerLogic.cs",
+              "DocumentMoniker": "E:\\Digitalis_oktatas\\Obudai_Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Logic\\Interfaces\\IMapHandlerLogic.cs",
+              "RelativeDocumentMoniker": "Logic\\Interfaces\\IMapHandlerLogic.cs",
+              "ToolTip": "E:\\Digitalis_oktatas\\Obudai_Egyetem\\Szakdoga\\Projekt\\Backend\\Routey_Backend\\Logic\\Interfaces\\IMapHandlerLogic.cs",
+              "RelativeToolTip": "Logic\\Interfaces\\IMapHandlerLogic.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-30T06:47:27.407Z"
             },
             {
               "$type": "Document",

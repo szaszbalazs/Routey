@@ -1,13 +1,22 @@
-# Projekt_Routey
+# Szakdolgozat
 
-Az alkalmazás elindításához szükséges programok: Angular-t kezelő környezet pl VSCode, .NET 9.0-t támogató IDE (pl. Visual Studio 2022). Illetve szükséges a python környezet telepítése, PostgreSQL adatbáziskezelő telepítése, OpenTripPlanner 2.6.0 shaded letöltése. 
+Ez a tárhely a "Projekt Routey" szakdolgozati alkalmazás forráskódját tartalmazza.
 
-A program helyes indítási sorrendje -> A projekthez tartozó .bat kiterjesztésű fájl indítása, amely a szükséges adatokat letöltik és módosítják megfelelően azokat. -> Adatbázis migrálás -> backend https -> frontend.
-Az adatbázis-t el kell indítani és a bakendben a megfelelő port-ra átírni. 
-Frontend indítása során a megfelelő dependenciákat letöltve a "ng serve --host 0.0.0.0 --disable-host-check --ssl" -el tudunk.
-Visual Studio backend részét a https-et kiválasztva tudjuk.
-Lokális környezetben tesztelve a 192.168.1.95:4200 -> frontend és a :7010/swagger tudjuk a backendet elérni. 
-Fontos a program működéséhez, hogy mindkettő oldalra belépjünk, különben a CORS és egyéb hálózati szabályok nem fogják engedni az elérést a hivatalos SSL hiánya miatt.
-Az adatbázis felállításához a .NET EF migrálást javaslom. Ennek menetele: Update-Database (Migráció elméletben tartalmazva van a fájl mellékletben)
-Az adatábis megfelelő elindítását PgAdmin 4 programmal vizsgáltam, de a migrálás után nem szükséges ezt elindítani. 
-Backend végpontokhoz és teszteléshez a SWAGGER-t ajánlom. 
+## Előfeltételek (Prerequisites)
+Az alkalmazás lokális futtatásához az alábbi szoftverek telepítése szükséges:
+*   **Backend:** .NET 9.0 SDK, Visual Studio 2022 (vagy kompatibilis IDE)
+*   **Frontend:** Node.js, Angular CLI, Visual Studio Code
+*   **Adatbázis:** PostgreSQL (pgAdmin 4)
+*   **Útvonaltervező:** OpenTripPlanner 2.6.0 (shaded `.jar` verzió)
+*   **Egyéb:** Python 3.x környezet
+
+## Telepítés és Konfiguráció
+
+1.  **Adatok előkészítése:** 
+    Futtasd a projekt gyökerében található `.bat` kiterjesztésű fájlt. Ez a szkript automatikusan letölti a szükséges külső adatokat (pl. menetrendek, térképek) és megfelelően módosítja a fájlokat az induláshoz.
+2.  **Adatbázis kapcsolat beállítása:**
+    Indítsd el a lokális PostgreSQL szervert. A backend projektben keresd meg az `appsettings.json` fájlt, és szükség esetén módosítsd a csatlakozási paramétereket (Connection String), illetve a használt portot a saját környezetedhez.
+3.  **Adatbázis migrálás (Entity Framework Core):**
+    Nyisd meg a backend projektet Visual Studio 2022-ben, nyisd meg a *Package Manager Console*-t (Tools > NuGet Package Manager), majd futtasd le az alábbi parancsot az adatbázis sémák létrehozásához:
+    ```bash
+    Update-Database
