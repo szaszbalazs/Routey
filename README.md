@@ -20,3 +20,16 @@ Az alkalmazás lokális futtatásához az alábbi szoftverek telepítése szüks
     Nyisd meg a backend projektet Visual Studio 2022-ben, nyisd meg a *Package Manager Console*-t (Tools > NuGet Package Manager), majd futtasd le az alábbi parancsot az adatbázis sémák létrehozásához:
     ```bash
     Update-Database
+
+## Indítás
+
+1.  **Frontend**
+    ng serve --host 0.0.0.0 --disable-host-check --ssl
+2.  **Backend**
+    https indítása Visual Studioval
+3.  **OTP**
+    .bat fájl indítása
+4.  **Böngészőben**
+    A megfelelően beírt IP címekre https://[cím]/7010/swagger -> backend és https://[cím]/4200/ -> frontend
+    Mindkettő indítása szükséges (SSL tanusítvány hiányában külön kattintani kell az indításhoz, ez böngészőnként eltér.)
+     
